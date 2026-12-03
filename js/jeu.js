@@ -381,6 +381,21 @@ PB.jeu = {
     PB.ui.hud(P, true);
   },
 
+  /* Signale un obstacle : halo rouge qui pulse, panneau ⚠ au-dessus s'il arrive */
+  danger(c, x, y, taille, t, devant) {
+    const r = taille * 0.8 + 3 + Math.sin(t * 8) * 1.5;
+    c.fillStyle = 'rgba(255,30,60,0.28)';
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = 'rgba(255,40,60,0.9)'; c.lineWidth = 1;
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke();
+    if (!devant) return;
+    const py = Math.round(y - r - 10 + Math.sin(t * 6) * 1.5), px = Math.round(x);
+    c.fillStyle = '#ff2a3d';
+    c.beginPath(); c.moveTo(px, py - 4); c.lineTo(px + 5, py + 4); c.lineTo(px - 5, py + 4); c.closePath(); c.fill();
+    c.fillStyle = '#ffffff';
+    c.fillRect(px, py - 2, 1, 3); c.fillRect(px, py + 2, 1, 1);
+  },
+
   dessinerPartie(c) {
     const P = this.partie, p = P.p, W = this.W, H = this.H, SOL = PB.CONFIG.SOL;
     const camX = Math.round(Math.min(p.x, P.niv.fin + 20) - W * 0.28);
@@ -397,6 +412,9 @@ PB.jeu = {
     for (const o of P.obstacles) {
       const sx = o.x - camX;
       if (sx < -20 || sx > W + 20 || o.eclate) continue;
+      /* halo rouge + panneau ⚠ : "attention, ça fait mal !" */
+      const bd = this.boite(o, P) || { x: o.x - 4, y: o.sol - 12, w: 8, h: 12 };
+      this.danger(c, bd.x - camX + bd.w / 2, bd.y + bd.h / 2, Math.max(bd.w, bd.h), P.t, o.x > p.x - 4);
       if (o.t === 'cornet') PB.sprites.cornet(c, sx, o.sol, o.parfum);
       else if (o.t === 'glace') {
         if (o.pose) PB.sprites.cornet(c, sx, o.sol, o.parfum);

@@ -69,7 +69,7 @@ PB.METIERS = {
 PB.TUTO = [
   ['👆', "Touche l'écran pour <b>sauter</b>. Reste appuyé pour sauter <b>plus haut</b>."],
   ['🧸', 'Ramasse les <b>doudous</b>. Un <b>doudou doré</b> est caché dans chaque étape !'],
-  ['🎈', 'Évite les <b>ballons</b> et les <b>glaces</b> 🍦 : chaque choc fait perdre un ❤️.'],
+  ['⚠️', 'Tout ce qui a un <b>halo rouge</b> et un panneau ⚠️ fait <b>perdre un ❤️</b> : ballons, glaces 🍦… Saute par-dessus !'],
   ['👦🏽', 'Avec Fiston, appuie sur le bouton ⬇ (ou flèche du bas) pour <b>te baisser</b> sous les ballons volants.'],
   ['🔧', 'À Little Cabana, ramasse l\'<b>objet de chaque métier</b> : ton personnage met le chapeau du métier !'],
   ['🎩', 'Au Chapelier Fou, réponds aux <b>énigmes</b> devant les portes pour gagner des points.']
