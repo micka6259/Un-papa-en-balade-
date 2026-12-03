@@ -286,9 +286,15 @@ PB.sprites = {
     this.c = c;
     const R = this.R.bind(this);
     y = Math.round(y + Math.sin(t * 3) * 2);
-    c.fillStyle = type === 'lapin' ? 'rgba(255,200,120,0.5)' : 'rgba(200,140,255,0.5)';
+    c.fillStyle = type === 'lapin' ? 'rgba(255,200,120,0.5)' : type === 'coeur' ? 'rgba(255,120,150,0.45)' : 'rgba(200,140,255,0.5)';
     c.beginPath(); c.arc(x, y, 11 + Math.sin(t * 5), 0, Math.PI * 2); c.fill();
-    if (type === 'lapin') {
+    if (type === 'coeur') {                               /* gros cœur rouge qui bat */
+      const k = Math.sin(t * 8) > 0.6 ? 1 : 0;
+      R(x - 6 - k, y - 4, 5 + k, 4, '#ff3355'); R(x + 1, y - 4, 5 + k, 4, '#ff3355');
+      R(x - 7 - k, y - 2, 14 + 2 * k, 3, '#ff3355'); R(x - 5 - k, y + 1, 10 + 2 * k, 2, '#ff3355');
+      R(x - 3, y + 3, 6, 2, '#ff3355'); R(x - 1, y + 5, 2, 1, '#ff3355');
+      R(x - 5, y - 3, 2, 2, '#ffffff'); R(x + 4, y - 1, 1, 1, '#ffb3c7');
+    } else if (type === 'lapin') {
       this.lapin(c, x - 3, y + 8, t);
       R(x - 9, y + 2, 5, 2, '#ff8c1a'); R(x - 10, y + 1, 2, 1, '#3fbf5a');
     } else {

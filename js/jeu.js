@@ -369,6 +369,15 @@ PB.jeu = {
       if (b.pris || Math.abs(b.x - p.x) > 20) continue;
       if (this.touche(moi, { x: b.x - 9, y: C.SOL - b.h - 10, w: 18, h: 20 })) {
         b.pris = true;
+        if (b.type === 'coeur') {
+          if (P.coeurs < P.coeursMax) { P.coeurs++; PB.ui.annonce('❤️ +1 vie !'); P.textes.push({ x: b.x, y: C.SOL - b.h - 16, txt: '+1 VIE', vie: 1.2, col: '#ff6b8b' }); }
+          else PB.ui.annonce('❤️ Tes cœurs sont déjà pleins : +50 points !');
+          P.pts += Math.round(50 * P.diff.multi);
+          this.particules(P, b.x, C.SOL - b.h, 14, ['#ff4d6d', '#ffffff', '#ffb3c7']);
+          PB.audio.jouer('bon');
+          PB.ui.hud(P, true);
+          continue;
+        }
         if (b.type === 'lapin') {
           this.donnerArme(P, { type: 'carotte', n: 6, emoji: '🥕' });
           PB.ui.annonce('🐰 Le lapin t\'aide ! Lance les carottes 🥕');

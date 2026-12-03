@@ -100,6 +100,7 @@ PB.TUTO = [
   ['👦🏽', 'Avec Fiston, appuie sur le bouton ⬇ (ou flèche du bas) pour <b>te baisser</b> sous les ballons volants.'],
   ['🔧', 'À Little Cabana, ramasse l\'<b>objet de chaque métier</b> : ton personnage met le chapeau du métier !'],
   ['🎯', 'Quand le <b>bouton jaune</b> apparaît, touche-le (ou touche X / →) pour <b>lancer</b> ton objet : le piège fait POUF ! 🥖 ✈️ 🥕 🪄'],
+  ['❤️', 'Ramasse les <b>gros cœurs</b> qui flottent : ils te redonnent une <b>vie</b> !'],
   ['🃏', 'Des <b>personnages</b> sont cachés en hauteur dans chaque étape : touche-les pour gagner leur <b>carte</b> ! Pas trouvé ? Recommence autant de fois que tu veux.'],
   ['🐰', 'Au Chapelier Fou, un <b>lapin</b> te donne des carottes. À Kiabi Village, une <b>baguette magique</b> te redonne un ❤️.'],
   ['🎩', 'Au Chapelier Fou, réponds aux <b>énigmes</b> devant les portes pour gagner des points.']
