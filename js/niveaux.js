@@ -247,9 +247,19 @@ PB.NIVEAUX = {
    h = hauteur au-dessus du sol
    ========================================================= */
 /* Personnages à collectionner (debout sur une plateforme : il faut sauter dessus) */
-PB.NIVEAUX.cabana.carte = { id: 'maman', x: 2290, h: 34 };      /* sur le camion de pompiers */
-PB.NIVEAUX.chapelier.carte = { id: 'sofia', x: 5185, h: 30 };   /* sur la cabane du bateau pirate */
-PB.NIVEAUX.kiabi.carte = { id: 'issa', x: 3322, h: 36 };        /* sur le four à cookies */
+PB.NIVEAUX.cabana.cartes = [
+  { id: 'maman', x: 2290, h: 34 },       /* sur le camion de pompiers */
+  { id: 'sofia', x: 2826, h: 40 },       /* sur une bouée de la piscine à balles */
+  { id: 'issa', x: 5600, h: 38 }         /* sur une étagère de la boulangerie */
+];
+PB.NIVEAUX.chapelier.cartes = [
+  { id: 'gigi', x: 1677, h: 38 },        /* sur la souche du terrier */
+  { id: 'gaby', x: 5185, h: 30 }         /* sur la cabane du bateau pirate */
+];
+PB.NIVEAUX.kiabi.cartes = [
+  { id: 'marieange', x: 3322, h: 36 },   /* sur le four à cookies */
+  { id: 'noel', x: 5314, h: 32 }         /* sur les cadeaux de Noël */
+];
 
 PB.NIVEAUX.chapelier.bonus = [{ x: 250, h: 12, type: 'lapin' }];
 PB.NIVEAUX.kiabi.bonus = [{ x: 250, h: 12, type: 'baguette' }, { x: 1200, h: 72, type: 'baguette' }, { x: 2100, h: 82, type: 'baguette' }];
@@ -275,7 +285,7 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750 };
     niv.zones[0].de = 0;
     ['plateformes', 'obstacles', 'doudous', 'decors', 'enigmes', 'bonus'].forEach(k => (niv[k] || []).forEach(bouge));
     bouge(niv.dore);
-    if (niv.carte) bouge(niv.carte);
+    (niv.cartes || []).forEach(bouge);
     niv.fin = dec(niv.fin);
     /* on remplit chaque morceau ajouté */
     points.forEach((p, n) => {

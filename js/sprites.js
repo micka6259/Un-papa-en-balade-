@@ -13,6 +13,10 @@ PB.LOOKS = {
   /* personnages des cartes à collectionner */
   maman: { peau: '#f1c9a5', cheveux: '#f2cf63', long: true, haut: '#e8577a', hautOmbre: '#c94465', bas: '#3b5a8c', basOmbre: '#2c4570', chaussures: '#ffffff', motif: 'collier' },
   sofia: { peau: '#b07a52', cheveux: '#2a1a10', queue: true, bandeau: '#ff4d6d', haut: '#ffd23f', hautOmbre: '#e0b520', bas: '#1d3b8f', basOmbre: '#152c6b', chaussures: '#ff4d6d', motif: 'dossard', court: true },
+  gigi: { peau: '#f0c9a8', cheveux: '#bfc3c8', chauve: true, lunettes: true, moustache: '#9da2a8', haut: '#4f8a5b', hautOmbre: '#3d6e47', bas: '#c9b48a', basOmbre: '#ad9a73', chaussures: '#5a3a24', motif: 'gilet' },
+  gaby: { peau: '#f3cdb0', cheveux: '#f2f2f2', boucles: true, lunettes: true, haut: '#9b6bff', hautOmbre: '#7b4fe0', bas: '#4a3a5c', basOmbre: '#3a2d4a', chaussures: '#3a2440', robe: true, motif: 'collier' },
+  noel: { peau: '#8a5634', cheveux: '#e8e8e8', barbe: '#e8e8e8', haut: '#c62f3a', hautOmbre: '#9e222c', bas: '#2b3550', basOmbre: '#20283d', chaussures: '#3b2414', motif: 'pull' },
+  marieange: { peau: '#8a5634', cheveux: '#c9ccd1', chignon: true, lunettes: true, haut: '#ff8c1a', hautOmbre: '#e06a00', bas: '#5a3424', basOmbre: '#45281b', chaussures: '#7a3b14', robe: true, motif: 'fleurs' },
   issa: { peau: '#8a5634', cheveux: '#141414', haut: '#e63946', hautOmbre: '#b82a35', bas: '#ffffff', basOmbre: '#dddddd', chaussures: '#141414', chaussettes: '#e63946', motif: 'foot', court: true }
 };
 
@@ -59,22 +63,36 @@ PB.sprites = {
     if (L.motif === 'palmier' && g.corps > 4) {
       R(cx, ty + 2, 1, 4, '#8a5a2b'); R(cx - 2, ty + 1, 5, 1, '#2e9e4f'); R(cx - 2, ty + 2, 1, 1, '#2e9e4f'); R(cx + 2, ty + 2, 1, 1, '#2e9e4f');
     }
+    if (L.motif === 'gilet') { R(cx, ty, 1, g.corps, '#e8e2d0'); R(cx - 2, ty + 3, 1, 1, '#e8e2d0'); R(cx - 2, ty + 6, 1, 1, '#e8e2d0'); }
+    if (L.motif === 'pull') { R(cx - demi, ty + 3, g.corpsL, 1, '#ffffff'); R(cx - demi, ty + 6, g.corpsL, 1, '#3f8f4f'); }
+    if (L.motif === 'fleurs') { R(cx - 3, ty + 3, 1, 1, '#ffe066'); R(cx + 2, ty + 6, 1, 1, '#ffffff'); R(cx - 1, ty + 8, 1, 1, '#ffe066'); }
     if (L.motif === 'collier') { R(cx - 2, ty + 1, 5, 1, '#ffe066'); R(cx, ty + 2, 1, 1, '#ffe066'); }
     if (L.motif === 'dossard' && g.corps > 4) { R(cx - 2, ty + 1, 5, 4, '#ffffff'); R(cx - 1, ty + 2, 1, 2, '#222'); R(cx + 1, ty + 2, 1, 2, '#222'); }
     if (L.motif === 'foot' && g.corps > 4) { R(cx - demi, ty, g.corpsL, 1, '#ffffff'); R(cx - 1, ty + 2, 1, 3, '#ffffff'); R(cx + 1, ty + 2, 2, 3, '#ffffff'); R(cx + 2, ty + 3, 1, 1, L.haut); }
     jambe(cx - 1 + sw, false);
+    if (L.robe && g.jambe > 2) {                       /* robe ou jupe longue */
+      const rh = Math.ceil(g.jambe * 0.7);
+      R(cx - demi - 1, jy, g.corpsL + 2, rh, L.haut); R(cx - demi - 1, jy + rh - 1, g.corpsL + 2, 1, L.hautOmbre);
+    }
     bras(cx - 1 - sw, false);
     /* tête */
     const hx = cx - g.teteL / 2 + 1;
     if (L.long) { R(hx - 2, hy + 1, 4, g.tete + 5, L.cheveux); R(hx - 3, hy + 3, 1, g.tete + 2, L.cheveux); }
     if (L.queue) { R(hx - 4, hy, 3, 2, L.cheveux); R(hx - 5, hy + 2, 3, 4, L.cheveux); }
+    if (L.chignon) R(hx - 3, hy - 2, 4, 4, L.cheveux);
     R(hx, hy, g.teteL, g.tete, L.peau);
-    R(hx - 1, hy - 1, g.teteL + 1, 3, L.cheveux);
-    R(hx - 1, hy + 1, 3, 3, L.cheveux);
+    if (L.chauve) { R(hx - 1, hy + 1, 3, 3, L.cheveux); R(hx - 1, hy, 2, 1, L.cheveux); }
+    else {
+      R(hx - 1, hy - 1, g.teteL + 1, 3, L.cheveux);
+      R(hx - 1, hy + 1, 3, 3, L.cheveux);
+    }
+    if (L.boucles) { R(hx - 2, hy - 2, g.teteL + 2, 2, L.cheveux); R(hx - 2, hy, 2, 4, L.cheveux); R(hx + 1, hy - 3, 2, 1, L.cheveux); R(hx + 4, hy - 3, 2, 1, L.cheveux); }
     if (g.enfant) { R(hx, hy - 2, g.teteL - 1, 1, L.cheveux); R(hx + g.teteL - 1, hy, 1, 1, L.cheveux); }
     R(hx + g.teteL - 3, hy + 3, 1, 2, '#120c08');
     if (L.long) R(hx + g.teteL - 1, hy, 1, 3, L.cheveux);
     if (L.bandeau) R(hx - 1, hy, g.teteL + 1, 1, L.bandeau);
+    if (L.lunettes) { R(hx + g.teteL - 4, hy + 2, 4, 3, '#3a2440'); R(hx + g.teteL - 3, hy + 3, 2, 1, '#cfe8ff'); R(hx + 2, hy + 3, 2, 1, '#3a2440'); }
+    if (L.moustache) R(hx + g.teteL - 4, hy + g.tete - 3, 4, 1, L.moustache);
     if (this.chapeau) this.dessinChapeau(R, hx, hy, g.teteL, this.chapeau);
     if (L.barbe) { R(hx + 1, hy + g.tete - 3, g.teteL - 1, 3, L.barbe); R(hx + 3, hy + 2, 2, 1, L.barbe); }
     else R(hx + g.teteL - 3, hy + g.tete - 2, 2, 1, '#6e3b2a');
