@@ -128,7 +128,7 @@ PB.ui = {
     liste.innerHTML = '';
     PB.ETAPES.forEach((e, i) => {
       const r = PB.storage.record(e.id);
-      e.dispo = i === 0 || PB.storage.record(PB.ETAPES[i - 1].id).etoiles > 0;
+      e.dispo = true;   /* toutes les étapes sont ouvertes dès le début */
       const b = document.createElement('button');
       b.className = 'carte-etape' + (e.dispo ? '' : ' bloque');
       b.innerHTML = `<span class="emo">${e.emoji}</span><b>${e.nom}</b><small>${e.ville}</small>` +
