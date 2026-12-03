@@ -9,7 +9,11 @@ PB.LOOKS = {
   fiston: {
     hiver: { peau: '#c68a5e', cheveux: '#3a2414', haut: '#1d1f26', hautOmbre: '#3a3d48', bas: '#1f2a4a', basOmbre: '#172038', chaussures: '#f5f5f5', motif: 'doudoune' },
     ete:   { peau: '#c68a5e', cheveux: '#3a2414', haut: '#f4f4f0', hautOmbre: '#d6d6cc', bas: '#f08a3c', basOmbre: '#c96d28', chaussures: '#f5f5f5', motif: 'palmier', court: true }
-  }
+  },
+  /* personnages des cartes à collectionner */
+  maman: { peau: '#f1c9a5', cheveux: '#f2cf63', long: true, haut: '#e8577a', hautOmbre: '#c94465', bas: '#3b5a8c', basOmbre: '#2c4570', chaussures: '#ffffff', motif: 'collier' },
+  sofia: { peau: '#b07a52', cheveux: '#2a1a10', queue: true, bandeau: '#ff4d6d', haut: '#ffd23f', hautOmbre: '#e0b520', bas: '#1d3b8f', basOmbre: '#152c6b', chaussures: '#ff4d6d', motif: 'dossard', court: true },
+  issa: { peau: '#8a5634', cheveux: '#141414', haut: '#e63946', hautOmbre: '#b82a35', bas: '#ffffff', basOmbre: '#dddddd', chaussures: '#141414', chaussettes: '#e63946', motif: 'foot', court: true }
 };
 
 /* Proportions : adulte = 32 pixels de haut, enfant = 20 */
@@ -39,6 +43,7 @@ PB.sprites = {
     const jambe = (x, ombre) => {
       R(x, jy, 3, g.jambe, ombre ? L.basOmbre : L.bas);
       if (L.court && g.jambe > 2) R(x, jy + Math.ceil(g.jambe / 2), 3, g.jambe - Math.ceil(g.jambe / 2), L.peau);
+      if (L.chaussettes && g.jambe > 2) R(x, jy + g.jambe - 2, 3, 2, L.chaussettes);
       R(x, jy + g.jambe, 4, 2, L.chaussures);
     };
     const bras = (x, ombre) => {
@@ -54,15 +59,22 @@ PB.sprites = {
     if (L.motif === 'palmier' && g.corps > 4) {
       R(cx, ty + 2, 1, 4, '#8a5a2b'); R(cx - 2, ty + 1, 5, 1, '#2e9e4f'); R(cx - 2, ty + 2, 1, 1, '#2e9e4f'); R(cx + 2, ty + 2, 1, 1, '#2e9e4f');
     }
+    if (L.motif === 'collier') { R(cx - 2, ty + 1, 5, 1, '#ffe066'); R(cx, ty + 2, 1, 1, '#ffe066'); }
+    if (L.motif === 'dossard' && g.corps > 4) { R(cx - 2, ty + 1, 5, 4, '#ffffff'); R(cx - 1, ty + 2, 1, 2, '#222'); R(cx + 1, ty + 2, 1, 2, '#222'); }
+    if (L.motif === 'foot' && g.corps > 4) { R(cx - demi, ty, g.corpsL, 1, '#ffffff'); R(cx - 1, ty + 2, 1, 3, '#ffffff'); R(cx + 1, ty + 2, 2, 3, '#ffffff'); R(cx + 2, ty + 3, 1, 1, L.haut); }
     jambe(cx - 1 + sw, false);
     bras(cx - 1 - sw, false);
     /* tête */
     const hx = cx - g.teteL / 2 + 1;
+    if (L.long) { R(hx - 2, hy + 1, 4, g.tete + 5, L.cheveux); R(hx - 3, hy + 3, 1, g.tete + 2, L.cheveux); }
+    if (L.queue) { R(hx - 4, hy, 3, 2, L.cheveux); R(hx - 5, hy + 2, 3, 4, L.cheveux); }
     R(hx, hy, g.teteL, g.tete, L.peau);
     R(hx - 1, hy - 1, g.teteL + 1, 3, L.cheveux);
     R(hx - 1, hy + 1, 3, 3, L.cheveux);
     if (g.enfant) { R(hx, hy - 2, g.teteL - 1, 1, L.cheveux); R(hx + g.teteL - 1, hy, 1, 1, L.cheveux); }
     R(hx + g.teteL - 3, hy + 3, 1, 2, '#120c08');
+    if (L.long) R(hx + g.teteL - 1, hy, 1, 3, L.cheveux);
+    if (L.bandeau) R(hx - 1, hy, g.teteL + 1, 1, L.bandeau);
     if (this.chapeau) this.dessinChapeau(R, hx, hy, g.teteL, this.chapeau);
     if (L.barbe) { R(hx + 1, hy + g.tete - 3, g.teteL - 1, 3, L.barbe); R(hx + 3, hy + 2, 2, 1, L.barbe); }
     else R(hx + g.teteL - 3, hy + g.tete - 2, 2, 1, '#6e3b2a');
@@ -191,6 +203,29 @@ PB.sprites = {
     c.fillStyle = '#d9a05b'; c.beginPath(); c.moveTo(x - 4, bas - 9); c.lineTo(x + 4, bas - 9); c.lineTo(x, bas); c.closePath(); c.fill();
     c.fillStyle = parfum; c.beginPath(); c.arc(x, bas - 11, 5, 0, Math.PI * 2); c.fill();
     this.R(x - 2, bas - 14, 2, 2, 'rgba(255,255,255,0.7)');
+  },
+
+  /* Personnage d'une carte (pied = bas des pieds) */
+  persoCarte(c, id, cx, pied, f, etat) {
+    const C = PB.CARTES.find(k => k.id === id);
+    this.humain(c, cx, pied, PB.LOOKS[id], PB.GEO[C.geo], f || 0, etat || 'debout');
+    if (id === 'issa') {                                     /* son ballon de foot */
+      this.R(cx + 6, pied - 5, 5, 5, '#ffffff'); this.R(cx + 7, pied - 4, 2, 2, '#141414'); this.R(cx + 9, pied - 2, 1, 1, '#141414');
+    }
+  },
+
+  /* Personnage caché dans le niveau, avec sa carte qui brille au-dessus */
+  persoCache(c, id, cx, pied, t, deja) {
+    this.c = c;
+    const C = PB.CARTES.find(k => k.id === id), haut = C.geo === 'adulte' ? 32 : 20;
+    c.fillStyle = 'rgba(255,230,120,' + (0.25 + Math.sin(t * 4) * 0.1).toFixed(2) + ')';
+    c.beginPath(); c.ellipse(cx, pied - haut / 2, 13, haut / 2 + 6, 0, 0, Math.PI * 2); c.fill();
+    this.persoCarte(c, id, cx, pied, Math.floor(t * 3) % 2 ? 0 : 2, 'debout');
+    if (deja) return;
+    const y = Math.round(pied - haut - 15 + Math.sin(t * 3) * 2);    /* petite carte "?" */
+    this.R(cx - 5, y, 10, 13, '#3a2440'); this.R(cx - 4, y + 1, 8, 11, '#ffd23f');
+    this.R(cx - 1, y + 3, 3, 1, '#3a2440'); this.R(cx + 1, y + 4, 1, 2, '#3a2440'); this.R(cx, y + 6, 1, 2, '#3a2440'); this.R(cx, y + 9, 1, 1, '#3a2440');
+    if (Math.floor(t * 6) % 2) { this.R(cx + 7, y - 2, 1, 1, '#ffffff'); this.R(cx - 8, y + 6, 1, 1, '#ffffff'); }
   },
 
   /* ===== Objets à lancer et bonus ===== */

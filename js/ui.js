@@ -31,6 +31,9 @@ PB.ui = {
       const i = PB.ETAPES.findIndex(e => e.id === PB.jeu.partie.etape);
       this.montrer(null); PB.jeu.partie = null; PB.jeu.lancerRoute(PB.ETAPES[i + 1].id);
     };
+    $('btn-cartes').onclick = () => { PB.audio.init(); PB.audio.jouer('carte'); this.allerCartes('accueil'); };
+    $('btn-cartes2').onclick = () => { PB.audio.jouer('carte'); this.allerCartes('niveaux'); };
+    $('btn-cartes-retour').onclick = () => { PB.audio.jouer('clic'); this.montrer(this.retourCartes); };
     $('btn-tuto-ok').onclick = () => { S.regler('tutoVu', true); this.montrer(null); PB.jeu.lancerRoute(this.etapeChoisie); };
 
     /* tutoriel */
@@ -86,6 +89,31 @@ PB.ui = {
     });
     document.querySelectorAll('[data-tenue]').forEach(b => b.classList.toggle('actif', b.dataset.tenue === S.tenue));
     document.querySelectorAll('[data-diff]').forEach(b => b.classList.toggle('actif', b.dataset.diff === S.difficulte));
+  },
+
+  /* Collection de cartes : trouvées = en couleur, pas trouvées = silhouette + indice */
+  allerCartes(retour) {
+    this.retourCartes = retour;
+    const S = PB.storage.d, liste = this.$('liste-cartes');
+    liste.innerHTML = '';
+    let n = 0;
+    for (const k of PB.CARTES) {
+      const ok = !!S.cartes[k.id]; if (ok) n++;
+      const etape = PB.ETAPES.find(e => e.id === k.etape);
+      const d = document.createElement('div');
+      d.className = 'carte-col' + (ok ? '' : ' cachee');
+      d.innerHTML = `<canvas width="40" height="40"></canvas><b>${ok ? k.nom : '???'}</b><small>${ok ? k.desc + '<br>Trouvé(e) à ' + etape.nom : '🔒 ' + k.indice}</small>`;
+      liste.appendChild(d);
+      const c = d.querySelector('canvas').getContext('2d');
+      c.imageSmoothingEnabled = false;
+      PB.sprites.persoCarte(c, k.id, 19, 37, 0, 'debout');
+      if (!ok) {                                  /* silhouette noire */
+        c.globalCompositeOperation = 'source-atop'; c.fillStyle = '#3a2440'; c.fillRect(0, 0, 40, 40);
+        c.globalCompositeOperation = 'source-over';
+      }
+    }
+    this.$('cartes-compte').textContent = n + ' / ' + PB.CARTES.length + ' cartes' + (n === PB.CARTES.length ? ' — collection complète ! 🏆' : '');
+    this.montrer('cartes');
   },
 
   allerNiveaux() {
@@ -202,6 +230,9 @@ PB.ui = {
     $('ligne-metiers').classList.toggle('cache', !P.metiers.length);
     $('fin-metiers').textContent = P.nbMetiers + ' / ' + P.metiers.length + ' ' + P.metiers.filter(o => o.pris).map(o => PB.METIERS[o.m].emoji).join('');
     $('fin-enigmes').textContent = P.nbEnigmesOk + ' / ' + P.enigmes.length;
+    const K = P.carte, ka = K && PB.CARTES.find(k => k.id === K.id);
+    $('ligne-carte').classList.toggle('cache', !K);
+    if (K) $('fin-carte').textContent = K.pris ? '🃏 ' + ka.nom + ' gagné(e) !' : (K.deja ? '🃏 ' + ka.nom + ' (déjà dans ta collection)' : 'pas trouvée… réessaie !');
     const i = PB.ETAPES.findIndex(e => e.id === P.etape);
     const suivante = gagne && PB.ETAPES[i + 1];
     $('btn-suivant').classList.toggle('cache', !suivante);

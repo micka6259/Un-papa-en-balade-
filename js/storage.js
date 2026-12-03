@@ -10,6 +10,7 @@ PB.storage = {
     let lu = null;
     try { lu = JSON.parse(localStorage.getItem(this.CLE)); } catch (e) { lu = null; }
     this.d = Object.assign({ records: {}, son: true, perso: 'papa', tenue: 'hiver', difficulte: 'normal', tutoVu: false, introVue: false }, lu || {});
+    this.d.cartes = this.d.cartes || {};
   },
   sauver() { try { localStorage.setItem(this.CLE, JSON.stringify(this.d)); } catch (e) { /* ignoré */ } },
   regler(cle, val) { this.d[cle] = val; this.sauver(); },

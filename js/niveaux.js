@@ -246,6 +246,11 @@ PB.NIVEAUX = {
    (à Little Cabana, ce sont les objets des métiers qu'on lance)
    h = hauteur au-dessus du sol
    ========================================================= */
+/* Personnages à collectionner (debout sur une plateforme : il faut sauter dessus) */
+PB.NIVEAUX.cabana.carte = { id: 'maman', x: 2290, h: 34 };      /* sur le camion de pompiers */
+PB.NIVEAUX.chapelier.carte = { id: 'sofia', x: 5185, h: 30 };   /* sur la cabane du bateau pirate */
+PB.NIVEAUX.kiabi.carte = { id: 'issa', x: 3322, h: 36 };        /* sur le four à cookies */
+
 PB.NIVEAUX.chapelier.bonus = [{ x: 250, h: 12, type: 'lapin' }];
 PB.NIVEAUX.kiabi.bonus = [{ x: 250, h: 12, type: 'baguette' }, { x: 1200, h: 72, type: 'baguette' }, { x: 2100, h: 82, type: 'baguette' }];
 
@@ -270,6 +275,7 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750 };
     niv.zones[0].de = 0;
     ['plateformes', 'obstacles', 'doudous', 'decors', 'enigmes', 'bonus'].forEach(k => (niv[k] || []).forEach(bouge));
     bouge(niv.dore);
+    if (niv.carte) bouge(niv.carte);
     niv.fin = dec(niv.fin);
     /* on remplit chaque morceau ajouté */
     points.forEach((p, n) => {

@@ -137,6 +137,8 @@ PB.jeu = {
       nbMetiers: 0, chapeau: null,
       bonus: (niv.bonus || []).map(b => Object.assign({}, b, { pris: false })),
       arme: null, tirs: [],
+      carte: niv.carte ? Object.assign({}, niv.carte, { pris: false, deja: !!S.cartes[niv.carte.id] }) : null,
+      nouvelleCarte: null,
       particules: [], textes: [], secousse: 0
     };
     /* tire des énigmes au hasard, sans répétition */
@@ -413,6 +415,20 @@ PB.jeu = {
         PB.ui.hud(P, true);
       }
     }
+    /* personnage caché : on gagne sa carte en le touchant */
+    const K = P.carte;
+    if (K && !K.pris && !K.deja && Math.abs(K.x - p.x) < 24) {
+      const ka = PB.CARTES.find(k => k.id === K.id), haut = ka.geo === 'adulte' ? 30 : 18;
+      if (this.touche(moi, { x: K.x - 6, y: C.SOL - K.h - haut, w: 12, h: haut - 3 })) {
+        K.pris = true; P.nouvelleCarte = K.id;
+        PB.storage.d.cartes[K.id] = true; PB.storage.sauver();
+        P.pts += Math.round(150 * P.diff.multi);
+        PB.ui.annonce('🃏 Nouvelle carte : ' + ka.nom + ' !');
+        P.textes.push({ x: K.x, y: C.SOL - K.h - haut - 20, txt: 'CARTE ' + ka.nom.toUpperCase() + ' !', vie: 1.8, col: '#ffe066' });
+        this.particules(P, K.x, C.SOL - K.h - haut / 2, 22, ['#ffe066', '#ffffff', '#ff6b8b', '#5aa9ff']);
+        PB.audio.jouer('dore');
+      }
+    }
     const D = P.doreObj;
     if (!D.pris && Math.abs(D.x - p.x) < 20 && this.touche(moi, { x: D.x - 6, y: C.SOL - D.h - 8, w: 12, h: 16 })) {
       D.pris = true; P.dore = true;
@@ -510,6 +526,7 @@ PB.jeu = {
     for (const o of P.metiers) if (!o.pris && Math.abs(o.x - camX - W / 2) < W) PB.sprites.objetMetier(c, o.x - camX, SOL - o.h, o.m, P.t);
     const D = P.doreObj;
     if (!D.pris) PB.sprites.doudou(c, D.x - camX, SOL - D.h, true, P.t);
+    if (P.carte && !P.carte.pris && Math.abs(P.carte.x - camX - W / 2) < W) PB.sprites.persoCache(c, P.carte.id, Math.round(P.carte.x - camX), SOL - P.carte.h, P.t, P.carte.deja);
     for (const b of P.bonus) if (!b.pris && Math.abs(b.x - camX - W / 2) < W) PB.sprites.bonus(c, b.x - camX, SOL - b.h, b.type, P.t);
     for (const o of P.obstacles) {
       const sx = o.x - camX;

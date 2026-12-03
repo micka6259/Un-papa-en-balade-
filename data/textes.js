@@ -70,6 +70,17 @@ PB.METIERS = {
   boulanger:  { nom: 'Boulanger', objet: 'la baguette', emoji: '🥖', chapeau: 'toque' }
 };
 
+/* Cartes à collectionner : un personnage caché dans chaque étape.
+   Une fois trouvé, il reste dans « Mes cartes » pour toujours. */
+PB.CARTES = [
+  { id: 'maman', nom: 'Maman', etape: 'cabana', geo: 'adulte', desc: 'La reine des câlins ! 💛',
+    indice: 'Cachée à Little Cabana… regarde en haut du camion de pompiers !' },
+  { id: 'sofia', nom: 'Sofia', etape: 'chapelier', geo: 'enfant', desc: 'Championne d\'athlétisme : elle court plus vite que le vent ! 🏃‍♀️',
+    indice: 'Cachée au Chapelier Fou… grimpe sur la cabane du bateau pirate !' },
+  { id: 'issa', nom: 'Issa', etape: 'kiabi', geo: 'enfant', desc: 'Le roi du ballon rond ⚽',
+    indice: 'Caché à Kiabi Village… saute sur le four de la fabrique de cookies !' }
+];
+
 /* Mini-tutoriel affiché avant la première partie */
 PB.TUTO = [
   ['👆', "Touche l'écran pour <b>sauter</b>. Reste appuyé pour sauter <b>plus haut</b>."],
@@ -78,6 +89,7 @@ PB.TUTO = [
   ['👦🏽', 'Avec Fiston, appuie sur le bouton ⬇ (ou flèche du bas) pour <b>te baisser</b> sous les ballons volants.'],
   ['🔧', 'À Little Cabana, ramasse l\'<b>objet de chaque métier</b> : ton personnage met le chapeau du métier !'],
   ['🎯', 'Quand le <b>bouton jaune</b> apparaît, touche-le (ou touche X / →) pour <b>lancer</b> ton objet : le piège fait POUF ! 🥖 ✈️ 🥕 🪄'],
+  ['🃏', 'Un <b>personnage</b> est caché dans chaque étape : touche-le pour gagner sa <b>carte</b> ! Pas trouvé ? Recommence autant de fois que tu veux.'],
   ['🐰', 'Au Chapelier Fou, un <b>lapin</b> te donne des carottes. À Kiabi Village, une <b>baguette magique</b> te redonne un ❤️.'],
   ['🎩', 'Au Chapelier Fou, réponds aux <b>énigmes</b> devant les portes pour gagner des points.']
 ];

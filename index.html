@@ -40,6 +40,7 @@
         <div class="ligne">
           <button id="btn-son"></button>
           <button id="btn-intro" class="cache">🎬 Revoir l'intro</button>
+          <button id="btn-cartes">🃏 Mes cartes</button>
         </div>
       </div>
     </section>
@@ -69,7 +70,20 @@
       <div class="panneau">
         <h2>Niveau 1 · Les après-midi de jeux</h2>
         <div id="liste-etapes"></div>
-        <button id="btn-retour-choix">◀ Personnage</button>
+        <div class="ligne">
+          <button id="btn-retour-choix">◀ Personnage</button>
+          <button id="btn-cartes2">🃏 Mes cartes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cartes à collectionner -->
+    <section id="ecran-cartes" class="ecran cache">
+      <div class="panneau">
+        <h2>🃏 Mes cartes</h2>
+        <p id="cartes-compte" class="sous"></p>
+        <div id="liste-cartes" class="ligne"></div>
+        <button id="btn-cartes-retour">◀ Retour</button>
       </div>
     </section>
 
@@ -116,6 +130,7 @@
           <tr><td>Doudous</td><td id="fin-doudous"></td></tr>
           <tr><td>Doudou doré</td><td id="fin-dore"></td></tr>
           <tr id="ligne-metiers"><td>Métiers</td><td id="fin-metiers"></td></tr>
+          <tr id="ligne-carte"><td>Carte</td><td id="fin-carte"></td></tr>
           <tr id="ligne-enigmes"><td>Énigmes</td><td id="fin-enigmes"></td></tr>
         </table>
         <p id="fin-astuce" class="sous"></p>
