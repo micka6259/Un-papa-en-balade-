@@ -379,12 +379,12 @@ PB.jeu = {
           continue;
         }
         if (b.type === 'lapin') {
-          this.donnerArme(P, { type: 'carotte', n: 6, emoji: '🥕' });
+          this.donnerArme(P, { type: 'carotte', n: 3, emoji: '🥕' });
           PB.ui.annonce('🐰 Le lapin t\'aide ! Lance les carottes 🥕');
         } else {
           let txt = '🪄 Baguette magique ! Lance des sorts ✨';
           if (P.coeurs < P.coeursMax) { P.coeurs++; txt = '🪄 +1 ❤️ et des sorts magiques ✨'; }
-          this.donnerArme(P, { type: 'sort', n: 6, emoji: '🪄' });
+          this.donnerArme(P, { type: 'sort', n: 3, emoji: '🪄' });
           PB.ui.annonce(txt);
         }
         P.pts += Math.round(30 * P.diff.multi);
@@ -415,7 +415,7 @@ PB.jeu = {
         o.pris = true; P.nbMetiers++;
         const M2 = PB.METIERS[o.m];
         P.chapeau = M2.chapeau;
-        this.donnerArme(P, { type: 'metier', m: o.m, n: 6, emoji: o.m === 'pompier' ? '💦' : M2.emoji });
+        this.donnerArme(P, { type: 'metier', m: o.m, n: 3, emoji: o.m === 'pompier' ? '💦' : M2.emoji });
         P.pts += Math.round(50 * P.diff.multi);
         PB.ui.annonce(M2.emoji + ' ' + M2.nom + (o.m === 'pompier' ? ' ! Arrose les pièges 💦' : ' ! Lance ' + M2.objet + ' sur les pièges'));
         this.particules(P, o.x, C.SOL - o.h, 12, ['#ffe066', '#ffffff', '#5aa9ff']);
@@ -507,18 +507,19 @@ PB.jeu = {
     } else if (o.t === 'ballonVol') S.ballon(c, sx, o.sol - 20 + Math.sin(P.t * 2 + o.x) * 1.5, 6, o.couleur);
   },
 
-  danger(c, x, y, taille, t, devant) {
-    const r = taille * 0.8 + 3 + Math.sin(t * 8) * 1.5;
-    c.fillStyle = 'rgba(255,30,60,0.28)';
-    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = 'rgba(255,40,60,0.9)'; c.lineWidth = 1;
+  /* Signale un piège qui approche : petit cercle rouge discret + ⚠ juste avant.
+     dist = distance entre le joueur et le piège (rien si loin ou déjà passé) */
+  danger(c, x, y, taille, t, dist) {
+    if (dist < -4 || dist > 150) return;
+    const force = dist > 110 ? (150 - dist) / 40 : 1;          /* apparaît en douceur */
+    const r = taille * 0.7 + 3;
+    c.strokeStyle = `rgba(255,50,70,${(0.55 * force).toFixed(2)})`; c.lineWidth = 1;
     c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke();
-    if (!devant) return;
-    const py = Math.round(y - r - 10 + Math.sin(t * 6) * 1.5), px = Math.round(x);
-    c.fillStyle = '#ff2a3d';
-    c.beginPath(); c.moveTo(px, py - 4); c.lineTo(px + 5, py + 4); c.lineTo(px - 5, py + 4); c.closePath(); c.fill();
-    c.fillStyle = '#ffffff';
-    c.fillRect(px, py - 2, 1, 3); c.fillRect(px, py + 2, 1, 1);
+    if (dist > 90) return;
+    const py = Math.round(y - r - 7), px = Math.round(x);
+    c.fillStyle = 'rgba(255,42,61,0.85)';
+    c.beginPath(); c.moveTo(px, py - 3); c.lineTo(px + 4, py + 3); c.lineTo(px - 4, py + 3); c.closePath(); c.fill();
+    c.fillStyle = '#ffffff'; c.fillRect(px, py - 1, 1, 2); c.fillRect(px, py + 2, 1, 1);
   },
 
   dessinerPartie(c) {
@@ -539,9 +540,9 @@ PB.jeu = {
     for (const o of P.obstacles) {
       const sx = o.x - camX;
       if (sx < -20 || sx > W + 20 || o.eclate) continue;
-      /* halo rouge + panneau ⚠ : "attention, ça fait mal !" */
+      /* petit cercle rouge + ⚠ quand le piège approche */
       const bd = this.boite(o, P) || { x: o.x - 4, y: o.sol - 12, w: 8, h: 12 };
-      this.danger(c, bd.x - camX + bd.w / 2, bd.y + bd.h / 2, Math.max(bd.w, bd.h), P.t, o.x > p.x - 4);
+      this.danger(c, bd.x - camX + bd.w / 2, bd.y + bd.h / 2, Math.max(bd.w, bd.h), P.t, o.x - p.x);
       this.dessinerPiege(c, o, sx, P);
     }
     /* joueur (clignote quand il est invincible) */

@@ -157,6 +157,7 @@ PB.decors = {
         const pf = z.plafond === undefined ? niv.plafond : z.plafond;
         if (pf) this.plafond(pf, a, b, camX, t);
       }
+      this.fondus(c, niv, camX, W, H);
       if (vx(ENTREE) > -20) R(vx(ENTREE), 0, 4, SOL, '#bfc3cc');
     }
     /* décors devant le mur */
@@ -164,6 +165,37 @@ PB.decors = {
       const sx = vx(d.x);
       if (sx < -160 || sx > W + 160) continue;
       this[d.type](sx, SOL, t);
+    }
+  },
+
+  /* Fondu doux entre deux décors (au lieu d'un changement d'un coup).
+     LARGEUR = longueur du fondu de chaque côté, en pixels du jeu ✏️ */
+  LARGEUR_FONDU: 80,
+  couleurSol(z) {
+    if (z.sol === 'balles') return z.balles ? '#e8b64a' : '#48c9c4';
+    if (z.sol === 'moquette') return z.moquette;
+    return { gazon: '#6cbf5a', garage: '#8b9099', rose: '#f3c9cf', damier: '#efe9d2', carreaux: '#ffcccc', dalles: '#c9cdd2',
+      liege: '#d9a066', neige: '#f2f6fb', pierre: '#5d5866', metal: '#3a4270', magie: '#2b1f4f' }[z.sol] || '#e8c9a0';
+  },
+  rgba(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+  },
+  fondus(c, niv, camX, W, H) {
+    const SOL = PB.CONFIG.SOL, L = this.LARGEUR_FONDU, Z = niv.zones;
+    for (let i = 1; i < Z.length - 1; i++) {
+      const A = Z[i], B = Z[i + 1], x = A.a - camX;
+      if (x < -L || x > W + L) continue;
+      const couches = [[0, SOL - 26, A.fond, B.fond], [SOL - 26, 26, A.bas, B.bas], [SOL, H - SOL, this.couleurSol(A), this.couleurSol(B)]];
+      for (const [y, h, ca, cb] of couches) {
+        /* à gauche : on mélange peu à peu la couleur suivante ; à droite : la couleur d'avant s'efface */
+        let g = c.createLinearGradient(x - L, 0, x, 0);
+        g.addColorStop(0, this.rgba(cb, 0)); g.addColorStop(1, this.rgba(cb, 0.5));
+        c.fillStyle = g; c.fillRect(x - L, y, L, h);
+        g = c.createLinearGradient(x, 0, x + L, 0);
+        g.addColorStop(0, this.rgba(ca, 0.5)); g.addColorStop(1, this.rgba(ca, 0));
+        c.fillStyle = g; c.fillRect(x, y, L, h);
+      }
     }
   },
 

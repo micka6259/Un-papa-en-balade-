@@ -262,9 +262,9 @@ PB.NIVEAUX.kiabi.cartes = [
   { id: 'noel', x: 5314, h: 32 }         /* sur les cadeaux de Noël */
 ];
 
-PB.NIVEAUX.cabana.bonus = [{ x: 560, h: 14, type: 'coeur' }];
-PB.NIVEAUX.chapelier.bonus = [{ x: 250, h: 12, type: 'lapin' }, { x: 420, h: 14, type: 'coeur' }];
-PB.NIVEAUX.kiabi.bonus = [{ x: 400, h: 14, type: 'coeur' }, { x: 250, h: 12, type: 'baguette' }, { x: 1200, h: 72, type: 'baguette' }, { x: 2100, h: 82, type: 'baguette' }];
+PB.NIVEAUX.cabana.bonus = [];
+PB.NIVEAUX.chapelier.bonus = [{ x: 250, h: 12, type: 'lapin' }];
+PB.NIVEAUX.kiabi.bonus = [{ x: 250, h: 12, type: 'baguette' }, { x: 2100, h: 82, type: 'baguette' }];
 
 /* =========================================================
    NIVEAUX PLUS LONGS : on ajoute un morceau de parcours
@@ -297,9 +297,9 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750 };
         niv.obstacles.push({ t: TYPES[i % TYPES.length], x, d: DIFF[i % DIFF.length] });
         niv.doudous.push.apply(niv.doudous, ligneDoudous(x + 45, 3, 8));   /* doudous au sol après chaque piège */
       }
-      /* un cœur ❤️ pour récupérer une vie dans chaque morceau */
-      niv.bonus.push({ x: s + L - 60, h: 14, type: 'coeur' });
-      if (id === 'kiabi' || (id === 'chapelier' && n % 2 === 0)) {
+      /* un cœur ❤️ pour récupérer une vie, un morceau sur trois */
+      if (n % 3 === 1) niv.bonus.push({ x: s + L - 60, h: 14, type: 'coeur' });
+      if (n % 3 === 0 && (id === 'kiabi' || id === 'chapelier')) {
         niv.bonus.push({ x: s + 60, h: 12, type: id === 'kiabi' ? 'baguette' : 'lapin' });
       }
     });
