@@ -1,0 +1,214 @@
+/* =========================================================
+   SPRITES : les personnages et objets, dessinés pixel par
+   pixel avec des petits rectangles.  ✏️ couleurs modifiables
+   ========================================================= */
+window.PB = window.PB || {};
+
+PB.LOOKS = {
+  papa: { peau: '#6b4226', cheveux: '#141414', barbe: '#1c1410', haut: '#2f6fb0', hautOmbre: '#245a91', bas: '#2b3550', basOmbre: '#20283d', chaussures: '#f2f2f2', motif: 'veste' },
+  fiston: {
+    hiver: { peau: '#c68a5e', cheveux: '#3a2414', haut: '#1d1f26', hautOmbre: '#3a3d48', bas: '#1f2a4a', basOmbre: '#172038', chaussures: '#f5f5f5', motif: 'doudoune' },
+    ete:   { peau: '#c68a5e', cheveux: '#3a2414', haut: '#f4f4f0', hautOmbre: '#d6d6cc', bas: '#f08a3c', basOmbre: '#c96d28', chaussures: '#f5f5f5', motif: 'palmier', court: true }
+  }
+};
+
+/* Proportions : adulte = 32 pixels de haut, enfant = 20 */
+PB.GEO = {
+  adulte: { tete: 8, teteL: 8, corps: 11, corpsL: 10, jambe: 11, bras: 9, enfant: false },
+  enfant: { tete: 7, teteL: 7, corps: 6, corpsL: 8, jambe: 5, bras: 5, enfant: true }
+};
+
+PB.sprites = {
+  c: null,
+  R(x, y, w, h, col) { this.c.fillStyle = col; this.c.fillRect(Math.round(x), Math.round(y), w, h); },
+
+  /* Un personnage vu de profil (il regarde à droite).
+     cx = milieu, pied = bas des pieds, f = image d'animation,
+     etat = 'debout' | 'cours' | 'saut' | 'baisse' */
+  humain(c, cx, pied, L, G, f, etat) {
+    this.c = c;
+    const R = this.R.bind(this);
+    let g = G;
+    if (etat === 'baisse') g = Object.assign({}, G, { jambe: 1, corps: 4, bras: 3 });
+    const sw = etat === 'cours' ? [-2, -1, 2, 1][f % 4] : (etat === 'saut' ? 2 : 0);
+    const y = pied - (etat === 'cours' && f % 2 ? 1 : 0);
+    const jy = y - 2 - g.jambe;
+    const ty = jy - g.corps;
+    const hy = ty - g.tete;
+    const demi = g.corpsL / 2;
+    const jambe = (x, ombre) => {
+      R(x, jy, 3, g.jambe, ombre ? L.basOmbre : L.bas);
+      if (L.court && g.jambe > 2) R(x, jy + Math.ceil(g.jambe / 2), 3, g.jambe - Math.ceil(g.jambe / 2), L.peau);
+      R(x, jy + g.jambe, 4, 2, L.chaussures);
+    };
+    const bras = (x, ombre) => {
+      R(x, ty + 1, 3, L.court ? 2 : g.bras, ombre ? L.hautOmbre : L.haut);
+      if (L.court) R(x, ty + 3, 3, g.bras - 2, L.peau);
+      R(x, ty + 1 + g.bras, 3, 2, L.peau);
+    };
+    bras(cx - 2 + sw, true);
+    jambe(cx - 2 - sw, true);
+    R(cx - demi, ty, g.corpsL, g.corps, L.haut);
+    if (L.motif === 'veste') { R(cx + 1, ty + 2, 1, g.corps - 2, L.hautOmbre); R(cx, ty, 3, 2, '#eeeeee'); }
+    if (L.motif === 'doudoune') { for (let k = 2; k < g.corps; k += 2) R(cx - demi, ty + k, g.corpsL, 1, L.hautOmbre); }
+    if (L.motif === 'palmier' && g.corps > 4) {
+      R(cx, ty + 2, 1, 4, '#8a5a2b'); R(cx - 2, ty + 1, 5, 1, '#2e9e4f'); R(cx - 2, ty + 2, 1, 1, '#2e9e4f'); R(cx + 2, ty + 2, 1, 1, '#2e9e4f');
+    }
+    jambe(cx - 1 + sw, false);
+    bras(cx - 1 - sw, false);
+    /* tête */
+    const hx = cx - g.teteL / 2 + 1;
+    R(hx, hy, g.teteL, g.tete, L.peau);
+    R(hx - 1, hy - 1, g.teteL + 1, 3, L.cheveux);
+    R(hx - 1, hy + 1, 3, 3, L.cheveux);
+    if (g.enfant) { R(hx, hy - 2, g.teteL - 1, 1, L.cheveux); R(hx + g.teteL - 1, hy, 1, 1, L.cheveux); }
+    R(hx + g.teteL - 3, hy + 3, 1, 2, '#120c08');
+    if (this.chapeau) this.dessinChapeau(R, hx, hy, g.teteL, this.chapeau);
+    if (L.barbe) { R(hx + 1, hy + g.tete - 3, g.teteL - 1, 3, L.barbe); R(hx + 3, hy + 2, 2, 1, L.barbe); }
+    else R(hx + g.teteL - 3, hy + g.tete - 2, 2, 1, '#6e3b2a');
+  },
+
+  /* Chapeau du métier (Little Cabana) */
+  chapeau: null,
+  dessinChapeau(R, hx, hy, l, type) {
+    if (type === 'casque') { R(hx - 2, hy - 4, l + 3, 4, '#d62828'); R(hx - 3, hy - 1, l + 6, 1, '#a51d1d'); R(hx + l - 3, hy - 3, 2, 2, '#ffd23f'); }
+    else if (type === 'casquette') { R(hx - 1, hy - 3, l + 1, 3, '#2f6fb0'); R(hx + l - 1, hy - 1, 4, 1, '#245a91'); }
+    else if (type === 'toque') { R(hx, hy - 8, l, 6, '#ffffff'); R(hx - 1, hy - 9, l + 2, 3, '#ffffff'); R(hx - 1, hy - 2, l + 1, 2, '#e6e6e6'); }
+    else if (type === 'bonnet') { R(hx - 1, hy - 3, l + 1, 3, '#ff9ad5'); R(hx + 2, hy - 5, 3, 2, '#ffffff'); }
+    else if (type === 'visiere') { R(hx - 1, hy - 2, l + 1, 2, '#ff5a5a'); R(hx + l - 1, hy - 1, 4, 1, '#ff5a5a'); }
+    else if (type === 'papier') { this.c.fillStyle = '#f6f2e6'; this.c.beginPath(); this.c.moveTo(hx - 2, hy - 1); this.c.lineTo(hx + l / 2, hy - 9); this.c.lineTo(hx + l + 2, hy - 1); this.c.fill(); }
+    else if (type === 'paille') { R(hx - 3, hy - 1, l + 6, 1, '#e3c26b'); R(hx, hy - 4, l, 3, '#e3c26b'); R(hx, hy - 2, l, 1, '#d62828'); }
+  },
+
+  /* Objets des métiers (assez gros pour qu'on les voie bien) */
+  objetMetier(c, x, y, m, t) {
+    this.c = c;
+    const R = this.R.bind(this);
+    y = Math.round(y + Math.sin(t * 3) * 2);
+    c.fillStyle = 'rgba(255,255,200,0.45)'; c.beginPath(); c.arc(x, y, 10 + Math.sin(t * 5), 0, Math.PI * 2); c.fill();
+    if (m === 'nounou') { R(x - 3, y - 4, 6, 10, '#f4f4f4'); R(x - 3, y - 1, 6, 4, '#ffffff'); R(x - 2, y - 7, 4, 3, '#ff9ad5'); R(x - 1, y - 9, 2, 2, '#f2c27a'); }
+    else if (m === 'mecanicien') { R(x - 7, y - 1, 10, 3, '#9aa3ad'); R(x + 2, y - 4, 4, 3, '#9aa3ad'); R(x + 2, y + 2, 4, 3, '#9aa3ad'); R(x - 8, y - 2, 3, 5, '#d62828'); }
+    else if (m === 'pompier') { R(x - 8, y, 8, 3, '#d62828'); R(x, y - 1, 6, 5, '#222'); R(x + 6, y, 3, 3, '#c98d4e'); R(x - 10, y - 2, 3, 6, '#f2c27a'); }
+    else if (m === 'nageur') { c.strokeStyle = '#ff5a5a'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 5, 0, Math.PI * 2); c.stroke(); R(x - 1, y - 7, 2, 3, '#ffffff'); R(x - 1, y + 4, 2, 3, '#ffffff'); }
+    else if (m === 'maitre') { c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(x + 8, y); c.lineTo(x - 8, y - 5); c.lineTo(x - 3, y + 1); c.lineTo(x - 8, y + 5); c.fill(); }
+    else if (m === 'cuisinier') { R(x - 1, y - 8, 2, 10, '#9aa3ad'); c.fillStyle = '#9aa3ad'; c.beginPath(); c.arc(x, y + 3, 4, 0, Math.PI); c.fill(); R(x - 4, y + 2, 8, 1, '#9aa3ad'); }
+    else if (m === 'marchand') { R(x - 6, y - 1, 12, 7, '#c98d4e'); R(x - 6, y + 1, 12, 1, '#a8733a'); c.strokeStyle = '#a8733a'; c.lineWidth = 1; c.beginPath(); c.arc(x, y - 1, 5, Math.PI, 0); c.stroke(); R(x - 4, y - 3, 3, 3, '#e8423f'); R(x + 1, y - 3, 3, 3, '#7bd389'); }
+    else if (m === 'boulanger') { R(x - 9, y - 1, 18, 4, '#d9a05b'); R(x - 8, y - 2, 16, 1, '#e8b877'); for (let k = -6; k < 8; k += 4) R(x + k, y - 1, 2, 1, '#f3d8a8'); }
+  },
+
+  /* Ballons "déguisés" selon le décor (Kiabi Village) */
+  ballonSkin(c, x, cy, r, t, skin) {
+    this.c = c;
+    if (skin === 'cookie') {
+      c.fillStyle = '#c98d4e'; c.beginPath(); c.arc(x, cy, r, 0, Math.PI * 2); c.fill();
+      for (let k = 0; k < 5; k++) { const a = t * 3 + k * 1.3; this.R(x + Math.cos(a) * (r - 3) - 1, cy + Math.sin(a) * (r - 3) - 1, 2, 2, '#4a2c16'); }
+    } else if (skin === 'oeuf') {
+      c.fillStyle = '#ff9ad5'; c.beginPath(); c.ellipse(x, cy, r - 1, r + 1, Math.sin(t * 6) * 0.3, 0, Math.PI * 2); c.fill();
+      this.R(x - r + 2, cy - 1, 2 * r - 4, 2, '#5aa9ff'); this.R(x - r + 3, cy + 3, 2 * r - 6, 1, '#ffe066');
+    } else if (skin === 'neige') {
+      c.fillStyle = '#ffffff'; c.beginPath(); c.arc(x, cy, r, 0, Math.PI * 2); c.fill();
+      this.R(x + 1, cy + 1, 3, 3, '#d6e2ef');
+    } else this.ballonPlage(c, x, cy, r, t);
+  },
+
+  papa(c, cx, pied, f, etat) { this.humain(c, cx, pied, PB.LOOKS.papa, PB.GEO.adulte, f, etat); },
+  fiston(c, cx, pied, f, etat, tenue) { this.humain(c, cx, pied, PB.LOOKS.fiston[tenue || 'hiver'], PB.GEO.enfant, f, etat); },
+
+  /* Papa qui porte Fiston sur le dos */
+  duo(c, cx, pied, f, etat, tenue) {
+    this.c = c;
+    const R = this.R.bind(this);
+    const F = PB.LOOKS.fiston[tenue || 'hiver'];
+    const ty = pied - (etat === 'cours' && f % 2 ? 1 : 0) - 24;
+    const balance = etat === 'cours' ? (f % 2) : 0;
+    R(cx - 9, ty - 4 + balance, 7, 9, F.haut);
+    R(cx - 10, ty + 4 + balance, 3, 4, F.court ? F.peau : F.bas);
+    R(cx - 11, ty + 8 + balance, 3, 2, F.chaussures);
+    this.humain(c, cx, pied, PB.LOOKS.papa, PB.GEO.adulte, f, etat);
+    this.c = c;
+    const hx = cx - 9, hy = ty - 11 + balance;
+    R(hx, hy, 7, 7, F.peau);
+    R(hx - 1, hy - 2, 8, 3, F.cheveux); R(hx - 1, hy, 2, 3, F.cheveux);
+    R(hx + 5, hy + 3, 1, 1, '#120c08'); R(hx + 4, hy + 5, 2, 1, '#6e3b2a');
+    R(cx - 4, ty + 1, 8, 2, F.haut); R(cx + 4, ty + 1, 2, 2, F.peau);
+  },
+
+  /* Dessine le personnage choisi */
+  joueur(c, id, cx, pied, f, etat, tenue) {
+    if (id === 'papa') this.papa(c, cx, pied, f, etat === 'baisse' ? 'cours' : etat);
+    else if (id === 'fiston') this.fiston(c, cx, pied, f, etat, tenue);
+    else this.duo(c, cx, pied, f, etat === 'baisse' ? 'cours' : etat, tenue);
+  },
+
+  /* ---------- Objets ---------- */
+  doudou(c, x, y, dore, t) {
+    this.c = c;
+    const R = this.R.bind(this);
+    const col = dore ? '#f5c542' : '#a8703c', clair = dore ? '#fff0b0' : '#dcaa72', fonce = dore ? '#c9952a' : '#7a4c24';
+    y = Math.round(y + Math.sin(t * 4 + x * 0.1) * 1.5);
+    R(x - 4, y - 6, 3, 3, col); R(x + 1, y - 6, 3, 3, col);
+    R(x - 3, y - 5, 6, 5, col);
+    R(x - 1, y - 2, 2, 2, clair);
+    R(x - 2, y - 4, 1, 1, '#1a1010'); R(x + 1, y - 4, 1, 1, '#1a1010');
+    R(x - 3, y, 6, 5, col); R(x - 1, y + 1, 2, 2, clair);
+    R(x - 4, y + 1, 1, 3, fonce); R(x + 3, y + 1, 1, 3, fonce);
+    if (dore && Math.sin(t * 6) > 0.2) { R(x + 5, y - 9, 1, 3, '#ffffff'); R(x + 4, y - 8, 3, 1, '#ffffff'); }
+  },
+
+  /* Ballon de plage qui rebondit */
+  ballonPlage(c, x, cy, r, t) {
+    const cols = ['#ff5a5a', '#ffd23f', '#3fa7ff', '#ffffff'];
+    for (let i = 0; i < 4; i++) {
+      c.fillStyle = cols[i]; c.beginPath(); c.moveTo(x, cy);
+      c.arc(x, cy, r, t * 3 + i * Math.PI / 2, t * 3 + (i + 1) * Math.PI / 2); c.fill();
+    }
+    this.c = c; this.R(x - 3, cy - 4, 2, 2, 'rgba(255,255,255,0.8)');
+  },
+
+  /* Ballon de baudruche avec sa ficelle */
+  ballon(c, x, cy, r, couleur) {
+    c.fillStyle = couleur; c.beginPath(); c.ellipse(x, cy, r, r + 1, 0, 0, Math.PI * 2); c.fill();
+    this.c = c;
+    this.R(x - 3, cy - 4, 2, 3, 'rgba(255,255,255,0.75)');
+    this.R(x - 1, cy + r + 1, 2, 1, couleur);
+    this.R(x, cy + r + 2, 1, 7, 'rgba(255,255,255,0.8)');
+  },
+
+  /* Glace renversée par terre (le cornet pointe vers le haut) */
+  cornet(c, x, sol, parfum) {
+    this.c = c;
+    const R = this.R.bind(this);
+    R(x - 7, sol - 3, 14, 3, parfum); R(x - 5, sol - 5, 10, 2, parfum);
+    c.fillStyle = '#d9a05b'; c.beginPath(); c.moveTo(x - 4, sol - 4); c.lineTo(x + 4, sol - 4); c.lineTo(x, sol - 15); c.closePath(); c.fill();
+    R(x - 2, sol - 9, 1, 1, '#a8733a'); R(x + 1, sol - 7, 1, 1, '#a8733a'); R(x - 1, sol - 6, 1, 1, '#a8733a');
+  },
+
+  /* Glace qui tombe du ciel (cornet vers le bas) */
+  glaceTombe(c, x, bas, parfum) {
+    this.c = c;
+    c.fillStyle = '#d9a05b'; c.beginPath(); c.moveTo(x - 4, bas - 9); c.lineTo(x + 4, bas - 9); c.lineTo(x, bas); c.closePath(); c.fill();
+    c.fillStyle = parfum; c.beginPath(); c.arc(x, bas - 11, 5, 0, Math.PI * 2); c.fill();
+    this.R(x - 2, bas - 14, 2, 2, 'rgba(255,255,255,0.7)');
+  },
+
+  ombre(c, x, sol, l) {
+    c.fillStyle = 'rgba(0,0,0,0.22)'; c.beginPath(); c.ellipse(x, sol, l, 2, 0, 0, Math.PI * 2); c.fill();
+  },
+
+  /* La voiture de Papa (x = gauche, sol = bas des roues) */
+  voiture(c, x, sol, t) {
+    this.c = c;
+    const R = this.R.bind(this);
+    R(x + 8, sol - 20, 26, 9, '#c93434');
+    R(x + 11, sol - 18, 10, 6, '#bfe3f5'); R(x + 23, sol - 18, 9, 6, '#bfe3f5');
+    R(x, sol - 12, 46, 8, '#e04444');
+    R(x, sol - 12, 46, 2, '#f06a6a');
+    R(x + 43, sol - 10, 3, 2, '#ffe680'); R(x, sol - 10, 2, 2, '#ff8a3c');
+    R(x + 2, sol - 5, 42, 1, '#9b2424');
+    for (const rx of [x + 10, x + 36]) {
+      c.fillStyle = '#1b1b1f'; c.beginPath(); c.arc(rx, sol - 4, 4, 0, Math.PI * 2); c.fill();
+      R(rx - 1, sol - 5, 2, 2, '#aaaaaa');
+      R(rx + Math.round(Math.cos(t * 12) * 2) - 0.5, sol - 4 + Math.round(Math.sin(t * 12) * 2) - 0.5, 1, 1, '#dddddd');
+    }
+  }
+};

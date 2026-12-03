@@ -1,0 +1,206 @@
+/* =========================================================
+   INTERFACE : écrans, HUD, dialogues, choix du personnage
+   ========================================================= */
+window.PB = window.PB || {};
+
+PB.ui = {
+  $(id) { return document.getElementById(id); },
+
+  init() {
+    const $ = this.$.bind(this), S = PB.storage;
+    this.majSon();
+    $('btn-jouer').onclick = () => {
+      PB.audio.init(); PB.audio.jouer('clic');
+      if (!S.d.introVue) { this.montrer(null); PB.jeu.lancerIntro(); this.$('btn-passer').classList.remove('cache'); }
+      else this.allerChoix();
+    };
+    $('btn-intro').onclick = () => { PB.audio.init(); this.montrer(null); PB.jeu.lancerIntro(); $('btn-passer').classList.remove('cache'); };
+    $('btn-son').onclick = () => { S.regler('son', !S.d.son); PB.audio.init(); this.majSon(); PB.audio.jouer('clic'); };
+    $('btn-passer').onclick = (e) => { e.stopPropagation(); this.dialogue(null); PB.storage.regler('introVue', true); this.allerChoix(); };
+    $('dialogue').onclick = (e) => { e.stopPropagation(); PB.jeu.avancerDialogue(); };
+    $('btn-continuer').onclick = () => { PB.audio.jouer('clic'); this.allerNiveaux(); };
+    $('btn-retour-choix').onclick = () => { PB.audio.jouer('clic'); this.allerChoix(); };
+    $('btn-pause').onclick = (e) => { e.stopPropagation(); PB.jeu.pause(); };
+    $('btn-reprendre').onclick = () => PB.jeu.reprendre();
+    $('btn-recommencer').onclick = () => { this.montrer(null); PB.jeu.demarrer(PB.jeu.partie.etape); };
+    $('btn-quitter').onclick = () => this.allerNiveaux();
+    $('btn-rejouer').onclick = () => { PB.audio.jouer('clic'); this.montrer(null); PB.jeu.demarrer(PB.jeu.partie.etape); };
+    $('btn-etapes').onclick = () => { PB.audio.jouer('clic'); this.allerNiveaux(); };
+    $('btn-suivant').onclick = () => {
+      PB.audio.jouer('ouvrir');
+      const i = PB.ETAPES.findIndex(e => e.id === PB.jeu.partie.etape);
+      this.montrer(null); PB.jeu.partie = null; PB.jeu.lancerRoute(PB.ETAPES[i + 1].id);
+    };
+    $('btn-tuto-ok').onclick = () => { S.regler('tutoVu', true); this.montrer(null); PB.jeu.lancerRoute(this.etapeChoisie); };
+
+    /* tutoriel */
+    $('tuto-liste').innerHTML = PB.TUTO.map(([ico, txt]) => `<li><span>${ico}</span><p>${txt}</p></li>`).join('');
+
+    /* cartes des personnages */
+    const cartes = $('cartes-persos');
+    cartes.innerHTML = '';
+    for (const id of Object.keys(PB.CONFIG.PERSOS)) {
+      const P = PB.CONFIG.PERSOS[id];
+      const b = document.createElement('button');
+      b.className = 'carte-perso'; b.dataset.id = id;
+      b.innerHTML = `<canvas width="40" height="44"></canvas><b>${P.nom}</b><small>${P.desc}</small>`;
+      b.onclick = () => { S.regler('perso', id); PB.audio.jouer('blip'); this.majChoix(); };
+      cartes.appendChild(b);
+    }
+    document.querySelectorAll('[data-tenue]').forEach(b => b.onclick = () => { S.regler('tenue', b.dataset.tenue); PB.audio.jouer('blip'); this.majChoix(); });
+    document.querySelectorAll('[data-diff]').forEach(b => b.onclick = () => { S.regler('difficulte', b.dataset.diff); PB.audio.jouer('blip'); this.majChoix(); });
+    if (S.d.introVue) $('btn-intro').classList.remove('cache');
+    this.montrer('accueil');
+  },
+
+  majSon() {
+    PB.audio.actif = PB.storage.d.son;
+    this.$('btn-son').textContent = PB.storage.d.son ? '🔊 Son : oui' : '🔇 Son : non';
+  },
+
+  /* Affiche un écran (ou aucun avec null) */
+  montrer(nom) {
+    document.querySelectorAll('.ecran').forEach(e => e.classList.toggle('cache', e.id !== 'ecran-' + nom));
+    const enJeu = PB.jeu.etat === 'jeu' || PB.jeu.etat === 'pause' || PB.jeu.etat === 'enigme';
+    this.$('hud').classList.toggle('cache', !enJeu && PB.jeu.etat !== 'fin');
+    this.$('btn-baisse').classList.toggle('cache', !(enJeu && PB.jeu.partie && PB.jeu.partie.perso.baisser) || nom !== null);
+  },
+
+  allerChoix() {
+    PB.musique.stop();
+    PB.jeu.etat = 'choix'; PB.jeu.partie = null;
+    this.$('btn-passer').classList.add('cache');
+    this.dialogue(null);
+    this.majChoix();
+    this.montrer('choix');
+  },
+
+  majChoix() {
+    const S = PB.storage.d;
+    document.querySelectorAll('.carte-perso').forEach(b => {
+      b.classList.toggle('actif', b.dataset.id === S.perso);
+      const c = b.querySelector('canvas').getContext('2d');
+      c.clearRect(0, 0, 40, 44);
+      PB.sprites.joueur(c, b.dataset.id, 22, 42, 0, 'debout', S.tenue);
+    });
+    document.querySelectorAll('[data-tenue]').forEach(b => b.classList.toggle('actif', b.dataset.tenue === S.tenue));
+    document.querySelectorAll('[data-diff]').forEach(b => b.classList.toggle('actif', b.dataset.diff === S.difficulte));
+  },
+
+  allerNiveaux() {
+    PB.musique.stop();
+    PB.jeu.etat = 'niveaux'; PB.jeu.partie = null;
+    const liste = this.$('liste-etapes');
+    liste.innerHTML = '';
+    PB.ETAPES.forEach((e, i) => {
+      const r = PB.storage.record(e.id);
+      e.dispo = i === 0 || PB.storage.record(PB.ETAPES[i - 1].id).etoiles > 0;
+      const b = document.createElement('button');
+      b.className = 'carte-etape' + (e.dispo ? '' : ' bloque');
+      b.innerHTML = `<span class="emo">${e.emoji}</span><b>${e.nom}</b><small>${e.ville}</small>` +
+        (e.dispo ? `<span class="etoiles">${'★'.repeat(r.etoiles)}${'☆'.repeat(3 - r.etoiles)}</span><small>Record : ${r.score}</small>` : `<small>🔒 Finis d'abord<br>${PB.ETAPES[i - 1].nom}</small>`);
+      if (e.dispo) b.onclick = () => {
+        PB.audio.init(); PB.audio.jouer('ouvrir');
+        this.etapeChoisie = e.id;
+        if (!PB.storage.d.tutoVu) this.montrer('tuto');
+        else { this.montrer(null); PB.jeu.lancerRoute(e.id); }
+      };
+      liste.appendChild(b);
+    });
+    this.montrer('niveaux');
+  },
+
+  /* Énigme du Chapelier Fou : 3 réponses mélangées */
+  enigme(q) {
+    const $ = this.$.bind(this);
+    $('enigme-question').textContent = q.q;
+    $('enigme-retour').textContent = '';
+    const choix = $('enigme-choix');
+    choix.innerHTML = '';
+    const reps = q.r.map((txt, i) => ({ txt, bonne: i === 0 })).sort(() => Math.random() - 0.5);
+    let fini = false;
+    for (const r of reps) {
+      const b = document.createElement('button');
+      b.textContent = r.txt;
+      b.onclick = () => {
+        if (fini) return;
+        fini = true;
+        b.classList.add(r.bonne ? 'bon' : 'faux');
+        PB.audio.jouer(r.bonne ? 'bon' : 'faux');
+        $('enigme-retour').textContent = r.bonne ? '🎉 Bravo !' : 'Raté ! La réponse était : ' + q.r[0];
+        setTimeout(() => PB.jeu.repondre(r.bonne), r.bonne ? 900 : 1800);
+      };
+      choix.appendChild(b);
+    }
+    this.montrer('enigme');
+  },
+
+  dialogue(ligne) {
+    const d = this.$('dialogue');
+    if (!ligne) { d.classList.add('cache'); return; }
+    d.classList.remove('cache');
+    d.classList.toggle('droite', ligne.qui === 'Papa');
+    this.$('dlg-nom').textContent = ligne.qui;
+    this.$('dlg-texte').textContent = ligne.texte;
+  },
+
+  annonce(txt) {
+    const a = this.$('annonce');
+    a.textContent = txt; a.classList.remove('cache');
+    clearTimeout(this.minuteurAnnonce);
+    this.minuteurAnnonce = setTimeout(() => a.classList.add('cache'), 2200);
+  },
+
+  bandeau(txt) {
+    const b = this.$('bandeau');
+    if (!txt) { b.classList.add('cache'); return; }
+    b.textContent = txt; b.classList.remove('cache');
+    this.$('btn-passer').classList.add('cache');
+  },
+
+  debutPartie(P) {
+    this.cacheHud = {};
+    this.$('annonce').classList.add('cache');
+    this.montrer(null);
+    this.hud(P, true);
+  },
+
+  /* Met à jour le score, les cœurs, les doudous et la barre */
+  hud(P, force) {
+    const k = this.cacheHud || (this.cacheHud = {});
+    const score = PB.jeu.score(P);
+    if (force || k.score !== score) { k.score = score; this.$('hud-score').textContent = score; }
+    const coeurs = '❤️'.repeat(Math.max(0, P.coeurs)) + '🤍'.repeat(Math.max(0, P.coeursMax - P.coeurs));
+    if (force || k.coeurs !== coeurs) { k.coeurs = coeurs; this.$('hud-coeurs').textContent = coeurs; }
+    const dd = '🧸 ' + P.nbDoudous + (P.dore ? ' ⭐' : '') + ' ' + P.metiers.filter(o => o.pris).map(o => PB.METIERS[o.m].emoji).join('');
+    if (force || k.dd !== dd) { k.dd = dd; this.$('hud-doudous').textContent = dd; }
+    const pc = Math.min(100, Math.round(P.p.x / P.niv.fin * 100));
+    if (force || k.pc !== pc) { k.pc = pc; this.$('hud-progres').style.width = pc + '%'; this.$('hud-auto').style.left = pc + '%'; }
+    const combo = P.combo > 1 && P.t - P.dernier < 1.2 ? 'Combo x' + P.combo : '';
+    if (force || k.combo !== combo) { k.combo = combo; this.$('hud-combo').textContent = combo; }
+  },
+
+  fin(P) {
+    const $ = this.$.bind(this);
+    const gagne = P.fin === 'gagne';
+    $('fin-titre').textContent = gagne ? 'Bravo !' : 'Oh non…';
+    $('fin-sous').textContent = gagne ? PB.NIVEAUX[P.etape].nom + ' terminé !' : 'Plus de cœurs… on réessaie ?';
+    $('fin-etoiles').innerHTML = gagne ? [1, 2, 3].map(i => `<span class="${i <= P.etoiles ? 'on' : ''}">★</span>`).join('') : '';
+    $('fin-score').textContent = P.scoreFinal;
+    $('fin-doudous').textContent = P.nbDoudous + ' / ' + P.doudous.length;
+    $('fin-dore').textContent = P.dore ? 'trouvé ⭐' : 'pas trouvé';
+    $('fin-record').classList.toggle('cache', !P.record);
+    $('ligne-enigmes').classList.toggle('cache', !P.enigmes.length);
+    $('ligne-metiers').classList.toggle('cache', !P.metiers.length);
+    $('fin-metiers').textContent = P.nbMetiers + ' / ' + P.metiers.length + ' ' + P.metiers.filter(o => o.pris).map(o => PB.METIERS[o.m].emoji).join('');
+    $('fin-enigmes').textContent = P.nbEnigmesOk + ' / ' + P.enigmes.length;
+    const i = PB.ETAPES.findIndex(e => e.id === P.etape);
+    const suivante = gagne && PB.ETAPES[i + 1];
+    $('btn-suivant').classList.toggle('cache', !suivante);
+    if (suivante) $('btn-suivant').textContent = 'Étape suivante : ' + suivante.nom + ' ▶';
+    if (gagne && !suivante) $('fin-sous').textContent = '🏆 Niveau 1 terminé ! Bravo Papa et Fiston !';
+    $('fin-astuce').textContent = !gagne ? 'Astuce : saute un peu avant l\'obstacle.' :
+      (P.etoiles < 2 ? '⭐⭐ : ramasse au moins 70 % des doudous.' : (P.etoiles < 3 ? '⭐⭐⭐ : trouve aussi le doudou doré (vers la piscine à balles !).' : 'Parfait ! Essaie un niveau plus difficile.'));
+    this.montrer('fin');
+  }
+};

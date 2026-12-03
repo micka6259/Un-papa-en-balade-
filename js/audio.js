@@ -1,0 +1,69 @@
+/* =========================================================
+   SONS — tous fabriqués par le code (aucun fichier audio)
+   grâce à la Web Audio API du navigateur.
+   ========================================================= */
+window.PB = window.PB || {};
+
+PB.audio = {
+  ctx: null,
+  actif: true,
+
+  /* Le navigateur n'autorise le son qu'après un geste du joueur */
+  init() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  },
+
+  note(freq, duree, type = 'sine', volume = 0.15, delai = 0) {
+    if (!this.actif || !this.ctx) return;
+    const t = this.ctx.currentTime + delai;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(volume, t + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + duree);
+    osc.connect(gain).connect(this.ctx.destination);
+    osc.start(t);
+    osc.stop(t + duree + 0.05);
+  },
+
+  /* Son de cloche (plusieurs notes superposées) */
+  cloche(freq, delai = 0, volume = 0.12) {
+    this.note(freq, 1.3, 'sine', volume, delai);
+    this.note(freq * 2.01, 0.7, 'sine', volume * 0.35, delai);
+    this.note(freq * 3.02, 0.35, 'triangle', volume * 0.12, delai);
+  },
+
+  jouer(nom) {
+    switch (nom) {
+      case 'piece':   this.note(988, 0.08, 'square', 0.05); this.note(1319, 0.18, 'square', 0.05, 0.07); break;
+      case 'objet':   [523, 659, 784].forEach((f, i) => this.note(f, 0.18, 'triangle', 0.12, i * 0.07)); break;
+      case 'carte':   [784, 988, 1175].forEach((f, i) => this.cloche(f, i * 0.09, 0.07)); break;
+      case 'petale':  [523, 659, 784, 1047, 1319].forEach((f, i) => this.cloche(f, i * 0.11, 0.1)); break;
+      case 'blip':    this.note(660, 0.05, 'triangle', 0.05); break;
+      case 'clic':    this.note(440, 0.04, 'triangle', 0.06); break;
+      case 'bon':     this.note(784, 0.12, 'triangle', 0.12); this.note(1047, 0.22, 'triangle', 0.12, 0.1); break;
+      case 'faux':    this.note(196, 0.25, 'sawtooth', 0.06); this.note(165, 0.3, 'sawtooth', 0.06, 0.12); break;
+      case 'tic':     this.note(1200, 0.04, 'square', 0.04); break;
+      case 'ouvrir':  [392, 523, 659, 784].forEach((f, i) => this.note(f, 0.2, 'triangle', 0.09, i * 0.06)); break;
+      case 'victoire': {
+        const air = [659, 784, 880, 1047, 880, 1047, 1319, 1568];
+        air.forEach((f, i) => this.cloche(f, i * 0.22, 0.11));
+        break;
+      }
+      case 'defaite': [392, 349, 311, 262].forEach((f, i) => this.note(f, 0.4, 'triangle', 0.1, i * 0.22)); break;
+      case 'saut':    this.note(420, 0.12, 'square', 0.04); this.note(640, 0.1, 'square', 0.03, 0.05); break;
+      case 'saut2':   this.note(700, 0.1, 'square', 0.04); this.note(940, 0.1, 'square', 0.03, 0.05); break;
+      case 'doudou':  this.note(880 + Math.random() * 200, 0.09, 'triangle', 0.08); break;
+      case 'dore':    [784, 988, 1175, 1568].forEach((f, i) => this.cloche(f, i * 0.08, 0.09)); break;
+      case 'aie':     this.note(220, 0.18, 'square', 0.07); this.note(150, 0.25, 'square', 0.06, 0.08); break;
+      case 'klaxon':  this.note(392, 0.18, 'square', 0.05); this.note(392, 0.25, 'square', 0.05, 0.25); break;
+      case 'feu':     this.note(80 + Math.random() * 60, 0.35, 'sawtooth', 0.03); break;
+    }
+  }
+};

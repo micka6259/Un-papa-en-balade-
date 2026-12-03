@@ -1,0 +1,76 @@
+/* =========================================================
+   TEXTES DU JEU  ✏️ (fichier facile à modifier)
+   ========================================================= */
+window.PB = window.PB || {};
+
+/* Dialogue de l'introduction (qui parle, ce qu'il dit) */
+PB.INTRO = [
+  { qui: 'Fiston', texte: "Papa ! On va où aujourd'hui ?" },
+  { qui: 'Papa', texte: "On part en balade, Fiston ! Little Cabana, le Chapelier Fou et Kiabi Village !" },
+  { qui: 'Fiston', texte: 'Ouiii ! Je prends mes doudous !' },
+  { qui: 'Papa', texte: 'Attention, il paraît qu\'il y a des ballons et des glaces partout sur la route…' },
+  { qui: 'Fiston', texte: 'Pas grave, on va tout sauter ! En voiture !' }
+];
+
+/* Les étapes du niveau 1.
+   Une étape se débloque quand on a fini la précédente.
+   dialogue = ce que disent Papa et Fiston dans la voiture */
+PB.ETAPES = [
+  { id: 'cabana', nom: 'Little Cabana', ville: 'Croix', emoji: '🌈', dialogue: [
+    { qui: 'Papa', texte: 'À Little Cabana, on va essayer plein de métiers : nounou, mécanicien, pompier, boulanger…' },
+    { qui: 'Fiston', texte: "Et je ramasse l'objet de chaque métier ! La lance à incendie, la baguette…" },
+    { qui: 'Papa', texte: 'Exactement ! Et attention aux ballons de plage, ça rebondit partout !' }
+  ] },
+  { id: 'chapelier', nom: 'Le Chapelier Fou', ville: "Villeneuve-d'Ascq", emoji: '🎩', dialogue: [
+    { qui: 'Papa', texte: 'Prochaine étape : le Chapelier Fou !' },
+    { qui: 'Fiston', texte: "C'est vrai qu'il y a des énigmes à résoudre ?" },
+    { qui: 'Papa', texte: 'Oui ! Devant chaque porte à chapeau, trouve la bonne réponse pour gagner des points.' }
+  ] },
+  { id: 'kiabi', nom: 'Kiabi Village', ville: "Villeneuve-d'Ascq", emoji: '🧸', dialogue: [
+    { qui: 'Fiston', texte: 'Et maintenant, on va où ?' },
+    { qui: 'Papa', texte: "À Kiabi Village ! Il y a une fabrique de cookies, Pâques, Noël…" },
+    { qui: 'Papa', texte: "… et on va découvrir le nouveau monde d'Harry Potter !" },
+    { qui: 'Fiston', texte: 'Trop bien ! Je vais devenir un vrai sorcier !' }
+  ] }
+];
+
+/* Énigmes du Chapelier Fou : la première réponse est la bonne
+   (le jeu mélange l'ordre des réponses tout seul) */
+PB.ENIGMES = [
+  /* faciles (4 ans) : en mode Facile, on ne tombe que sur celles-ci */
+  { q: 'Quel animal fait « Meuh »\u00a0?', r: ['🐄 La vache', '🐶 Le chien', '🦆 Le canard'], facile: true },
+  { q: 'De quelle couleur est une banane\u00a0?', r: ['💛 Jaune', '💙 Bleue', '❤️ Rouge'], facile: true },
+  { q: "Qu'est-ce qu'on met à ses pieds\u00a0?", r: ['👟 Des chaussures', '🎩 Un chapeau', '🧤 Des gants'], facile: true },
+  { q: 'Quel animal fait « Miaou »\u00a0?', r: ['🐱 Le chat', '🐷 Le cochon', '🐔 La poule'], facile: true },
+  { q: "Qu'est-ce qui brille dans le ciel la nuit\u00a0?", r: ['🌙 La lune', '🍕 Une pizza', '👟 Une chaussure'], facile: true },
+  /* plus difficiles */
+  { q: "Qu'est-ce qui a des dents mais ne mord jamais\u00a0?", r: ['Un peigne', 'Un crocodile', 'Une fourchette'] },
+  { q: 'Quel animal porte sa maison sur son dos\u00a0?', r: ["L'escargot", 'Le chat', 'Le poisson'] },
+  { q: "Qu'est-ce qui est plein de trous mais garde l'eau\u00a0?", r: ['Une éponge', 'Un seau', 'Une passoire'] },
+  { q: "Combien de pattes a une araignée\u00a0?", r: ['8', '6', '4'] },
+  { q: "Qu'est-ce qui monte et descend sans bouger\u00a0?", r: ["L'escalier", 'Le toboggan', 'La balançoire'] },
+  { q: 'Plus il sèche, plus il est mouillé. Qui est-ce\u00a0?', r: ['La serviette', 'Le soleil', 'Le parapluie'] },
+  { q: "Qu'est-ce qu'on peut attraper sans jamais le toucher\u00a0?", r: ['Un rhume', 'Un ballon', 'Un doudou'] }
+];
+
+/* Les métiers de Little Cabana : un objet à ramasser par décor */
+PB.METIERS = {
+  nounou:     { nom: 'Nounou', objet: 'le biberon', emoji: '🍼', chapeau: 'bonnet' },
+  mecanicien: { nom: 'Mécanicien', objet: 'la clé à molette', emoji: '🔧', chapeau: 'casquette' },
+  pompier:    { nom: 'Pompier', objet: 'la lance à incendie', emoji: '🚒', chapeau: 'casque' },
+  nageur:     { nom: 'Maître-nageur', objet: 'la bouée', emoji: '🛟', chapeau: 'visiere' },
+  maitre:     { nom: "Maître d'école", objet: "l'avion en papier", emoji: '✈️', chapeau: 'papier' },
+  cuisinier:  { nom: 'Cuisinier', objet: 'la louche', emoji: '🥄', chapeau: 'toque' },
+  marchand:   { nom: 'Marchand', objet: 'le panier', emoji: '🧺', chapeau: 'paille' },
+  boulanger:  { nom: 'Boulanger', objet: 'la baguette', emoji: '🥖', chapeau: 'toque' }
+};
+
+/* Mini-tutoriel affiché avant la première partie */
+PB.TUTO = [
+  ['👆', "Touche l'écran pour <b>sauter</b>. Reste appuyé pour sauter <b>plus haut</b>."],
+  ['🧸', 'Ramasse les <b>doudous</b>. Un <b>doudou doré</b> est caché dans chaque étape !'],
+  ['🎈', 'Évite les <b>ballons</b> et les <b>glaces</b> 🍦 : chaque choc fait perdre un ❤️.'],
+  ['👦🏽', 'Avec Fiston, appuie sur le bouton ⬇ (ou flèche du bas) pour <b>te baisser</b> sous les ballons volants.'],
+  ['🔧', 'À Little Cabana, ramasse l\'<b>objet de chaque métier</b> : ton personnage met le chapeau du métier !'],
+  ['🎩', 'Au Chapelier Fou, réponds aux <b>énigmes</b> devant les portes pour gagner des points.']
+];

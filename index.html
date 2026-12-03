@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#ff5fa2">
+  <title>Papa en balade – Les après-midi de jeux</title>
+  <link rel="icon" href="icone.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="jeu">
+    <canvas id="ecran"></canvas>
+
+    <!-- HUD : infos pendant la partie -->
+    <div id="hud" class="cache">
+      <div class="hud-g"><span id="hud-coeurs"></span><span id="hud-doudous">🧸 0</span></div>
+      <div id="hud-barre"><div id="hud-progres"></div><span id="hud-auto">🚗</span><span class="drapeau">🏁</span></div>
+      <div class="hud-d"><span id="hud-score">0</span><button id="btn-pause" aria-label="Pause">❚❚</button></div>
+      <div id="hud-combo"></div>
+    </div>
+    <div id="annonce" class="cache"></div>
+    <button id="btn-baisse" class="cache" aria-label="Se baisser">⬇</button>
+
+    <!-- Intro -->
+    <div id="dialogue" class="cache"><b id="dlg-nom"></b><p id="dlg-texte"></p><small>Touche pour continuer ▶</small></div>
+    <button id="btn-passer" class="cache">Passer ⏭</button>
+    <div id="bandeau" class="cache"></div>
+
+    <!-- Accueil -->
+    <section id="ecran-accueil" class="ecran">
+      <div class="panneau titre">
+        <h1>Papa<br>en balade</h1>
+        <p class="sous">Niveau 1 · Les après-midi de jeux<br>Little Cabana · Chapelier Fou · Kiabi Village</p>
+        <button id="btn-jouer" class="gros">▶ Jouer</button>
+        <div class="ligne">
+          <button id="btn-son"></button>
+          <button id="btn-intro" class="cache">🎬 Revoir l'intro</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Choix du personnage -->
+    <section id="ecran-choix" class="ecran cache">
+      <div class="panneau">
+        <h2>Qui part en balade ?</h2>
+        <div id="cartes-persos"></div>
+        <div class="ligne">
+          <span class="etiquette">Tenue de Fiston :</span>
+          <button data-tenue="hiver">❄️ Hiver</button>
+          <button data-tenue="ete">☀️ Été</button>
+        </div>
+        <div class="ligne">
+          <span class="etiquette">Difficulté :</span>
+          <button data-diff="facile">Facile</button>
+          <button data-diff="normal">Normal</button>
+          <button data-diff="difficile">Difficile</button>
+        </div>
+        <button id="btn-continuer" class="gros">Continuer ▶</button>
+      </div>
+    </section>
+
+    <!-- Choix de l'étape -->
+    <section id="ecran-niveaux" class="ecran cache">
+      <div class="panneau">
+        <h2>Niveau 1 · Les après-midi de jeux</h2>
+        <div id="liste-etapes"></div>
+        <button id="btn-retour-choix">◀ Personnage</button>
+      </div>
+    </section>
+
+    <!-- Tutoriel -->
+    <section id="ecran-tuto" class="ecran cache">
+      <div class="panneau">
+        <h2>Comment jouer ?</h2>
+        <ul id="tuto-liste"></ul>
+        <button id="btn-tuto-ok" class="gros">C'est parti ! ▶</button>
+      </div>
+    </section>
+
+    <!-- Énigme du Chapelier Fou -->
+    <section id="ecran-enigme" class="ecran cache">
+      <div class="panneau">
+        <h2>🎩 Énigme du Chapelier</h2>
+        <p id="enigme-question" class="question"></p>
+        <div id="enigme-choix" class="ligne"></div>
+        <p id="enigme-retour" class="sous"></p>
+      </div>
+    </section>
+
+    <!-- Pause -->
+    <section id="ecran-pause" class="ecran cache">
+      <div class="panneau">
+        <h2>Pause</h2>
+        <button id="btn-reprendre" class="gros">▶ Reprendre</button>
+        <div class="ligne">
+          <button id="btn-recommencer">↻ Recommencer</button>
+          <button id="btn-quitter">🏠 Étapes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fin de partie -->
+    <section id="ecran-fin" class="ecran cache">
+      <div class="panneau">
+        <h2 id="fin-titre"></h2>
+        <p id="fin-sous" class="sous"></p>
+        <div id="fin-etoiles"></div>
+        <p id="fin-record" class="record cache">🏆 Nouveau record !</p>
+        <table>
+          <tr><td>Score</td><td id="fin-score"></td></tr>
+          <tr><td>Doudous</td><td id="fin-doudous"></td></tr>
+          <tr><td>Doudou doré</td><td id="fin-dore"></td></tr>
+          <tr id="ligne-metiers"><td>Métiers</td><td id="fin-metiers"></td></tr>
+          <tr id="ligne-enigmes"><td>Énigmes</td><td id="fin-enigmes"></td></tr>
+        </table>
+        <p id="fin-astuce" class="sous"></p>
+        <div class="ligne">
+          <button id="btn-rejouer" class="gros">↻ Rejouer</button>
+          <button id="btn-etapes">Étapes</button>
+        </div>
+        <button id="btn-suivant" class="gros cache"></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Téléphone tenu en hauteur -->
+  <div id="tourne"><div class="ico">📱↻</div><p>Tourne ton téléphone<br>pour jouer !</p></div>
+
+  <script src="data/textes.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/musique.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/decors.js"></script>
+  <script src="js/niveaux.js"></script>
+  <script src="js/jeu.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

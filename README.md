@@ -1,0 +1,44 @@
+# 🚗 Papa en balade – Les après-midi de jeux
+
+Petit jeu de course et de saut en pixel art, dans le navigateur (téléphone en paysage, tablette, ordinateur).
+Papa et Fiston partent de leur maison de Lille et traversent les lieux de jeux de la région.
+
+Niveau 1 « Les après-midi de jeux », 3 étapes :
+- **Little Cabana** (Croix) : 8 métiers, un objet à ramasser par décor (le personnage met le chapeau du métier).
+- **Le Chapelier Fou** (Villeneuve-d'Ascq) : 3 portes à énigmes (énigmes faciles en mode Facile).
+- **Kiabi Village** (Villeneuve-d'Ascq) : 8 univers, dont la fabrique de cookies, Pâques, le monde magique et Noël.
+
+## Jouer
+Double-cliquer sur `index.html` (ou ouvrir la version en ligne).
+
+## Commandes
+| Action | Téléphone | Ordinateur |
+|---|---|---|
+| Sauter (rester appuyé = plus haut) | Toucher l'écran | Espace / ↑ |
+| Se baisser (Fiston) | Bouton ⬇ | ↓ |
+| Pause | ❚❚ | P ou Échap |
+
+## Personnages
+- **Papa** : saute le plus haut, +1 cœur.
+- **Fiston** : plus rapide, peut se baisser sous les ballons volants (tenue hiver ou été).
+- **Papa + Fiston** : double saut en l'air.
+
+## Les fichiers
+```
+index.html        la page du jeu
+css/style.css     couleurs et mise en page
+data/textes.js    ✏️ dialogue de l'intro, étapes, tutoriel
+js/config.js      ✏️ réglages : sauts, vitesses, cœurs, points
+js/niveaux.js     ✏️ position des obstacles, doudous et plateformes
+js/sprites.js     ✏️ dessin et couleurs des personnages
+js/decors.js      dessin de la rue de Lille et de Little Cabana
+js/jeu.js         le moteur (physique, collisions, score)
+js/ui.js          les écrans et le HUD
+js/main.js        démarrage et commandes
+js/audio.js       sons créés par le code
+js/storage.js     sauvegarde du record
+```
+
+## Exercice
+1. Ouvre `js/niveaux.js` et change `{ t: 'cornet', x: 320, d: 1 }` en `{ t: 'ballon', x: 320, d: 1 }`.
+2. Enregistre et recharge la page : le premier obstacle est maintenant un ballon qui rebondit !
