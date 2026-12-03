@@ -49,6 +49,8 @@ PB.audio = {
       case 'clic':    this.note(440, 0.04, 'triangle', 0.06); break;
       case 'bon':     this.note(784, 0.12, 'triangle', 0.12); this.note(1047, 0.22, 'triangle', 0.12, 0.1); break;
       case 'faux':    this.note(196, 0.25, 'sawtooth', 0.06); this.note(165, 0.3, 'sawtooth', 0.06, 0.12); break;
+      case 'lancer':  this.note(500, 0.06, 'triangle', 0.07); this.note(900, 0.08, 'triangle', 0.06, 0.04); break;
+      case 'pouf':    this.note(330, 0.08, 'square', 0.05); [660, 880, 1320].forEach((f, i) => this.note(f, 0.1, 'triangle', 0.07, 0.05 + i * 0.05)); break;
       case 'tic':     this.note(1200, 0.04, 'square', 0.04); break;
       case 'ouvrir':  [392, 523, 659, 784].forEach((f, i) => this.note(f, 0.2, 'triangle', 0.09, i * 0.06)); break;
       case 'victoire': {

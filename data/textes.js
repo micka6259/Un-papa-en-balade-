@@ -19,20 +19,23 @@ PB.ETAPES = [
   { id: 'cabana', nom: 'Little Cabana', ville: 'Croix', emoji: '🌈', dialogue: [
     { qui: 'Papa', texte: 'À Little Cabana, on va essayer plein de métiers : nounou, mécanicien, pompier, boulanger…' },
     { qui: 'Fiston', texte: "Et je ramasse l'objet de chaque métier ! La lance à incendie, la baguette…" },
+    { qui: 'Papa', texte: 'Et tu pourras les lancer sur les pièges avec le bouton jaune : POUF, disparus !' },
     { qui: 'Papa', texte: 'Exactement ! Et attention aux ballons de plage, ça rebondit partout !' }
   ] },
   { id: 'chapelier', nom: 'Le Chapelier Fou', ville: "Villeneuve-d'Ascq", emoji: '🎩', dialogue: [
     { qui: 'Papa', texte: 'Prochaine étape : le Chapelier Fou !' },
     { qui: 'Fiston', texte: "C'est vrai qu'il y a des énigmes à résoudre ?" },
     { qui: 'Papa', texte: 'Oui ! Devant chaque porte à chapeau, trouve la bonne réponse pour gagner des points.' },
-    { qui: 'Papa', texte: 'Et attention aux magiciens et aux éclairs ⚡ : ça pique !' }
+    { qui: 'Papa', texte: 'Et attention aux magiciens et aux éclairs ⚡ : ça pique !' },
+    { qui: 'Fiston', texte: 'Heureusement, un lapin 🐰 va nous aider avec ses carottes 🥕 !' }
   ] },
   { id: 'kiabi', nom: 'Kiabi Village', ville: "Villeneuve-d'Ascq", emoji: '🧸', dialogue: [
     { qui: 'Fiston', texte: 'Et maintenant, on va où ?' },
     { qui: 'Papa', texte: "À Kiabi Village ! Il y a une fabrique de cookies, Pâques, Noël…" },
     { qui: 'Papa', texte: "… et on va découvrir le nouveau monde d'Harry Potter !" },
     { qui: 'Fiston', texte: 'Trop bien ! Je vais devenir un vrai sorcier !' },
-    { qui: 'Papa', texte: 'Méfie-toi des serpents 🐍 : saute par-dessus !' }
+    { qui: 'Papa', texte: 'Méfie-toi des serpents 🐍 : saute par-dessus !' },
+    { qui: 'Fiston', texte: 'Ou je ramasse une baguette magique 🪄 et je leur lance des sorts !' }
   ] }
 ];
 
@@ -74,5 +77,7 @@ PB.TUTO = [
   ['⚠️', 'Tout ce qui a un <b>halo rouge</b> et un panneau ⚠️ fait <b>perdre un ❤️</b> : glaces 🍦 et ballons 🎈 à Little Cabana, magiciens 🧙 et éclairs ⚡ au Chapelier Fou, serpents 🐍 à Kiabi Village. Saute par-dessus !'],
   ['👦🏽', 'Avec Fiston, appuie sur le bouton ⬇ (ou flèche du bas) pour <b>te baisser</b> sous les ballons volants.'],
   ['🔧', 'À Little Cabana, ramasse l\'<b>objet de chaque métier</b> : ton personnage met le chapeau du métier !'],
+  ['🎯', 'Quand le <b>bouton jaune</b> apparaît, touche-le (ou touche X / →) pour <b>lancer</b> ton objet : le piège fait POUF ! 🥖 ✈️ 🥕 🪄'],
+  ['🐰', 'Au Chapelier Fou, un <b>lapin</b> te donne des carottes. À Kiabi Village, une <b>baguette magique</b> te redonne un ❤️.'],
   ['🎩', 'Au Chapelier Fou, réponds aux <b>énigmes</b> devant les portes pour gagner des points.']
 ];

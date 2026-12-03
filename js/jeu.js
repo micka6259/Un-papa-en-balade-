@@ -3,7 +3,7 @@
    ========================================================= */
 window.PB = window.PB || {};
 
-PB.entree = { saut: false, sautPresse: false, bas: false };
+PB.entree = { saut: false, sautPresse: false, bas: false, lance: false };
 
 PB.jeu = {
   etat: 'menu',          // menu | intro | choix | route | jeu | pause | fin
@@ -135,13 +135,15 @@ PB.jeu = {
       nbEnigmesOk: 0,
       metiers: niv.zones.filter(z => z.metier).map(z => ({ x: z.de + 50, h: 12, m: z.metier, pris: false })),
       nbMetiers: 0, chapeau: null,
+      bonus: (niv.bonus || []).map(b => Object.assign({}, b, { pris: false })),
+      arme: null, tirs: [],
       particules: [], textes: [], secousse: 0
     };
     /* tire des énigmes au hasard, sans répétition */
     const faciles = PB.ENIGMES.filter(e => e.facile);
     const pioche = (diff.niveau === 1 ? faciles : PB.ENIGMES).slice().sort(() => Math.random() - 0.5);
     this.partie.enigmes.forEach((e, i) => { e.q = pioche[i % pioche.length]; });
-    PB.entree.saut = false; PB.entree.sautPresse = false; PB.entree.bas = false;
+    PB.entree.saut = false; PB.entree.sautPresse = false; PB.entree.bas = false; PB.entree.lance = false;
     this.etat = 'jeu';
     PB.musique.jouer(etape);
     PB.ui.debutPartie(this.partie);
@@ -168,6 +170,33 @@ PB.jeu = {
   reprendre() { if (this.etat === 'pause') { this.etat = 'jeu'; PB.musique.jouer(this.partie.etape); PB.ui.montrer(null); PB.entree.saut = false; } },
 
   score(P) { return Math.round(P.pts + Math.floor(P.p.x / 10) * PB.CONFIG.POINTS.distance * P.diff.multi); },
+
+  /* on reçoit des objets à lancer (ils remplacent les anciens) */
+  donnerArme(P, a) { P.arme = a; },
+
+  /* lance un objet devant soi */
+  lancer(P) {
+    const a = P.arme, p = P.p;
+    if (!a || a.n <= 0 || P.fin) return;
+    a.n--;
+    const depuisLapin = a.type === 'carotte';
+    const x = depuisLapin ? p.x - 14 : p.x + 6;
+    const y = depuisLapin ? p.y - 10 : p.y - P.perso.haut * 0.55;
+    P.tirs.push({ x, y, vx: P.diff.vitesse * P.perso.vitesse + 230, age: 0, a: { type: a.type, m: a.m } });
+    PB.audio.jouer('lancer');
+    PB.ui.hud(P, true);
+  },
+
+  /* un piège touché par un objet lancé disparaît */
+  elimine(P, o, b) {
+    o.eclate = true;
+    const cols = P.etape === 'kiabi' ? ['#c77dff', '#ffe066', '#ffffff'] : P.etape === 'chapelier' ? ['#ff9f1a', '#7bd389', '#ffffff'] : ['#5aa9ff', '#ffe066', '#ffffff'];
+    this.particules(P, o.x, b.y + b.h / 2, 14, cols);
+    const gain = Math.round(20 * P.diff.multi);
+    P.pts += gain;
+    P.textes.push({ x: o.x, y: b.y - 6, txt: 'POUF ! +' + gain, vie: 0.9, col: '#ffe066' });
+    PB.audio.jouer('pouf');
+  },
 
   boite(o, P) {
     const SOL = PB.CONFIG.SOL;
@@ -321,6 +350,40 @@ PB.jeu = {
       }
     }
 
+    /* objets lancés : ils éliminent les pièges */
+    if (E.lance) { E.lance = false; this.lancer(P); }
+    for (const q of P.tirs) {
+      q.age += dt; q.x += q.vx * dt; q.y += Math.sin(q.age * 10) * 8 * dt;
+      const zone = { x: q.x - 7, y: q.y - 11, w: 14, h: 22 };
+      for (const o of P.obstacles) {
+        if (Math.abs(o.x - q.x) > 20) continue;
+        const b = this.boite(o, P);
+        if (b && this.touche(zone, b)) { this.elimine(P, o, b); q.fini = true; break; }
+      }
+    }
+    P.tirs = P.tirs.filter(q => !q.fini && q.age < 1.3);
+
+    /* bonus : lapin (Chapelier Fou), baguette magique (Kiabi Village) */
+    for (const b of P.bonus) {
+      if (b.pris || Math.abs(b.x - p.x) > 20) continue;
+      if (this.touche(moi, { x: b.x - 9, y: C.SOL - b.h - 10, w: 18, h: 20 })) {
+        b.pris = true;
+        if (b.type === 'lapin') {
+          this.donnerArme(P, { type: 'carotte', n: 6, emoji: '🥕' });
+          PB.ui.annonce('🐰 Le lapin t\'aide ! Lance les carottes 🥕');
+        } else {
+          let txt = '🪄 Baguette magique ! Lance des sorts ✨';
+          if (P.coeurs < P.coeursMax) { P.coeurs++; txt = '🪄 +1 ❤️ et des sorts magiques ✨'; }
+          this.donnerArme(P, { type: 'sort', n: 6, emoji: '🪄' });
+          PB.ui.annonce(txt);
+        }
+        P.pts += Math.round(30 * P.diff.multi);
+        this.particules(P, b.x, C.SOL - b.h, 14, ['#ffe066', '#ffffff', '#c77dff']);
+        PB.audio.jouer('dore');
+        PB.ui.hud(P, true);
+      }
+    }
+
     /* doudous */
     const M = C.POINTS;
     for (const d of P.doudous) {
@@ -342,8 +405,9 @@ PB.jeu = {
         o.pris = true; P.nbMetiers++;
         const M2 = PB.METIERS[o.m];
         P.chapeau = M2.chapeau;
+        this.donnerArme(P, { type: 'metier', m: o.m, n: 6, emoji: o.m === 'pompier' ? '💦' : M2.emoji });
         P.pts += Math.round(50 * P.diff.multi);
-        PB.ui.annonce(M2.emoji + ' ' + M2.nom + ' ! Tu as ' + M2.objet);
+        PB.ui.annonce(M2.emoji + ' ' + M2.nom + (o.m === 'pompier' ? ' ! Arrose les pièges 💦' : ' ! Lance ' + M2.objet + ' sur les pièges'));
         this.particules(P, o.x, C.SOL - o.h, 12, ['#ffe066', '#ffffff', '#5aa9ff']);
         PB.audio.jouer('objet');
         PB.ui.hud(P, true);
@@ -446,6 +510,7 @@ PB.jeu = {
     for (const o of P.metiers) if (!o.pris && Math.abs(o.x - camX - W / 2) < W) PB.sprites.objetMetier(c, o.x - camX, SOL - o.h, o.m, P.t);
     const D = P.doreObj;
     if (!D.pris) PB.sprites.doudou(c, D.x - camX, SOL - D.h, true, P.t);
+    for (const b of P.bonus) if (!b.pris && Math.abs(b.x - camX - W / 2) < W) PB.sprites.bonus(c, b.x - camX, SOL - b.h, b.type, P.t);
     for (const o of P.obstacles) {
       const sx = o.x - camX;
       if (sx < -20 || sx > W + 20 || o.eclate) continue;
@@ -461,6 +526,12 @@ PB.jeu = {
       PB.sprites.joueur(c, P.id, Math.round(p.x - camX), Math.round(p.y), Math.floor(P.t * 10) % 4, etat, P.tenue);
       PB.sprites.chapeau = null;
     }
+    /* le lapin qui suit le joueur tant qu'il a des carottes */
+    if (P.arme && P.arme.type === 'carotte' && P.arme.n > 0) {
+      const saut = Math.abs(Math.sin(P.t * 9)) * 5;
+      PB.sprites.lapin(c, Math.round(p.x - camX - 16), Math.round(p.y - saut), P.t);
+    }
+    for (const q of P.tirs) PB.sprites.projectile(c, Math.round(q.x - camX), Math.round(q.y), q.a, q.age);
     for (const q of P.particules) PB.decors.R.call({ c }, q.x - camX, q.y, 2, 2, q.col);
     PB.decors.c = c;
     for (const q of P.textes) PB.decors.texte(q.txt, q.x - camX, q.y, 6, q.col);

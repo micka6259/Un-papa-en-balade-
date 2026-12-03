@@ -87,6 +87,17 @@ button.faux { background: #ff8a8a; }
   background: #ffd23f; color: #3a2440; border: 3px solid #3a2440; border-radius: 10px; padding: 8px 12px;
   font-size: clamp(8px, 1.6vw, 12px); white-space: nowrap; box-shadow: 0 4px 0 #3a2440;
 }
+#btn-lance {
+  position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: 14px; z-index: 3;
+  width: 72px; height: 72px; border-radius: 50%; font-size: 30px; opacity: 0.92; padding: 0;
+  background: #ffd23f; border: 3px solid #3a2440; box-shadow: 0 4px 0 #3a2440;
+  animation: lance-pulse 1s ease-in-out infinite;
+}
+#btn-lance b {
+  position: absolute; right: -4px; top: -4px; min-width: 22px; height: 22px; border-radius: 11px;
+  background: #ff4d6d; color: #fff; font-size: 10px; line-height: 22px; border: 2px solid #3a2440;
+}
+@keyframes lance-pulse { 50% { transform: scale(1.07); } }
 #btn-baisse {
   position: absolute; left: max(14px, env(safe-area-inset-left)); bottom: 14px; z-index: 3;
   width: 64px; height: 64px; border-radius: 50%; font-size: 26px; opacity: 0.85;

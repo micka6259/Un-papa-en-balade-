@@ -81,11 +81,13 @@ PB.sprites = {
   },
 
   /* Objets des métiers (assez gros pour qu'on les voie bien) */
-  objetMetier(c, x, y, m, t) {
+  objetMetier(c, x, y, m, t, enVol) {
     this.c = c;
     const R = this.R.bind(this);
-    y = Math.round(y + Math.sin(t * 3) * 2);
-    c.fillStyle = 'rgba(255,255,200,0.45)'; c.beginPath(); c.arc(x, y, 10 + Math.sin(t * 5), 0, Math.PI * 2); c.fill();
+    if (!enVol) {
+      y = Math.round(y + Math.sin(t * 3) * 2);
+      c.fillStyle = 'rgba(255,255,200,0.45)'; c.beginPath(); c.arc(x, y, 10 + Math.sin(t * 5), 0, Math.PI * 2); c.fill();
+    }
     if (m === 'nounou') { R(x - 3, y - 4, 6, 10, '#f4f4f4'); R(x - 3, y - 1, 6, 4, '#ffffff'); R(x - 2, y - 7, 4, 3, '#ff9ad5'); R(x - 1, y - 9, 2, 2, '#f2c27a'); }
     else if (m === 'mecanicien') { R(x - 7, y - 1, 10, 3, '#9aa3ad'); R(x + 2, y - 4, 4, 3, '#9aa3ad'); R(x + 2, y + 2, 4, 3, '#9aa3ad'); R(x - 8, y - 2, 3, 5, '#d62828'); }
     else if (m === 'pompier') { R(x - 8, y, 8, 3, '#d62828'); R(x, y - 1, 6, 5, '#222'); R(x + 6, y, 3, 3, '#c98d4e'); R(x - 10, y - 2, 3, 6, '#f2c27a'); }
@@ -189,6 +191,60 @@ PB.sprites = {
     c.fillStyle = '#d9a05b'; c.beginPath(); c.moveTo(x - 4, bas - 9); c.lineTo(x + 4, bas - 9); c.lineTo(x, bas); c.closePath(); c.fill();
     c.fillStyle = parfum; c.beginPath(); c.arc(x, bas - 11, 5, 0, Math.PI * 2); c.fill();
     this.R(x - 2, bas - 14, 2, 2, 'rgba(255,255,255,0.7)');
+  },
+
+  /* ===== Objets à lancer et bonus ===== */
+  /* objet en vol (a.type : metier, carotte, sort) */
+  projectile(c, x, y, a, age) {
+    this.c = c;
+    const R = this.R.bind(this);
+    if (a.type === 'metier' && a.m === 'pompier') {      /* jet d'eau de la lance */
+      for (let k = 0; k < 5; k++) R(x - k * 4, y + Math.sin(age * 20 + k) * 1.5, 3, 2, k % 2 ? '#8fd3ff' : '#3a9bff');
+      R(x + 1, y - 1, 3, 3, '#ffffff');
+    } else if (a.type === 'metier') {
+      this.objetMetier(c, x, y, a.m, age, true);
+    } else if (a.type === 'carotte') {
+      c.save(); c.translate(x, y); c.rotate(age * 14);
+      c.fillStyle = '#ff8c1a'; c.beginPath(); c.moveTo(-6, -2); c.lineTo(-6, 2); c.lineTo(6, 0); c.closePath(); c.fill();
+      c.fillStyle = '#3fbf5a'; c.fillRect(-9, -2, 3, 1); c.fillRect(-9, 1, 3, 1); c.fillRect(-8, -1, 2, 2);
+      c.restore();
+    } else {                                               /* sort magique : étoile + traînée */
+      for (let k = 1; k < 5; k++) R(x - k * 4, y + Math.sin(age * 15 + k) * 2, 2, 2, k % 2 ? '#c77dff' : '#ffe066');
+      const b = Math.floor(age * 12) % 2;
+      R(x - 1, y - 4, 2, 8, '#ffe066'); R(x - 4, y - 1, 8, 2, '#ffe066'); R(x - 1, y - 1, 2, 2, b ? '#ffffff' : '#c77dff');
+    }
+  },
+
+  /* lapin blanc qui suit le joueur (pied = bas) */
+  lapin(c, x, pied, t) {
+    this.c = c;
+    const R = this.R.bind(this);
+    R(x - 4, pied - 6, 9, 6, '#ffffff'); R(x - 5, pied - 4, 2, 2, '#ffffff');   /* corps + queue */
+    R(x + 2, pied - 10, 6, 5, '#ffffff');                                         /* tête */
+    R(x + 3, pied - 16, 2, 6, '#ffffff'); R(x + 6, pied - 15, 2, 5, '#ffffff');   /* oreilles */
+    R(x + 3, pied - 15, 1, 4, '#ffb3c7'); R(x + 6, pied - 14, 1, 3, '#ffb3c7');
+    R(x + 6, pied - 9, 1, 1, '#222'); R(x + 7, pied - 7, 1, 1, '#ff6b8b');
+    R(x - 3, pied - 1, 3, 1, '#e6e6e6'); R(x + 2, pied - 1, 3, 1, '#e6e6e6');
+    R(x + 8, pied - 6, 4, 2, '#ff8c1a'); R(x + 11, pied - 7, 2, 1, '#3fbf5a');     /* carotte */
+  },
+
+  /* bonus à ramasser */
+  bonus(c, x, y, type, t) {
+    this.c = c;
+    const R = this.R.bind(this);
+    y = Math.round(y + Math.sin(t * 3) * 2);
+    c.fillStyle = type === 'lapin' ? 'rgba(255,200,120,0.5)' : 'rgba(200,140,255,0.5)';
+    c.beginPath(); c.arc(x, y, 11 + Math.sin(t * 5), 0, Math.PI * 2); c.fill();
+    if (type === 'lapin') {
+      this.lapin(c, x - 3, y + 8, t);
+      R(x - 9, y + 2, 5, 2, '#ff8c1a'); R(x - 10, y + 1, 2, 1, '#3fbf5a');
+    } else {
+      c.save(); c.translate(x, y); c.rotate(-0.6);
+      c.fillStyle = '#6b4226'; c.fillRect(-1, -8, 3, 15); c.fillStyle = '#e8c07a'; c.fillRect(-1, 4, 3, 3);
+      c.restore();
+      const b = Math.floor(t * 8) % 2;
+      R(x + 4, y - 9, 2, 6, '#ffe066'); R(x + 2, y - 7, 6, 2, '#ffe066'); R(x + 4, y - 7, 2, 2, b ? '#fff' : '#c77dff');
+    }
   },
 
   /* ===== Pièges du Chapelier Fou ===== */

@@ -64,6 +64,7 @@ PB.ui = {
     const enJeu = PB.jeu.etat === 'jeu' || PB.jeu.etat === 'pause' || PB.jeu.etat === 'enigme';
     this.$('hud').classList.toggle('cache', !enJeu && PB.jeu.etat !== 'fin');
     this.$('btn-baisse').classList.toggle('cache', !(enJeu && PB.jeu.partie && PB.jeu.partie.perso.baisser) || nom !== null);
+    if (nom !== null || !enJeu) this.$('btn-lance').classList.add('cache');
   },
 
   allerChoix() {
@@ -178,6 +179,13 @@ PB.ui = {
     if (force || k.pc !== pc) { k.pc = pc; this.$('hud-progres').style.width = pc + '%'; this.$('hud-auto').style.left = pc + '%'; }
     const combo = P.combo > 1 && P.t - P.dernier < 1.2 ? 'Combo x' + P.combo : '';
     if (force || k.combo !== combo) { k.combo = combo; this.$('hud-combo').textContent = combo; }
+    /* bouton pour lancer l'objet (avec le nombre restant) */
+    const a = P.arme, lance = a && a.n > 0 && !P.fin && PB.jeu.etat === 'jeu' ? a.emoji + a.n : '';
+    if (force || k.lance !== lance) {
+      k.lance = lance;
+      this.$('btn-lance').classList.toggle('cache', !lance);
+      if (lance) { this.$('lance-ico').textContent = a.emoji; this.$('lance-n').textContent = a.n; }
+    }
   },
 
   fin(P) {

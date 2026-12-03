@@ -26,12 +26,17 @@ window.addEventListener('DOMContentLoaded', () => {
   baisse.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); E.bas = true; });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => baisse.addEventListener(n, () => { E.bas = false; }));
 
+  const lance = document.getElementById('btn-lance');
+  lance.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); PB.audio.init(); if (PB.jeu.etat === 'jeu') E.lance = true; });
+
   const SAUT = ['Space', 'ArrowUp', 'KeyW', 'KeyZ'];
+  const LANCE = ['KeyX', 'KeyD', 'ArrowRight', 'ShiftLeft', 'ShiftRight', 'Enter'];
   window.addEventListener('keydown', (e) => {
     if (SAUT.includes(e.code) || e.code === 'ArrowDown' || e.code === 'KeyS') e.preventDefault();
     if (e.repeat) return;
     if (SAUT.includes(e.code) || (e.code === 'Enter' && (PB.jeu.etat === 'intro' || PB.jeu.etat === 'route'))) appui();
     if (e.code === 'ArrowDown' || e.code === 'KeyS') E.bas = true;
+    if (LANCE.includes(e.code) && PB.jeu.etat === 'jeu') { e.preventDefault(); E.lance = true; }
     if (e.code === 'KeyP' || e.code === 'Escape') {
       if (PB.jeu.etat === 'jeu') PB.jeu.pause(); else if (PB.jeu.etat === 'pause') PB.jeu.reprendre();
     }

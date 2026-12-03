@@ -238,3 +238,50 @@ PB.NIVEAUX = {
     ]
   }
 };
+
+/* =========================================================
+   BONUS qui aident à éliminer les pièges  ✏️
+     lapin    = Chapelier Fou : un lapin te suit et lance des carottes
+     baguette = Kiabi Village : +1 ❤️ et des sorts contre les serpents
+   (à Little Cabana, ce sont les objets des métiers qu'on lance)
+   h = hauteur au-dessus du sol
+   ========================================================= */
+PB.NIVEAUX.chapelier.bonus = [{ x: 250, h: 12, type: 'lapin' }];
+PB.NIVEAUX.kiabi.bonus = [{ x: 250, h: 12, type: 'baguette' }, { x: 1200, h: 72, type: 'baguette' }, { x: 2100, h: 82, type: 'baguette' }];
+
+/* =========================================================
+   NIVEAUX PLUS LONGS : on ajoute un morceau de parcours
+   à la fin de chaque décor (sauf le dehors et le dernier).
+   longueur = taille du morceau ajouté (en pixels du jeu)
+   ========================================================= */
+PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750 };
+
+(function allongerTout() {
+  const TYPES = ['cornet', 'ballon', 'ballonVol', 'glace', 'ballon', 'cornet', 'ballonVol'];
+  const DIFF = [1, 2, 1, 3, 1, 2, 2];
+  for (const id in PB.ALLONGER) {
+    const niv = PB.NIVEAUX[id], L = PB.ALLONGER[id];
+    /* points où on insère : fin de chaque décor, si rien ne passe par-dessus (escalator, passerelle…) */
+    const points = niv.zones.slice(1, -1).map(z => z.a)
+      .filter(p => !niv.plateformes.some(pl => pl.x < p && pl.x + pl.w > p));
+    const dec = x => x + L * points.filter(p => p <= x).length;
+    const bouge = o => { o.x = dec(o.x); return o; };
+    niv.zones.forEach(z => { z.de = dec(z.de); z.a = dec(z.a); });
+    niv.zones[0].de = 0;
+    ['plateformes', 'obstacles', 'doudous', 'decors', 'enigmes', 'bonus'].forEach(k => (niv[k] || []).forEach(bouge));
+    bouge(niv.dore);
+    niv.fin = dec(niv.fin);
+    /* on remplit chaque morceau ajouté */
+    points.forEach((p, n) => {
+      const s = dec(p) - L;
+      let i = n * 3;
+      for (let x = s + 120; x < s + L - 100; x += 135, i++) {
+        niv.obstacles.push({ t: TYPES[i % TYPES.length], x, d: DIFF[i % DIFF.length] });
+        niv.doudous.push.apply(niv.doudous, ligneDoudous(x + 45, 3, 8));   /* doudous au sol après chaque piège */
+      }
+      if (id === 'kiabi' || (id === 'chapelier' && n % 2 === 0)) {
+        niv.bonus.push({ x: s + 60, h: 12, type: id === 'kiabi' ? 'baguette' : 'lapin' });
+      }
+    });
+  }
+})();
