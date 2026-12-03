@@ -24,13 +24,15 @@ PB.ETAPES = [
   { id: 'chapelier', nom: 'Le Chapelier Fou', ville: "Villeneuve-d'Ascq", emoji: '🎩', dialogue: [
     { qui: 'Papa', texte: 'Prochaine étape : le Chapelier Fou !' },
     { qui: 'Fiston', texte: "C'est vrai qu'il y a des énigmes à résoudre ?" },
-    { qui: 'Papa', texte: 'Oui ! Devant chaque porte à chapeau, trouve la bonne réponse pour gagner des points.' }
+    { qui: 'Papa', texte: 'Oui ! Devant chaque porte à chapeau, trouve la bonne réponse pour gagner des points.' },
+    { qui: 'Papa', texte: 'Et attention aux magiciens et aux éclairs ⚡ : ça pique !' }
   ] },
   { id: 'kiabi', nom: 'Kiabi Village', ville: "Villeneuve-d'Ascq", emoji: '🧸', dialogue: [
     { qui: 'Fiston', texte: 'Et maintenant, on va où ?' },
     { qui: 'Papa', texte: "À Kiabi Village ! Il y a une fabrique de cookies, Pâques, Noël…" },
     { qui: 'Papa', texte: "… et on va découvrir le nouveau monde d'Harry Potter !" },
-    { qui: 'Fiston', texte: 'Trop bien ! Je vais devenir un vrai sorcier !' }
+    { qui: 'Fiston', texte: 'Trop bien ! Je vais devenir un vrai sorcier !' },
+    { qui: 'Papa', texte: 'Méfie-toi des serpents 🐍 : saute par-dessus !' }
   ] }
 ];
 
@@ -69,7 +71,7 @@ PB.METIERS = {
 PB.TUTO = [
   ['👆', "Touche l'écran pour <b>sauter</b>. Reste appuyé pour sauter <b>plus haut</b>."],
   ['🧸', 'Ramasse les <b>doudous</b>. Un <b>doudou doré</b> est caché dans chaque étape !'],
-  ['⚠️', 'Tout ce qui a un <b>halo rouge</b> et un panneau ⚠️ fait <b>perdre un ❤️</b> : ballons, glaces 🍦… Saute par-dessus !'],
+  ['⚠️', 'Tout ce qui a un <b>halo rouge</b> et un panneau ⚠️ fait <b>perdre un ❤️</b> : glaces 🍦 et ballons 🎈 à Little Cabana, magiciens 🧙 et éclairs ⚡ au Chapelier Fou, serpents 🐍 à Kiabi Village. Saute par-dessus !'],
   ['👦🏽', 'Avec Fiston, appuie sur le bouton ⬇ (ou flèche du bas) pour <b>te baisser</b> sous les ballons volants.'],
   ['🔧', 'À Little Cabana, ramasse l\'<b>objet de chaque métier</b> : ton personnage met le chapeau du métier !'],
   ['🎩', 'Au Chapelier Fou, réponds aux <b>énigmes</b> devant les portes pour gagner des points.']

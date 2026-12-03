@@ -191,6 +191,99 @@ PB.sprites = {
     this.R(x - 2, bas - 14, 2, 2, 'rgba(255,255,255,0.7)');
   },
 
+  /* ===== Pièges du Chapelier Fou ===== */
+  /* Magicien (pied = bas de la robe), ~12 px de haut */
+  magicien(c, x, pied, t) {
+    this.c = c;
+    const R = this.R.bind(this);
+    R(x - 5, pied - 6, 10, 6, '#6a2bb8'); R(x - 4, pied - 8, 8, 2, '#6a2bb8');
+    R(x - 4, pied - 4, 1, 1, '#ffe066'); R(x + 2, pied - 2, 1, 1, '#ffe066');
+    R(x - 3, pied - 11, 6, 3, '#f0c39a');           /* visage */
+    R(x - 2, pied - 10, 1, 1, '#222'); R(x + 1, pied - 10, 1, 1, '#222');
+    R(x - 3, pied - 8, 6, 3, '#ffffff');            /* barbe */
+    c.fillStyle = '#4a1d8a'; c.beginPath();          /* chapeau pointu */
+    c.moveTo(x - 5, pied - 11); c.lineTo(x + 5, pied - 11); c.lineTo(x + 2, pied - 19); c.closePath(); c.fill();
+    R(x - 1, pied - 15, 1, 1, '#ffe066'); R(x + 1, pied - 13, 1, 1, '#ffe066');
+    const bras = Math.sin(t * 6) * 2;                /* baguette */
+    R(x + 5, pied - 8 + bras, 4, 1, '#3b2414');
+    R(x + 9, pied - 9 + bras, 2, 2, Math.floor(t * 8) % 2 ? '#ffffff' : '#ffe066');
+  },
+
+  /* Nuage d'orage centré sur cy */
+  nuageOrage(c, x, cy, t) {
+    this.c = c;
+    c.fillStyle = '#4b4f63';
+    c.beginPath(); c.arc(x - 4, cy + 1, 4, 0, Math.PI * 2); c.arc(x + 4, cy + 1, 4, 0, Math.PI * 2); c.arc(x, cy - 2, 5, 0, Math.PI * 2); c.fill();
+    this.R(x - 2, cy - 1, 1, 1, '#fff'); this.R(x + 2, cy - 1, 1, 1, '#fff'); /* yeux grognons */
+    if (Math.floor(t * 5) % 3 !== 0) this.eclair(c, x, cy + 12, 0.6);
+  },
+
+  /* Éclair jaune (bas = pointe), echelle 1 = 14 px */
+  eclair(c, x, bas, e) {
+    e = e || 1;
+    const R = (a, b, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x + a * e), Math.round(bas + b * e), Math.max(1, Math.round(w * e)), Math.max(1, Math.round(h * e))); };
+    /* zigzag en marches de pixels : jaune avec un cœur blanc */
+    [[1, -14, 4, 3], [-1, -11, 4, 3], [-3, -8, 7, 2], [0, -6, 3, 3], [-2, -3, 3, 3]].forEach(([a, b, w, h]) => R(a + 1, b + 1, w, h, '#e06a00'));
+    R(1, -14, 4, 3, '#ffd23f'); R(-1, -11, 4, 3, '#ffd23f'); R(-3, -8, 7, 2, '#ffd23f');
+    R(0, -6, 3, 3, '#ffd23f'); R(-2, -3, 3, 3, '#ffd23f');
+    R(2, -13, 1, 2, '#fff'); R(0, -10, 1, 2, '#fff'); R(-1, -7, 4, 1, '#fff'); R(1, -5, 1, 2, '#fff'); R(-1, -2, 1, 2, '#fff');
+  },
+
+  /* Éclair tombé au sol : étincelles */
+  etincelles(c, x, sol, t) {
+    this.c = c;
+    this.eclair(c, x, sol, 0.85);
+    for (let k = 0; k < 4; k++) {
+      const a = t * 9 + k * 1.6, r = 4 + (Math.sin(t * 13 + k) + 1) * 2;
+      this.R(x + Math.cos(a) * r, sol - 3 - Math.abs(Math.sin(a)) * r, 1, 1, k % 2 ? '#ffffff' : '#ffe066');
+    }
+  },
+
+  /* ===== Pièges de Kiabi Village : les serpents ===== */
+  serpentTete(c, x, y, couleur, gauche, t) {
+    const R = this.R.bind(this), s = gauche ? -1 : 1;
+    R(x - 3, y - 3, 6, 5, couleur);
+    R(x + (s < 0 ? -2 : 1), y - 2, 1, 1, '#ffffff');
+    if (Math.floor(t * 6) % 2) R(x + s * 3 - (s < 0 ? 2 : 0), y, 2, 1, '#ff3355'); /* langue */
+  },
+  /* Serpent enroulé au sol */
+  serpentSol(c, x, sol, couleur, t) {
+    this.c = c;
+    c.fillStyle = couleur;
+    c.beginPath(); c.ellipse(x, sol - 3, 7, 3, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(0,0,0,0.25)'; c.beginPath(); c.ellipse(x, sol - 3, 4, 1.5, 0, 0, Math.PI * 2); c.fill();
+    this.R(x - 6, sol - 4, 1, 1, '#ffe066'); this.R(x + 4, sol - 2, 1, 1, '#ffe066');
+    const h = Math.sin(t * 4 + x) * 1;
+    this.R(x - 3, sol - 9 + h, 3, 5, couleur);              /* cou dressé */
+    this.serpentTete(c, x - 2, sol - 10 + h, couleur, true, t);
+  },
+  /* Serpent qui saute (forme de S, centré sur cy) */
+  serpentSaut(c, x, cy, couleur, t) {
+    this.c = c;
+    for (let k = 0; k < 6; k++) {
+      const yy = cy + 4 - k * 2, xx = x + Math.sin(t * 8 + k * 1.1) * 3;
+      this.R(xx - 2, yy, 4, 3, couleur);
+      if (k % 2) this.R(xx - 1, yy + 1, 2, 1, '#ffe066');
+    }
+    this.serpentTete(c, x + Math.sin(t * 8 + 6.6) * 3, cy - 7, couleur, true, t);
+  },
+  /* Serpent qui pend du plafond, tête en bas à cy */
+  serpentPendu(c, x, cy, couleur, t) {
+    this.c = c;
+    for (let y = Math.max(0, cy - 45); y < cy - 3; y += 3) {
+      const xx = x + Math.sin(y * 0.25 + t * 3) * 2;
+      this.R(xx - 2, y, 4, 3, couleur);
+      if ((y / 3) % 2) this.R(xx - 1, y + 1, 2, 1, '#ffe066');
+    }
+    this.serpentTete(c, x, cy + 1, couleur, true, t);
+  },
+  /* Serpent qui tombe, tête en bas (bas = tête) */
+  serpentTombe(c, x, bas, couleur, t) {
+    this.c = c;
+    for (let k = 0; k < 4; k++) this.R(x - 2 + Math.sin(t * 10 + k) * 1.5, bas - 14 + k * 3, 4, 3, couleur);
+    this.serpentTete(c, x, bas - 2, couleur, true, t);
+  },
+
   ombre(c, x, sol, l) {
     c.fillStyle = 'rgba(0,0,0,0.22)'; c.beginPath(); c.ellipse(x, sol, l, 2, 0, 0, Math.PI * 2); c.fill();
   },

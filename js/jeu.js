@@ -382,6 +382,43 @@ PB.jeu = {
   },
 
   /* Signale un obstacle : halo rouge qui pulse, panneau ⚠ au-dessus s'il arrive */
+  /* Chaque étape a ses pièges : glaces/ballons, magiciens/éclairs, serpents */
+  dessinerPiege(c, o, sx, P) {
+    const S = PB.sprites, th = P.etape;
+    const tombeY = o.tombe ? o.y : 30;
+    if (th === 'chapelier') {
+      if (o.t === 'cornet') S.magicien(c, sx, o.sol, P.t + o.x);
+      else if (o.t === 'ballon') { const cy = this.hautBallon(o, P); S.ombre(c, sx, o.sol, 6 - (o.sol - cy) / 8); S.magicien(c, sx, cy + 6, P.t + o.x); }
+      else if (o.t === 'ballonVol') S.nuageOrage(c, sx, o.sol - 22 + Math.sin(P.t * 2 + o.x) * 1.5, P.t + o.x);
+      else if (o.t === 'glace') {
+        if (o.pose) S.etincelles(c, sx, o.sol, P.t + o.x);
+        else { S.ombre(c, sx, o.sol, 4); S.eclair(c, sx, tombeY, 1); }
+      }
+      return;
+    }
+    if (th === 'kiabi') {
+      const coul = ['#3fbf5a', '#ff7a1a', '#2d9cdb', '#d23cc0'][Math.abs(Math.round(o.x / 37)) % 4];
+      if (o.t === 'cornet') S.serpentSol(c, sx, o.sol, coul, P.t);
+      else if (o.t === 'ballon') { const cy = this.hautBallon(o, P); S.ombre(c, sx, o.sol, 6 - (o.sol - cy) / 8); S.serpentSaut(c, sx, cy, coul, P.t + o.x); }
+      else if (o.t === 'ballonVol') S.serpentPendu(c, sx, o.sol - 20 + Math.sin(P.t * 2 + o.x) * 1.5, coul, P.t + o.x);
+      else if (o.t === 'glace') {
+        if (o.pose) S.serpentSol(c, sx, o.sol, coul, P.t);
+        else { S.ombre(c, sx, o.sol, 4); S.serpentTombe(c, sx, tombeY, coul, P.t); }
+      }
+      return;
+    }
+    /* Little Cabana : glaces et ballons */
+    if (o.t === 'cornet') S.cornet(c, sx, o.sol, o.parfum);
+    else if (o.t === 'glace') {
+      if (o.pose) S.cornet(c, sx, o.sol, o.parfum);
+      else { S.ombre(c, sx, o.sol, o.tombe ? 3 + Math.max(0, o.y) / 30 : 4); S.glaceTombe(c, sx, tombeY, o.parfum); }
+    } else if (o.t === 'ballon') {
+      const cy = this.hautBallon(o, P);
+      S.ombre(c, sx, o.sol, 6 - (o.sol - cy) / 8);
+      S.ballonPlage(c, sx, cy, 7, P.t);
+    } else if (o.t === 'ballonVol') S.ballon(c, sx, o.sol - 20 + Math.sin(P.t * 2 + o.x) * 1.5, 6, o.couleur);
+  },
+
   danger(c, x, y, taille, t, devant) {
     const r = taille * 0.8 + 3 + Math.sin(t * 8) * 1.5;
     c.fillStyle = 'rgba(255,30,60,0.28)';
@@ -415,22 +452,7 @@ PB.jeu = {
       /* halo rouge + panneau ⚠ : "attention, ça fait mal !" */
       const bd = this.boite(o, P) || { x: o.x - 4, y: o.sol - 12, w: 8, h: 12 };
       this.danger(c, bd.x - camX + bd.w / 2, bd.y + bd.h / 2, Math.max(bd.w, bd.h), P.t, o.x > p.x - 4);
-      if (o.t === 'cornet') PB.sprites.cornet(c, sx, o.sol, o.parfum);
-      else if (o.t === 'glace') {
-        if (o.pose) PB.sprites.cornet(c, sx, o.sol, o.parfum);
-        else {
-          PB.sprites.ombre(c, sx, o.sol, o.tombe ? 3 + Math.max(0, o.y) / 30 : 4);
-          if (o.tombe) PB.sprites.glaceTombe(c, sx, o.y, o.parfum);
-          else PB.sprites.glaceTombe(c, sx, 30, o.parfum);
-        }
-      } else if (o.t === 'ballon') {
-        const cy = this.hautBallon(o, P);
-        PB.sprites.ombre(c, sx, o.sol, 6 - (o.sol - cy) / 8);
-        const z = P.niv.zones.find(z => o.x >= z.de && o.x < z.a);
-        PB.sprites.ballonSkin(c, sx, cy, 7, P.t, z && z.skin);
-      } else if (o.t === 'ballonVol') {
-        PB.sprites.ballon(c, sx, o.sol - 20 + Math.sin(P.t * 2 + o.x) * 1.5, 6, o.couleur);
-      }
+      this.dessinerPiege(c, o, sx, P);
     }
     /* joueur (clignote quand il est invincible) */
     if (!(p.inv > 0 && Math.floor(P.t * 14) % 2)) {
