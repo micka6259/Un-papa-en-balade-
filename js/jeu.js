@@ -115,6 +115,7 @@ PB.jeu = {
     const S = PB.storage.d, C = PB.CONFIG;
     const niv = PB.NIVEAUX[etape];
     const diff = C.DIFFICULTES[S.difficulte];
+    if (!PB.jeu.persoDispo(S.perso)) S.perso = 'papa';
     const perso = C.PERSOS[S.perso];
     const coeurs = diff.coeurs + perso.coeursBonus;
     const parfums = ['#ffc0d6', '#fff4e0', '#b8f0d0', '#a8d8ff', '#e9c6a0'];
@@ -136,7 +137,7 @@ PB.jeu = {
       metiers: niv.zones.filter(z => z.metier).map(z => ({ x: z.de + 50, h: 12, m: z.metier, pris: false })),
       nbMetiers: 0, chapeau: null,
       bonus: (niv.bonus || []).map(b => Object.assign({}, b, { pris: false })),
-      arme: null, tirs: [],
+      arme: perso.armeDepart ? Object.assign({}, perso.armeDepart) : null, tirs: [],
       cartes: (niv.cartes || []).map(k => Object.assign({}, k, { pris: false, deja: !!S.cartes[k.id] })),
       particules: [], textes: [], secousse: 0
     };
@@ -171,6 +172,12 @@ PB.jeu = {
   reprendre() { if (this.etat === 'pause') { this.etat = 'jeu'; PB.musique.jouer(this.partie.etape); PB.ui.montrer(null); PB.entree.saut = false; } },
 
   score(P) { return Math.round(P.pts + Math.floor(P.p.x / 10) * PB.CONFIG.POINTS.distance * P.diff.multi); },
+
+  /* un personnage est-il jouable ? (Papa, Fiston, Duo : toujours ; les autres : carte trouvée + débloqué) */
+  persoDispo(id) {
+    const P = PB.CONFIG.PERSOS[id];
+    return !!P && (!P.carte || !!PB.storage.d.debloques[id]);
+  },
 
   /* on reçoit des objets à lancer (ils remplacent les anciens) */
   donnerArme(P, a) { P.arme = a; },
@@ -343,7 +350,7 @@ PB.jeu = {
       }
       const b = this.boite(o, P);
       if (b && p.inv <= 0 && this.touche(moi, b)) {
-        P.coeurs--; p.inv = 1.5; P.secousse = 0.25; P.combo = 0;
+        P.coeurs--; p.inv = P.perso.invincible || 1.5; P.secousse = 0.25; P.combo = 0;
         PB.audio.jouer('aie');
         if (o.t === 'ballon' || o.t === 'ballonVol') { o.eclate = true; this.particules(P, o.x, b.y + 5, 10, [o.couleur, '#ffffff']); }
         PB.ui.hud(P, true);
@@ -399,13 +406,20 @@ PB.jeu = {
 
     /* doudous */
     const M = C.POINTS;
+    if (P.perso.aimant) {                                 /* aimant : les doudous proches viennent tout seuls */
+      const cible = C.SOL - p.y + P.perso.haut / 2;
+      for (const d of P.doudous) {
+        if (d.pris || d.x < p.x - 8 || d.x > p.x + P.perso.aimant) continue;
+        d.x -= Math.min(d.x - p.x + 2, 160 * dt); d.h += Math.max(-140 * dt, Math.min(140 * dt, cible - d.h));
+      }
+    }
     for (const d of P.doudous) {
       if (d.pris || Math.abs(d.x - p.x) > 20) continue;
       if (this.touche(moi, { x: d.x - 5, y: C.SOL - d.h - 6, w: 10, h: 12 })) {
         d.pris = true; P.nbDoudous++;
         P.combo = P.t - P.dernier < 1.0 ? Math.min(M.comboMax, P.combo + 1) : 1;
         P.dernier = P.t;
-        const gain = Math.round(M.doudou * P.combo * P.diff.multi);
+        const gain = Math.round(M.doudou * P.combo * P.diff.multi * (P.perso.pointsDoudou || 1));
         P.pts += gain;
         P.textes.push({ x: d.x, y: C.SOL - d.h - 10, txt: '+' + gain + (P.combo > 1 ? ' x' + P.combo : ''), vie: 0.8, col: '#ffffff' });
         PB.audio.jouer('doudou');
@@ -456,6 +470,8 @@ PB.jeu = {
   terminer(gagne) {
     const P = this.partie, M = PB.CONFIG.POINTS;
     P.fin = gagne ? 'gagne' : 'perdu'; P.finT = 0;
+    const S = PB.storage.d;                               /* les doudous ramassés vont dans la tirelire */
+    S.tirelire = (S.tirelire || 0) + P.nbDoudous; PB.storage.sauver();
     PB.musique.stop();
     if (gagne) {
       P.pts += Math.round(P.coeurs * M.coeur * P.diff.multi);

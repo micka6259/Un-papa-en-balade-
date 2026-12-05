@@ -11,6 +11,8 @@ PB.storage = {
     try { lu = JSON.parse(localStorage.getItem(this.CLE)); } catch (e) { lu = null; }
     this.d = Object.assign({ records: {}, son: true, perso: 'papa', tenue: 'hiver', difficulte: 'normal', tutoVu: false, introVue: false }, lu || {});
     this.d.cartes = this.d.cartes || {};
+    this.d.tirelire = this.d.tirelire || 0;          /* doudous gardés d'une partie à l'autre */
+    this.d.debloques = this.d.debloques || {};       /* personnages des cartes achetés */
   },
   sauver() { try { localStorage.setItem(this.CLE, JSON.stringify(this.d)); } catch (e) { /* ignoré */ } },
   regler(cle, val) { this.d[cle] = val; this.sauver(); },

@@ -117,5 +117,6 @@ PB.TUTO = [
   ['❤️', 'Les <b>cœurs</b> sont rares : ramasse-les, ils te redonnent une <b>vie</b> !'],
   ['🃏', 'Des <b>personnages</b> sont cachés en hauteur dans chaque étape : touche-les pour gagner leur <b>carte</b> ! Pas trouvé ? Recommence autant de fois que tu veux.'],
   ['🐰', 'Au Chapelier Fou, un <b>lapin</b> te donne des carottes. À Kiabi Village, une <b>baguette magique</b> te redonne un ❤️. À Denain Évasion, tire avec le <b>ballon sang et or</b> ⚽ !'],
+  ['🐷', 'Tes doudous vont dans la <b>tirelire</b>. Quand tu as trouvé la carte d\'un personnage, dépense tes doudous pour <b>jouer avec lui</b> : chacun a un <b>pouvoir</b> !'],
   ['🎩', 'Au Chapelier Fou, réponds aux <b>énigmes</b> devant les portes pour gagner des points.']
 ];

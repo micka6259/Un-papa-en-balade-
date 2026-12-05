@@ -47,7 +47,7 @@ PB.ui = {
       const b = document.createElement('button');
       b.className = 'carte-perso'; b.dataset.id = id;
       b.innerHTML = `<canvas width="40" height="44"></canvas><b>${P.nom}</b><small>${P.desc}</small>`;
-      b.onclick = () => { S.regler('perso', id); PB.audio.jouer('blip'); this.majChoix(); };
+      b.onclick = () => this.clicPerso(id);
       cartes.appendChild(b);
     }
     document.querySelectorAll('[data-tenue]').forEach(b => b.onclick = () => { S.regler('tenue', b.dataset.tenue); PB.audio.jouer('blip'); this.majChoix(); });
@@ -79,13 +79,36 @@ PB.ui = {
     this.montrer('choix');
   },
 
-  majChoix() {
+  /* Toucher un personnage : le choisir, ou le débloquer avec les doudous de la tirelire */
+  clicPerso(id) {
+    const S = PB.storage.d, P = PB.CONFIG.PERSOS[id];
+    if (PB.jeu.persoDispo(id)) { PB.storage.regler('perso', id); PB.audio.jouer('blip'); }
+    else if (!S.cartes[id]) { PB.audio.jouer('clic'); this.messageChoix('🔒 Trouve d\'abord la carte de ' + P.nom + ' dans le jeu !'); }
+    else if (S.tirelire >= P.prix) {
+      S.tirelire -= P.prix; S.debloques[id] = true; PB.storage.regler('perso', id);
+      PB.audio.jouer('dore'); this.messageChoix('🎉 ' + P.nom + ' est débloqué ! Pouvoir : ' + P.desc);
+    } else { PB.audio.jouer('clic'); this.messageChoix('Il manque ' + (P.prix - S.tirelire) + ' 🧸 pour débloquer ' + P.nom + '. Rejoue pour remplir ta tirelire !'); }
+    this.majChoix(true);
+  },
+  messageChoix(txt) { this.msgChoix = txt; },
+
+  majChoix(garderMsg) {
     const S = PB.storage.d;
+    if (!garderMsg) this.msgChoix = '';
+    this.$('tirelire').innerHTML = this.msgChoix || ('🐷 Tirelire : <b>' + S.tirelire + ' 🧸</b> · fais glisser pour voir tout le monde ➜');
     document.querySelectorAll('.carte-perso').forEach(b => {
-      b.classList.toggle('actif', b.dataset.id === S.perso);
+      const id = b.dataset.id, P = PB.CONFIG.PERSOS[id], dispo = PB.jeu.persoDispo(id), trouve = !P.carte || S.cartes[id];
+      b.classList.toggle('actif', id === S.perso);
+      b.classList.toggle('bloque', !trouve);
+      b.classList.toggle('achat', !!trouve && !dispo);
+      const carte = P.carte && PB.CARTES.find(k => k.id === id);
+      b.querySelector('small').innerHTML = dispo ? P.desc
+        : !trouve ? '🔒 Carte à trouver<br>(' + PB.ETAPES.find(e => e.id === carte.etape).nom + ')'
+        : '<span class="prix">🧸 ' + P.prix + '</span> pour débloquer<br>' + P.desc;
+      b.querySelector('b').textContent = trouve ? P.nom : '???';
       const c = b.querySelector('canvas').getContext('2d');
       c.clearRect(0, 0, 40, 44);
-      PB.sprites.joueur(c, b.dataset.id, 22, 42, 0, 'debout', S.tenue);
+      PB.sprites.joueur(c, id, 22, 42, 0, 'debout', S.tenue);
     });
     document.querySelectorAll('[data-tenue]').forEach(b => b.classList.toggle('actif', b.dataset.tenue === S.tenue));
     document.querySelectorAll('[data-diff]').forEach(b => b.classList.toggle('actif', b.dataset.diff === S.difficulte));
@@ -229,6 +252,7 @@ PB.ui = {
     $('fin-etoiles').innerHTML = gagne ? [1, 2, 3].map(i => `<span class="${i <= P.etoiles ? 'on' : ''}">★</span>`).join('') : '';
     $('fin-score').textContent = P.scoreFinal;
     $('fin-doudous').textContent = P.nbDoudous + ' / ' + P.doudous.length;
+    $('fin-tirelire').textContent = '+' + P.nbDoudous + ' 🧸 → ' + PB.storage.d.tirelire + ' 🐷';
     $('fin-dore').textContent = P.dore ? 'trouvé ⭐' : 'pas trouvé';
     $('fin-record').classList.toggle('cache', !P.record);
     $('ligne-enigmes').classList.toggle('cache', !P.enigmes.length);

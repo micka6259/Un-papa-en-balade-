@@ -9,6 +9,8 @@ Niveau 1 « Les après-midi de jeux », 4 étapes :
 - **Kiabi Village** (Villeneuve-d'Ascq) : 8 univers, dont la fabrique de cookies, Pâques, le monde magique et Noël.
 - **Denain Évasion** (Denain) : un parc d'attractions en plein air (petites pousses, tasses enchantées, ferme, grande roue, Galion, as du pilotage, train de la mine, tour de chute). Pièges : canards, tasses folles, mouettes et barbe à papa. Bonus : le ballon sang et or ⚽. Cartes : Tonton Martial, Tatie Lili et Arthur.
 
+**Tirelire et personnages à débloquer :** les doudous ramassés vont dans la tirelire. Une fois sa carte trouvée, chaque personnage se débloque avec des doudous (enfants 300, adultes 500, papys et mamies 800) et a un pouvoir (voir `js/config.js`).
+
 ## Jouer
 Double-cliquer sur `index.html` (ou ouvrir la version en ligne).
 

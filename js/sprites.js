@@ -176,7 +176,11 @@ PB.sprites = {
   joueur(c, id, cx, pied, f, etat, tenue) {
     if (id === 'papa') this.papa(c, cx, pied, f, etat === 'baisse' ? 'cours' : etat);
     else if (id === 'fiston') this.fiston(c, cx, pied, f, etat, tenue);
-    else this.duo(c, cx, pied, f, etat === 'baisse' ? 'cours' : etat, tenue);
+    else if (id === 'duo') this.duo(c, cx, pied, f, etat === 'baisse' ? 'cours' : etat, tenue);
+    else {                                                   /* personnage d'une carte */
+      const adulte = PB.CARTES.find(k => k.id === id).geo === 'adulte';
+      this.persoCarte(c, id, cx, pied, f, adulte && etat === 'baisse' ? 'cours' : etat);
+    }
   },
 
   /* ---------- Objets ---------- */
@@ -234,6 +238,7 @@ PB.sprites = {
   persoCarte(c, id, cx, pied, f, etat) {
     const C = PB.CARTES.find(k => k.id === id);
     this.humain(c, cx, pied, PB.LOOKS[id], PB.GEO[C.geo], f || 0, etat || 'debout');
+    if (etat && etat !== 'debout') return;                /* le ballon seulement à l'arrêt */
     if (id === 'arthur') { this.ballonLens(c, cx + 9, pied - 3, 3, 0.5); return; }   /* ballon sang et or */
     if (id === 'issa') {                                     /* son ballon de foot */
       this.R(cx + 6, pied - 5, 5, 5, '#ffffff'); this.R(cx + 7, pied - 4, 2, 2, '#141414'); this.R(cx + 9, pied - 2, 1, 1, '#141414');

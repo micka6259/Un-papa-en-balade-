@@ -38,7 +38,14 @@ h2 { font-size: clamp(10px, 2.3vw, 16px); color: #ff3d8b; line-height: 1.4; }
 .ligne { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
 .etiquette { font-size: clamp(7px, 1.3vw, 10px); }
 
-#cartes-persos, #liste-etapes { display: flex; gap: clamp(6px, 1.5vw, 12px); justify-content: center; flex-wrap: wrap; }
+#cartes-persos { display: flex; flex-shrink: 0; overflow-y: hidden; gap: clamp(6px, 1.5vw, 12px); flex-wrap: nowrap; overflow-x: auto; max-width: 90vw; padding: 2px 4px 8px; touch-action: pan-x; justify-content: flex-start; }
+.carte-perso { flex: 0 0 auto; }
+.carte-perso.bloque { background: #e4dcea; }
+.carte-perso.bloque canvas { filter: brightness(0) opacity(0.45); }
+.carte-perso.achat { background: #fff3c4; }
+.carte-perso .prix { color: #c2410c; }
+#tirelire b { color: #ff3d8b; }
+#liste-etapes { display: flex; gap: clamp(6px, 1.5vw, 12px); justify-content: center; flex-wrap: wrap; }
 .carte-perso, .carte-etape {
   display: flex; flex-direction: column; align-items: center; gap: 4px; width: clamp(96px, 20vw, 150px);
   padding: 6px;
@@ -139,3 +146,8 @@ button.faux { background: #ff8a8a; }
 #tourne .ico { font-size: 54px; animation: tourne 1.6s infinite ease-in-out; }
 @keyframes tourne { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
 @media (orientation: portrait) and (pointer: coarse) { #tourne { display: flex; } }
+/* téléphone couché : cartes des personnages plus petites */
+@media (max-height: 430px) {
+  .carte-perso canvas { width: 54px; height: 60px; }
+  .carte-perso { padding: 4px; }
+}
