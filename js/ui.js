@@ -121,6 +121,7 @@ PB.ui = {
     liste.innerHTML = '';
     let n = 0;
     for (const e of PB.ETAPES) {
+      if (!PB.CARTES.some(k => k.etape === e.id)) continue;      /* étape sans personnage caché */
       const ligne = document.createElement('div');
       ligne.className = 'rangee-cartes';
       ligne.innerHTML = `<h3>${e.emoji} ${e.nom}</h3><div class="ligne"></div>`;

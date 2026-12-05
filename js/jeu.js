@@ -123,7 +123,11 @@ PB.jeu = {
       etape, niv, diff, perso, id: S.perso, tenue: S.tenue,
       t: 0, pts: 0, coeurs, coeursMax: coeurs, nbDoudous: 0, dore: false,
       combo: 0, dernier: -9, fin: null, finT: 0,
-      p: { x: 40, y: C.SOL, vy: 0, auSol: true, sauts: 0, coyote: 0, buffer: 0, coupe: false, baisse: false, inv: 0 },
+      p: { x: 40, y: C.SOL, vy: 0, auSol: true, sauts: 0, coyote: 0, buffer: 0, coupe: false, baisse: false, inv: 0, grimpe: null },
+      /* trampolines : posés seuls, ou collés devant un grand bloc (pl.trampo = largeur) */
+      trampos: niv.plateformes.filter(pl => pl.trampo || pl.type === 'trampoline')
+        .map(pl => pl.type === 'trampoline' ? { x: pl.x, w: pl.w, t: 9 } : { x: pl.x - pl.trampo, w: pl.trampo, t: 9 }),
+      aides: {},
       obstacles: niv.obstacles.filter(o => o.d <= diff.niveau).map((o, i) => Object.assign({}, o, {
         parfum: parfums[i % 5], couleur: ['#ff5a7a', '#ffd23f', '#5aa9ff', '#9b6bff', '#7bd389'][i % 5],
         y: -20, vy: 0, tombe: false, pose: false, eclate: false, sol: o.sol || C.SOL
@@ -131,7 +135,7 @@ PB.jeu = {
       doudous: niv.doudous.map(d => ({ x: d.x, h: d.h, pris: false })),
       trous: (niv.trous || []).filter(k => k.d <= diff.niveau),
       doreObj: { x: niv.dore.x, h: niv.dore.h, pris: false },
-      plateformes: niv.plateformes.map(pl => Object.assign({}, pl, { yAct: pl.type === 'ascenseurAuto' ? C.SOL : pl.y, fait: false })),
+      plateformes: niv.plateformes.filter(pl => pl.type !== 'trampoline').map(pl => Object.assign({}, pl, { yAct: pl.type === 'ascenseurAuto' ? C.SOL : pl.y, fait: false })),
       monte: null,
       enigmes: (niv.enigmes || []).map((e, i, l) => ({ x: e.x, fait: false, ok: false })),
       nbEnigmesOk: 0,
@@ -199,7 +203,7 @@ PB.jeu = {
   /* un piège touché par un objet lancé disparaît */
   elimine(P, o, b) {
     o.eclate = true;
-    const cols = P.etape === 'denain' ? ['#e8423f', '#ffd23f', '#ffffff'] : P.etape === 'kiabi' ? ['#c77dff', '#ffe066', '#ffffff'] : P.etape === 'chapelier' ? ['#ff9f1a', '#7bd389', '#ffffff'] : ['#5aa9ff', '#ffe066', '#ffffff'];
+    const cols = P.etape === 'tortuga' ? ['#ff7a3c', '#3fbac2', '#ffffff'] : P.etape === 'denain' ? ['#e8423f', '#ffd23f', '#ffffff'] : P.etape === 'kiabi' ? ['#c77dff', '#ffe066', '#ffffff'] : P.etape === 'chapelier' ? ['#ff9f1a', '#7bd389', '#ffffff'] : ['#5aa9ff', '#ffe066', '#ffffff'];
     this.particules(P, o.x, b.y + b.h / 2, 14, cols);
     const gain = Math.round(20 * P.diff.multi);
     P.pts += gain;
@@ -222,6 +226,64 @@ PB.jeu = {
 
   /* le joueur est-il au-dessus d'un trou ? (il faut être bien au milieu pour tomber) */
   dansTrou(P, x) { return P.trous.some(k => x > k.x + 3 && x < k.x + k.w - 3); },
+
+  /* pentes : escalator et rampe qui montent, toboggan qui descend.
+     pente(pl) = est-ce une pente ?   pente(pl, x) = hauteur du sol à x */
+  pente(pl, x) {
+    const monte = pl.type === 'escalator' || pl.type === 'rampe', descend = pl.type === 'toboggan';
+    if (x === undefined) return monte || descend;
+    const k = (x - pl.x) / pl.w, S = PB.CONFIG.SOL;
+    return monte ? S - (S - pl.y) * k : pl.y + (S - pl.y) * k;
+  },
+
+  /* grands blocs (mur d'escalade, coque du bateau, bloc de mousse) : on ne passe pas au travers */
+  faces(P) {
+    const p = P.p, hw = P.perso.larg / 2;
+    if (p.grimpe) return;
+    for (const pl of P.plateformes) {
+      if (!pl.face || p.y <= pl.y + 2 || p.x + hw < pl.x || p.x - hw > pl.x + 8) continue;
+      p.x = pl.x - hw;
+      if (pl.face === 'grimpe') {
+        p.grimpe = pl; p.vy = 0; p.auSol = false;
+        if (!P.aides.grimpe) { P.aides.grimpe = true; PB.ui.annonce('🧗 Mur d\'escalade ! Reste appuyé pour grimper'); }
+      }
+    }
+  },
+
+  /* escalade : on reste accroché au mur, et on monte tant qu'on appuie sur SAUT */
+  grimper(P, dt) {
+    const p = P.p, E = PB.entree, m = p.grimpe;
+    if (!m) return false;
+    p.x = m.x - P.perso.larg / 2; p.vy = 0; p.auSol = false; p.sauts = 0; p.coyote = 0;
+    if (E.saut || E.sautPresse) {
+      E.sautPresse = false;
+      p.y -= PB.CONFIG.GRIMPE * dt;
+      if (Math.random() < 0.08) PB.audio.jouer('grimpe');
+    }
+    if (p.y <= m.y) {                       /* arrivé en haut ! */
+      p.grimpe = null; p.y = m.y; p.x = m.x + P.perso.larg / 2 + 1;
+      p.auSol = true; p.sur = m; p.buffer = 0;
+      const gain = Math.round(30 * P.diff.multi);
+      P.pts += gain;
+      P.textes.push({ x: m.x + m.w / 2, y: m.y - 14, txt: 'GRIMPEUR +' + gain, vie: 1.2, col: '#7bd389' });
+      this.particules(P, m.x + m.w / 2, m.y, 8, ['#ffffff', '#7bd389', '#ffd23f']);
+      PB.audio.jouer('bon');
+    }
+    return true;
+  },
+
+  /* trampoline : on rebondit très haut dès qu'on se pose dessus */
+  trampoline(P) {
+    const p = P.p, C = PB.CONFIG;
+    if (!p.auSol || p.sur || p.y < C.SOL - 0.5) return;
+    const k = P.trampos.find(k => p.x > k.x - 2 && p.x < k.x + k.w + 2);
+    if (!k) return;
+    p.vy = -C.REBOND; p.auSol = false; p.coupe = true; p.sauts = 1; p.buffer = 0;
+    k.t = 0;
+    PB.audio.jouer('boing');
+    this.particules(P, p.x, C.SOL - 2, 6, ['#ffd23f', '#ff8c1a', '#ffffff']);
+    if (!P.aides.trampo) { P.aides.trampo = true; PB.ui.annonce('🤸 Boing ! Le trampoline te lance tout en haut !'); }
+  },
 
   touche(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; },
 
@@ -291,7 +353,10 @@ PB.jeu = {
       pl.yAct = pl.y + Math.sin(P.t * 1.6 + pl.x) * pl.bouge;
       if (p.sur === pl && p.auSol) p.y += pl.yAct - avant;
     }
-    if (!p.tombe) p.x += P.diff.vitesse * perso.vitesse * dt;
+    if (!p.tombe && !p.grimpe) p.x += P.diff.vitesse * perso.vitesse * dt;
+    this.faces(P);
+    const hw = perso.larg / 2;
+    if (!this.grimper(P, dt)) {
 
     /* saut (avec petite tolérance avant/après le sol) */
     if (E.sautPresse) { p.buffer = 0.12; E.sautPresse = false; }
@@ -313,22 +378,22 @@ PB.jeu = {
     p.y += p.vy * dt;
     const avaitSol = p.auSol;
     p.auSol = false;
-    const hw = perso.larg / 2;
+    const surAvant = p.sur;
     if (p.vy >= 0) {
       p.sur = null;
       /* l'escalator passe avant le sol : on monte dessus dès le bas */
       for (const pl of P.plateformes) {
-        if (pl.type !== 'escalator' || p.x < pl.x || p.x > pl.x + pl.w) continue;
-        const s = C.SOL - (C.SOL - pl.y) * (p.x - pl.x) / pl.w;
-        if (ancienY <= s + 6 && p.y >= s) { p.y = s; p.auSol = true; p.sur = pl; }
+        if (!this.pente(pl) || p.x < pl.x || p.x > pl.x + pl.w) continue;
+        const s = this.pente(pl, p.x);
+        if ((ancienY <= s + 6 || (avaitSol && surAvant === pl)) && p.y >= s) { p.y = s; p.auSol = true; p.sur = pl; }
       }
       if (p.auSol) { /* déjà posé sur l'escalator */ }
       else if (p.y >= C.SOL && !p.tombe && !this.dansTrou(P, p.x)) { p.y = C.SOL; p.auSol = true; }
       else {
         for (const pl of P.plateformes) {
-          if (pl.type === 'escalator') {
+          if (this.pente(pl)) {
             if (p.x >= pl.x && p.x <= pl.x + pl.w) {
-              const s = C.SOL - (C.SOL - pl.y) * (p.x - pl.x) / pl.w;
+              const s = this.pente(pl, p.x);
               if (ancienY <= s + 6 && p.y >= s) { p.y = s; p.auSol = true; p.sur = pl; break; }
             }
             continue;
@@ -339,6 +404,8 @@ PB.jeu = {
       if (p.auSol) { p.vy = 0; p.sauts = 0; }
     }
     if (avaitSol && !p.auSol && p.vy >= 0) p.coyote = 0.08;
+    this.trampoline(P);
+    }
     /* tombé dans un trou : -1 ❤️ et on repart juste après */
     if (p.y > C.SOL + 1 && this.dansTrou(P, p.x)) p.tombe = true;
     if (p.y > C.SOL + 34) {
@@ -402,6 +469,9 @@ PB.jeu = {
         if (b.type === 'lapin') {
           this.donnerArme(P, { type: 'carotte', n: 3, emoji: '🥕' });
           PB.ui.annonce('🐰 Le lapin t\'aide ! Lance les carottes 🥕');
+        } else if (b.type === 'balles') {
+          this.donnerArme(P, { type: 'balles', n: 3, emoji: '🔴' });
+          PB.ui.annonce('🔴 Balles de la piscine ! Tire-les sur les pièges');
         } else if (b.type === 'foot') {
           this.donnerArme(P, { type: 'foot', n: 3, emoji: '⚽' });
           PB.ui.annonce('⚽ Ballon sang et or ! Tire sur les pièges');
@@ -509,6 +579,7 @@ PB.jeu = {
     const tombeY = o.tombe ? o.y : 30;
     if (o.t === 'barre') return PB.decors.panneau(c, sx, o.sol, th, P.t);
     if (th === 'denain') return this.piegeDenain(c, o, sx, P, tombeY);
+    if (th === 'tortuga') return this.piegeTortuga(c, o, sx, P, tombeY);
     if (th === 'chapelier') {
       if (o.t === 'cornet') S.magicien(c, sx, o.sol, P.t + o.x);
       else if (o.t === 'ballon') { const cy = this.hautBallon(o, P); S.ombre(c, sx, o.sol, 6 - (o.sol - cy) / 8); S.magicien(c, sx, cy + 6, P.t + o.x); }
@@ -570,6 +641,7 @@ PB.jeu = {
       this.danger(c, k.x - camX + k.w / 2, SOL - 3, 12, P.t, k.x + k.w / 2 - p.x);
     }
     for (const pl of P.plateformes) if (pl.x - camX < W + 10 && pl.x + pl.w - camX > -10) PB.decors.plateforme(c, pl, camX, P.t);
+    for (const k of P.trampos) { k.t += 1 / 60; if (k.x - camX < W + 10 && k.x + k.w - camX > -10) PB.decors.trampoline(c, k.x - camX, k.w, k.t, P.etape); }
     for (const d of P.doudous) if (!d.pris && d.x - camX > -10 && d.x - camX < W + 10) PB.sprites.doudou(c, d.x - camX, SOL - d.h, false, P.t);
     for (const o of P.metiers) if (!o.pris && Math.abs(o.x - camX - W / 2) < W) PB.sprites.objetMetier(c, o.x - camX, SOL - o.h, o.m, P.t);
     const D = P.doreObj;
@@ -586,7 +658,7 @@ PB.jeu = {
     }
     /* joueur (clignote quand il est invincible) */
     if (!(p.inv > 0 && Math.floor(P.t * 14) % 2)) {
-      const etat = !p.auSol ? 'saut' : (p.baisse ? 'baisse' : (P.fin === 'gagne' && p.x >= P.niv.fin + 50 ? 'debout' : 'cours'));
+      const etat = p.grimpe ? 'grimpe' : !p.auSol ? 'saut' : (p.baisse ? 'baisse' : (P.fin === 'gagne' && p.x >= P.niv.fin + 50 ? 'debout' : 'cours'));
       PB.sprites.chapeau = P.chapeau;
       PB.sprites.joueur(c, P.id, Math.round(p.x - camX), Math.round(p.y), Math.floor(P.t * 10) % 4, etat, P.tenue);
       PB.sprites.chapeau = null;

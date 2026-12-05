@@ -54,6 +54,7 @@ h2 { font-size: clamp(10px, 2.3vw, 16px); color: #ff3d8b; line-height: 1.4; }
 .carte-perso b, .carte-etape b { font-size: clamp(8px, 1.4vw, 11px); }
 .carte-perso small, .carte-etape small { font-size: clamp(6px, 1.1vw, 8px); line-height: 1.5; color: #6b4a73; }
 .carte-etape .emo { font-size: 26px; }
+.carte-etape { width: clamp(84px, 14.5vw, 150px); }   /* 5 étapes sur une seule ligne */
 .rangee-cartes h3 { font-size: clamp(8px, 1.4vw, 11px); color: #6b4a73; margin: 4px 0; }
 #liste-cartes { display: flex; flex-direction: column; gap: 6px; }
 .carte-col {

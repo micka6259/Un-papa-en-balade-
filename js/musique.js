@@ -59,6 +59,19 @@ PB.MUSIQUES = {
       'F2 . C3 . F2 . C3 .', 'C3 . G3 . C3 . E3 .', 'F2 . C3 . A2 . C3 .', 'F2 . C3 . F2 . . .'
     ],
     batterie: 'k . h k s . h .'
+  },
+  /* 🏴‍☠️ L'île de Tortuga : chanson de pirates qui se balance (ré mineur) */
+  tortuga: {
+    tempo: 132, lead: 'square', volLead: 0.05,
+    melodie: [
+      'D5 . . A4 D5 . F5 .', 'E5 . . C5 E5 . G5 .', 'F5 . E5 . D5 . C5 .', 'A4 - - . . . A4 .',
+      'D5 . F5 . A5 . F5 .', 'G5 . A#5 . A5 . G5 .', 'F5 . E5 . C#5 . E5 .', 'D5 - - . A4 . D5 .'
+    ],
+    basse: [
+      'D3 . A2 . D3 . A2 .', 'C3 . G2 . C3 . G2 .', 'A#2 . F3 . A#2 . F3 .', 'A2 . E3 . A2 . C#3 .',
+      'D3 . A2 . D3 . A2 .', 'G2 . D3 . G2 . D3 .', 'A2 . E3 . A2 . C#3 .', 'D3 . A2 . D3 . . .'
+    ],
+    batterie: 'k . h s . h k .'
   }
 };
 

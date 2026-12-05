@@ -320,6 +320,100 @@ PB.NIVEAUX.denain = {
    (à Little Cabana, ce sont les objets des métiers qu'on lance)
    h = hauteur au-dessus du sol
    ========================================================= */
+/* =========================================================
+   ÉTAPE 5 : L'ÎLE DE TORTUGA 🏴‍☠️ (parc de jeux couvert)
+   face: 'grimpe' = mur d'escalade : on s'accroche et on grimpe
+   face: 'bloque' = trop haut ! il faut le trampoline posé devant
+   trampo = largeur du trampoline collé devant le bloc
+   type 'trampoline' = trampoline tout seul (boing !)
+   ========================================================= */
+const MUR = 56;   /* haut des grands murs (le sol est à 150 : ils font 94 de haut) */
+PB.NIVEAUX.tortuga = {
+  nom: "L'île de Tortuga",
+  fin: 6300,
+  facade: 'facadeTortuga', solDehors: 'bitume', plafond: 'charpente',
+  zones: [
+    { de: 0, a: 700, id: 'dehors' },
+    { de: 700, a: 1400, id: 'petits', fond: '#e4e8ec', bas: '#c3cad2', sol: 'souple', motif: 'hangar' },
+    { de: 1400, a: 2100, id: 'structure', fond: '#dfe4e9', bas: '#6b4a2e', sol: 'souple', motif: 'hangar' },
+    { de: 2100, a: 2800, id: 'escalade', fond: '#e4e8ec', bas: '#c3cad2', sol: 'souple', motif: 'hangar' },
+    { de: 2800, a: 3500, id: 'trampolines', fond: '#d9dde3', bas: '#3b3f47', sol: 'trampo', motif: 'hangar' },
+    { de: 3500, a: 4200, id: 'bateau', fond: '#dfe4e9', bas: '#6b4a2e', sol: 'souple', motif: 'hangar' },
+    { de: 4200, a: 4900, id: 'tour', fond: '#e4e8ec', bas: '#6b4a2e', sol: 'souple', motif: 'hangar' },
+    { de: 4900, a: 5600, id: 'cafe', fond: '#e8e4dc', bas: '#8a6a4a', sol: 'cafe', motif: 'hangar' },
+    { de: 5600, a: 6900, id: 'sortie', fond: '#e4e8ec', bas: '#c3cad2', sol: 'souple', motif: 'hangar' }
+  ],
+  plateformes: [
+    { x: 900, y: 134, w: 16, type: 'cubeMousse', c: '#ffd23f', n: '3' },
+    { x: 960, y: 118, w: 16, type: 'cubeMousse', c: '#7bd389', n: '=' },
+    { x: 1150, w: 40, type: 'trampoline' },
+    { x: 1560, y: 116, w: 50, type: 'cabaneBois' },
+    { x: 1700, y: 100, w: 50, type: 'cabaneBois' },
+    { x: 1950, y: MUR, w: 24, type: 'murEscalade', face: 'grimpe', look: 'prises' },
+    { x: 2250, y: MUR, w: 24, type: 'murEscalade', face: 'grimpe', look: 'labyrinthe' },
+    { x: 2480, y: MUR, w: 24, type: 'murEscalade', face: 'grimpe', look: 'lumieres' },
+    { x: 2700, y: MUR, w: 24, type: 'murEscalade', face: 'grimpe', look: 'boules' },
+    { x: 3000, y: MUR, w: 40, type: 'blocMousse', face: 'bloque', trampo: 60 },
+    { x: 3150, w: 40, type: 'trampoline' },
+    { x: 3360, y: MUR, w: 40, type: 'blocMousse', face: 'bloque', trampo: 60 },
+    { x: 3700, y: MUR, w: 200, type: 'coque', face: 'bloque', trampo: 70 },
+    { x: 3900, y: MUR, w: 130, type: 'toboggan' },
+    { x: 4350, y: 112, w: 60, type: 'canonTable' },
+    { x: 4550, y: 100, w: 70, type: 'rampe' },
+    { x: 4620, y: 100, w: 70, type: 'toboggan', look: 'volcan' },
+    { x: 4840, y: MUR, w: 24, type: 'murEscalade', face: 'grimpe', look: 'prises' },
+    { x: 5050, y: 128, w: 30, type: 'tableCafe' },
+    { x: 5180, y: 128, w: 30, type: 'tableCafe' },
+    { x: 5350, w: 40, type: 'trampoline' },
+    { x: 5900, y: MUR, w: 24, type: 'murEscalade', face: 'grimpe', look: 'labyrinthe' }
+  ],
+  obstacles: [
+    { t: 'cornet', x: 330, d: 1 }, { t: 'ballon', x: 500, d: 2 }, { t: 'ballonVol', x: 640, d: 3 },
+    { t: 'cornet', x: 780, d: 1 }, { t: 'ballon', x: 1050, d: 2 },
+    { t: 'cornet', x: 1460, d: 1 }, { t: 'glace', x: 1520, d: 2 }, { t: 'ballonVol', x: 1655, d: 2 }, { t: 'ballon', x: 1830, d: 1 },
+    { t: 'cornet', x: 2170, d: 1 }, { t: 'ballonVol', x: 2400, d: 2 }, { t: 'ballon', x: 2610, d: 1 },
+    { t: 'cornet', x: 2860, d: 1 },
+    { t: 'ballonVol', x: 3560, d: 1 }, { t: 'cornet', x: 4120, d: 2 },
+    { t: 'ballon', x: 4260, d: 1 }, { t: 'cornet', x: 4470, d: 1 }, { t: 'ballonVol', x: 4750, d: 2 },
+    { t: 'cornet', x: 4980, d: 1 }, { t: 'glace', x: 5120, d: 1 }, { t: 'ballon', x: 5270, d: 2 },
+    { t: 'cornet', x: 5680, d: 1 }, { t: 'ballonVol', x: 5790, d: 1 }, { t: 'ballon', x: 6050, d: 2 }, { t: 'cornet', x: 6180, d: 1 }
+  ],
+  doudous: [].concat(
+    ligneDoudous(150, 4, 8), arcDoudous(330), ligneDoudous(560, 3, 8),
+    arcDoudous(780), [{ x: 908, h: 24 }, { x: 968, h: 40 }], arcDoudous(1050),
+    [{ x: 1180, h: 80 }, { x: 1205, h: 110 }, { x: 1230, h: 110 }, { x: 1255, h: 80 }],
+    arcDoudous(1460), ligneDoudous(1580, 2, 42), ligneDoudous(1715, 2, 58), arcDoudous(1830),
+    [{ x: 1946, h: 25 }, { x: 1946, h: 50 }, { x: 1946, h: 75 }, { x: 1962, h: 102 }],
+    arcDoudous(2170), [{ x: 2246, h: 30 }, { x: 2246, h: 60 }, { x: 2262, h: 102 }],
+    [{ x: 2476, h: 30 }, { x: 2476, h: 60 }, { x: 2492, h: 102 }], arcDoudous(2610),
+    [{ x: 2696, h: 30 }, { x: 2696, h: 60 }, { x: 2712, h: 102 }],
+    arcDoudous(2860), [{ x: 2994, h: 70 }, { x: 3012, h: 102 }, { x: 3028, h: 102 }],
+    [{ x: 3180, h: 80 }, { x: 3205, h: 110 }, { x: 3230, h: 110 }, { x: 3255, h: 80 }],
+    [{ x: 3354, h: 70 }, { x: 3372, h: 102 }, { x: 3388, h: 102 }],
+    arcDoudous(3560), ligneDoudous(3720, 8, 102, 22), [{ x: 3930, h: 82 }, { x: 3960, h: 60 }, { x: 3990, h: 38 }],
+    arcDoudous(4120), arcDoudous(4260), ligneDoudous(4362, 3, 46), arcDoudous(4470),
+    [{ x: 4580, h: 66 }, { x: 4620, h: 58 }, { x: 4660, h: 40 }],
+    [{ x: 4836, h: 30 }, { x: 4836, h: 60 }, { x: 4852, h: 102 }],
+    arcDoudous(4980), ligneDoudous(5056, 2, 30), arcDoudous(5120), ligneDoudous(5186, 2, 30), arcDoudous(5270),
+    [{ x: 5380, h: 80 }, { x: 5405, h: 110 }, { x: 5430, h: 110 }, { x: 5455, h: 80 }],
+    arcDoudous(5680), ligneDoudous(5840, 3, 8), [{ x: 5896, h: 30 }, { x: 5896, h: 60 }, { x: 5912, h: 102 }],
+    arcDoudous(6050), arcDoudous(6180)
+  ),
+  dore: { x: 3810, h: 124 },     /* en haut du mât du bateau pirate */
+  decors: [
+    { type: 'coinPetits', x: 720 }, { type: 'baleine', x: 1100 },
+    { type: 'structureBois', x: 1420 },
+    { type: 'panneauEscalade', x: 2110 },
+    { type: 'salleTrampo', x: 2820 },
+    { type: 'drapeauPirate', x: 3520 }, { type: 'mat', x: 3790 }, { type: 'enseignePirates', x: 4040 },
+    { type: 'tourRonde', x: 4200 }, { type: 'volcanFond', x: 4520 },
+    { type: 'helicos', x: 4980 }, { type: 'comptoir', x: 5430 },
+    { type: 'tortueFin', x: 6300 }
+  ]
+};
+PB.NIVEAUX.tortuga.cartes = [];
+PB.NIVEAUX.tortuga.bonus = [{ x: 250, h: 12, type: 'balles' }];
+
 /* Personnages à collectionner (debout sur une plateforme : il faut sauter dessus) */
 PB.NIVEAUX.cabana.cartes = [
   { id: 'maman', x: 2290, h: 34 },       /* sur le camion de pompiers */
@@ -350,7 +444,7 @@ PB.NIVEAUX.denain.bonus = [{ x: 250, h: 12, type: 'foot' }];
    à la fin de chaque décor (sauf le dehors et le dernier).
    longueur = taille du morceau ajouté (en pixels du jeu)
    ========================================================= */
-PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600 };
+PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 550 };
 
 (function allongerTout() {
   const TYPES = ['cornet', 'ballon', 'ballonVol', 'glace', 'ballon', 'cornet', 'ballonVol'];
@@ -378,8 +472,8 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600 };
       }
       /* un cœur ❤️ pour récupérer une vie, un morceau sur trois */
       if (n % 3 === 1) niv.bonus.push({ x: s + L - 60, h: 14, type: 'coeur' });
-      if (n % 3 === 0 && (id === 'kiabi' || id === 'chapelier' || id === 'denain')) {
-        niv.bonus.push({ x: s + 60, h: 12, type: { kiabi: 'baguette', chapelier: 'lapin', denain: 'foot' }[id] });
+      if (n % 3 === 0 && (id === 'kiabi' || id === 'chapelier' || id === 'denain' || id === 'tortuga')) {
+        niv.bonus.push({ x: s + 60, h: 12, type: { kiabi: 'baguette', chapelier: 'lapin', denain: 'foot', tortuga: 'balles' }[id] });
       }
     });
   }
@@ -400,7 +494,7 @@ PB.DIFFICULTE = { ESPACE: 520, LARGEUR_TROU: 30 };
     niv.trous = [];
     const libre = (a, b) =>
       !niv.obstacles.some(o => o.x > a - 70 && o.x < b + 70) &&
-      !niv.plateformes.some(pl => pl.x < b + 50 && pl.x + pl.w > a - 50) &&
+      !niv.plateformes.some(pl => pl.x - (pl.trampo || 0) < b + 50 && pl.x + pl.w + (pl.type === 'trampoline' ? 170 : pl.face ? 60 : 0) > a - 50) &&
       !(niv.cartes || []).some(k => Math.abs(k.x - (a + b) / 2) < 90) &&
       !(niv.bonus || []).some(k => Math.abs(k.x - (a + b) / 2) < 60) &&
       !(niv.enigmes || []).some(e => e.x > a - 90 && e.x < b + 90) &&

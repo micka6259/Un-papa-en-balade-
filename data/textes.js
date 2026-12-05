@@ -6,7 +6,7 @@ window.PB = window.PB || {};
 /* Dialogue de l'introduction (qui parle, ce qu'il dit) */
 PB.INTRO = [
   { qui: 'Fiston', texte: "Papa ! On va où aujourd'hui ?" },
-  { qui: 'Papa', texte: "On part en balade, Fiston ! Little Cabana, le Chapelier Fou, Kiabi Village et Denain Évasion !" },
+  { qui: 'Papa', texte: "On part en balade, Fiston ! Little Cabana, le Chapelier Fou, Kiabi Village, Denain Évasion et l'île de Tortuga !" },
   { qui: 'Fiston', texte: 'Ouiii ! Je prends mes doudous !' },
   { qui: 'Papa', texte: 'Attention, il paraît qu\'il y a des ballons et des glaces partout sur la route…' },
   { qui: 'Fiston', texte: 'Pas grave, on va tout sauter ! En voiture !' }
@@ -43,6 +43,14 @@ PB.ETAPES = [
     { qui: 'Papa', texte: 'Tonton Martial, Tatie Lili et Arthur sont cachés dans le parc : trouve-les !' },
     { qui: 'Papa', texte: 'Attention aux canards 🦆, aux tasses folles, aux mouettes et à la barbe à papa qui tombe !' },
     { qui: 'Fiston', texte: 'Avec le ballon sang et or ⚽, je tire sur les pièges ! Allez Lens !' }
+  ] },
+  { id: 'tortuga', nom: "L'île de Tortuga", ville: 'Parc de jeux', emoji: '🏴‍☠️', dialogue: [
+    { qui: 'Fiston', texte: "Papa, c'est quoi l'île de Tortuga ?" },
+    { qui: 'Papa', texte: "Un immense parc de jeux pirate ! Il y a des murs d'escalade et une salle de trampolines !" },
+    { qui: 'Papa', texte: "Devant un mur d'escalade, reste appuyé pour grimper tout en haut 🧗" },
+    { qui: 'Fiston', texte: 'Et les blocs trop hauts, je saute sur le trampoline pour passer : BOING ! 🤸' },
+    { qui: 'Papa', texte: 'Attention aux crabes 🦀, aux boulets de canon, aux perroquets 🦜 et aux noix de coco 🥥 !' },
+    { qui: 'Fiston', texte: 'Le doudou doré est caché tout en haut du mât du bateau pirate, je vais le trouver !' }
   ] }
 ];
 
@@ -110,8 +118,9 @@ PB.CARTES = [
 PB.TUTO = [
   ['👆', "Touche l'écran pour <b>sauter</b>. Reste appuyé pour sauter <b>plus haut</b>."],
   ['🧸', 'Ramasse les <b>doudous</b>. Un <b>doudou doré</b> est caché dans chaque étape !'],
-  ['⚠️', 'Quand un piège approche, un <b>petit cercle rouge</b> et un ⚠️ apparaissent : il fait <b>perdre un ❤️</b> : glaces 🍦 et ballons 🎈 à Little Cabana, magiciens 🧙 et éclairs ⚡ au Chapelier Fou, serpents 🐍 à Kiabi Village, canards 🦆, mouettes et barbe à papa à Denain Évasion. Saute par-dessus !'],
+  ['⚠️', 'Quand un piège approche, un <b>petit cercle rouge</b> et un ⚠️ apparaissent : il fait <b>perdre un ❤️</b> : glaces 🍦 et ballons 🎈 à Little Cabana, magiciens 🧙 et éclairs ⚡ au Chapelier Fou, serpents 🐍 à Kiabi Village, canards 🦆, mouettes et barbe à papa à Denain Évasion, crabes 🦀, boulets et perroquets 🦜 à Tortuga. Saute par-dessus !'],
   ['⬇', 'Appuie sur le bouton ⬇ (ou flèche du bas) pour <b>te baisser</b> : sous les ballons volants et sous les <b>panneaux qui pendent</b> !'],
+  ['🧗', 'Devant un <b>mur d\'escalade</b>, reste <b>appuyé</b> pour grimper. Un bloc trop haut ? Le <b>trampoline</b> devant te fait rebondir par-dessus : BOING !'],
   ['🕳️', 'Attention aux <b>trous</b> dans le sol : saute par-dessus, sinon tu perds un ❤️.'],
   ['🔧', 'À Little Cabana, ramasse l\'<b>objet de chaque métier</b> : ton personnage met le chapeau du métier !'],
   ['🎯', 'Quand le <b>bouton jaune</b> apparaît, touche-le (ou touche X / →) pour <b>lancer</b> ton objet : le piège fait POUF ! 🥖 ✈️ 🥕 🪄'],

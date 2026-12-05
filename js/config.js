@@ -9,6 +9,8 @@ PB.CONFIG = {
   HAUTEUR: 180,       // hauteur de l'écran du jeu en gros pixels
   SOL: 150,           // hauteur du sol
   GRAVITE: 900,
+  GRIMPE: 72,         // vitesse d'escalade (pixels par seconde)
+  REBOND: 470,        // force du trampoline
 
   PERSOS: {
     papa:  { nom: 'Papa', desc: 'Saute le plus haut · +1 ❤️', saut: 335, vitesse: 1.0, coeursBonus: 1, larg: 10, haut: 32, doubleSaut: false, baisser: true },
