@@ -146,6 +146,8 @@ PB.decors = {
           }
         } else if (z.motif === 'lattes') {
           for (let x = Math.floor((camX + a) / 5) * 5; x < camX + b; x += 5) R(x - camX, 0, 1, SOL - 26, 'rgba(120,80,40,0.25)');
+        } else if (z.motif === 'parc') {
+          this.parc(c, a, b, camX, t);
         } else if (z.motif === 'pierre') {
           for (let y = 0; y < SOL - 26; y += 8) {
             R(a, y, b - a, 1, 'rgba(40,36,50,0.35)');
@@ -175,7 +177,7 @@ PB.decors = {
     if (z.sol === 'balles') return z.balles ? '#e8b64a' : '#48c9c4';
     if (z.sol === 'moquette') return z.moquette;
     return { gazon: '#6cbf5a', garage: '#8b9099', rose: '#f3c9cf', damier: '#efe9d2', carreaux: '#ffcccc', dalles: '#c9cdd2',
-      liege: '#d9a066', neige: '#f2f6fb', pierre: '#5d5866', metal: '#3a4270', magie: '#2b1f4f' }[z.sol] || '#e8c9a0';
+      liege: '#d9a066', neige: '#f2f6fb', pierre: '#5d5866', metal: '#3a4270', magie: '#2b1f4f', bitume: '#5b5f68', gravier: '#a39a8e' }[z.sol] || '#e8c9a0';
   },
   rgba(hex, a) {
     const n = parseInt(hex.slice(1), 16);
@@ -244,6 +246,14 @@ PB.decors = {
       R(a, SOL, b - a, H - SOL, '#3a4270');
       for (let x = Math.floor((camX + a) / 20) * 20; x < camX + b; x += 20) { R(x - camX, SOL, 1, H - SOL, '#2b3158'); R(x - camX + 3, SOL + 4, 1, 1, '#8b93c8'); }
       R(a, SOL, b - a, 2, Math.sin(t * 4) > 0 ? '#6bf0ff' : '#4fc3d9');
+    } else if (z.sol === 'bitume') {                          /* allées du parc */
+      R(a, SOL, b - a, H - SOL, '#5b5f68');
+      for (let x = Math.floor((camX + a) / 5) * 5; x < camX + b; x += 5) R(x - camX, SOL + 3 + (x * 13) % 24, 1, 1, '#6c707a');
+      R(a, SOL, b - a, 2, '#8a8f99');
+    } else if (z.sol === 'gravier') {
+      R(a, SOL, b - a, H - SOL, '#a39a8e');
+      for (let x = Math.floor((camX + a) / 3) * 3; x < camX + b; x += 3) R(x - camX, SOL + 2 + (x * 7) % 26, 1, 1, (x % 2) ? '#8a8174' : '#c2b9ad');
+      R(a, SOL, b - a, 2, '#bdb3a6');
     } else if (z.sol === 'magie') {
       R(a, SOL, b - a, H - SOL, '#2b1f4f');
       for (let x = Math.floor((camX + a) / 9) * 9; x < camX + b; x += 9) if (Math.sin(t * 2 + x) > 0.5) R(x - camX, SOL + 4 + (x * 7) % 20, 1, 1, '#ffe27a');

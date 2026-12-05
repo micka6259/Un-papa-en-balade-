@@ -7,6 +7,7 @@ Niveau 1 « Les après-midi de jeux », 3 étapes :
 - **Little Cabana** (Croix) : 8 métiers, un objet à ramasser par décor (le personnage met le chapeau du métier).
 - **Le Chapelier Fou** (Villeneuve-d'Ascq) : 3 portes à énigmes (énigmes faciles en mode Facile).
 - **Kiabi Village** (Villeneuve-d'Ascq) : 8 univers, dont la fabrique de cookies, Pâques, le monde magique et Noël.
+- **Denain Évasion** (Denain) : un parc d'attractions en plein air (petites pousses, tasses enchantées, ferme, grande roue, Galion, as du pilotage, train de la mine, tour de chute). Pièges : canards, tasses folles, mouettes et barbe à papa. Bonus : le ballon sang et or ⚽. Cartes : Tonton Martial, Tatie Lili et Arthur.
 
 ## Jouer
 Double-cliquer sur `index.html` (ou ouvrir la version en ligne).

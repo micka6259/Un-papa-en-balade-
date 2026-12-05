@@ -6,7 +6,7 @@ window.PB = window.PB || {};
 /* Dialogue de l'introduction (qui parle, ce qu'il dit) */
 PB.INTRO = [
   { qui: 'Fiston', texte: "Papa ! On va où aujourd'hui ?" },
-  { qui: 'Papa', texte: "On part en balade, Fiston ! Little Cabana, le Chapelier Fou et Kiabi Village !" },
+  { qui: 'Papa', texte: "On part en balade, Fiston ! Little Cabana, le Chapelier Fou, Kiabi Village et Denain Évasion !" },
   { qui: 'Fiston', texte: 'Ouiii ! Je prends mes doudous !' },
   { qui: 'Papa', texte: 'Attention, il paraît qu\'il y a des ballons et des glaces partout sur la route…' },
   { qui: 'Fiston', texte: 'Pas grave, on va tout sauter ! En voiture !' }
@@ -36,6 +36,13 @@ PB.ETAPES = [
     { qui: 'Fiston', texte: 'Trop bien ! Je vais devenir un vrai sorcier !' },
     { qui: 'Papa', texte: 'Méfie-toi des serpents 🐍 : saute par-dessus !' },
     { qui: 'Fiston', texte: 'Ou je ramasse une baguette magique 🪄 et je leur lance des sorts !' }
+  ] },
+  { id: 'denain', nom: 'Denain Évasion', ville: 'Denain', emoji: '🎢', dialogue: [
+    { qui: 'Papa', texte: "Et pour finir : Denain Évasion, un vrai parc d'attractions !" },
+    { qui: 'Fiston', texte: 'Le Galion, la grande roue, les tasses qui tournent… et la tour qui tombe !' },
+    { qui: 'Papa', texte: 'Tonton Martial, Tatie Lili et Arthur sont cachés dans le parc : trouve-les !' },
+    { qui: 'Papa', texte: 'Attention aux canards 🦆, aux tasses folles, aux mouettes et à la barbe à papa qui tombe !' },
+    { qui: 'Fiston', texte: 'Avec le ballon sang et or ⚽, je tire sur les pièges ! Allez Lens !' }
   ] }
 ];
 
@@ -89,19 +96,26 @@ PB.CARTES = [
   { id: 'marieange', nom: 'Mamie Marie-Ange', etape: 'kiabi', geo: 'adulte', desc: 'Experte en gâteaux et en cookies 🍪',
     indice: 'Saute sur le four de la fabrique de cookies !' },
   { id: 'noel', nom: 'Papy Noël', etape: 'kiabi', geo: 'adulte', desc: 'Il adore les fêtes et les cadeaux 🎁',
-    indice: 'Saute sur les cadeaux du décor de Noël !' }
+    indice: 'Saute sur les cadeaux du décor de Noël !' },
+  /* 🎢 Denain Évasion */
+  { id: 'martial', nom: 'Tonton Martial', etape: 'denain', geo: 'adulte', desc: 'Supporter n°1 du RC Lens : « Allez Lens ! » 🔴🟡',
+    indice: 'Grimpe sur le toit du tracteur de la ferme !' },
+  { id: 'lili', nom: 'Tatie Lili', etape: 'denain', geo: 'adulte', desc: 'Toujours en baskets : la plus sportive de la famille ! 👟',
+    indice: 'Saute sur la cabane du mini bateau pirate !' },
+  { id: 'arthur', nom: 'Arthur', etape: 'denain', geo: 'enfant', desc: 'Petit champion, fan du RC Lens comme Tonton ⚽',
+    indice: 'Monte sur les wagons du train de la mine !' }
 ];
 
 /* Mini-tutoriel affiché avant la première partie */
 PB.TUTO = [
   ['👆', "Touche l'écran pour <b>sauter</b>. Reste appuyé pour sauter <b>plus haut</b>."],
   ['🧸', 'Ramasse les <b>doudous</b>. Un <b>doudou doré</b> est caché dans chaque étape !'],
-  ['⚠️', 'Quand un piège approche, un <b>petit cercle rouge</b> et un ⚠️ apparaissent : il fait <b>perdre un ❤️</b> : glaces 🍦 et ballons 🎈 à Little Cabana, magiciens 🧙 et éclairs ⚡ au Chapelier Fou, serpents 🐍 à Kiabi Village. Saute par-dessus !'],
+  ['⚠️', 'Quand un piège approche, un <b>petit cercle rouge</b> et un ⚠️ apparaissent : il fait <b>perdre un ❤️</b> : glaces 🍦 et ballons 🎈 à Little Cabana, magiciens 🧙 et éclairs ⚡ au Chapelier Fou, serpents 🐍 à Kiabi Village, canards 🦆, mouettes et barbe à papa à Denain Évasion. Saute par-dessus !'],
   ['👦🏽', 'Avec Fiston, appuie sur le bouton ⬇ (ou flèche du bas) pour <b>te baisser</b> sous les ballons volants.'],
   ['🔧', 'À Little Cabana, ramasse l\'<b>objet de chaque métier</b> : ton personnage met le chapeau du métier !'],
   ['🎯', 'Quand le <b>bouton jaune</b> apparaît, touche-le (ou touche X / →) pour <b>lancer</b> ton objet : le piège fait POUF ! 🥖 ✈️ 🥕 🪄'],
   ['❤️', 'Les <b>cœurs</b> sont rares : ramasse-les, ils te redonnent une <b>vie</b> !'],
   ['🃏', 'Des <b>personnages</b> sont cachés en hauteur dans chaque étape : touche-les pour gagner leur <b>carte</b> ! Pas trouvé ? Recommence autant de fois que tu veux.'],
-  ['🐰', 'Au Chapelier Fou, un <b>lapin</b> te donne des carottes. À Kiabi Village, une <b>baguette magique</b> te redonne un ❤️.'],
+  ['🐰', 'Au Chapelier Fou, un <b>lapin</b> te donne des carottes. À Kiabi Village, une <b>baguette magique</b> te redonne un ❤️. À Denain Évasion, tire avec le <b>ballon sang et or</b> ⚽ !'],
   ['🎩', 'Au Chapelier Fou, réponds aux <b>énigmes</b> devant les portes pour gagner des points.']
 ];

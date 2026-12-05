@@ -191,7 +191,7 @@ PB.jeu = {
   /* un piège touché par un objet lancé disparaît */
   elimine(P, o, b) {
     o.eclate = true;
-    const cols = P.etape === 'kiabi' ? ['#c77dff', '#ffe066', '#ffffff'] : P.etape === 'chapelier' ? ['#ff9f1a', '#7bd389', '#ffffff'] : ['#5aa9ff', '#ffe066', '#ffffff'];
+    const cols = P.etape === 'denain' ? ['#e8423f', '#ffd23f', '#ffffff'] : P.etape === 'kiabi' ? ['#c77dff', '#ffe066', '#ffffff'] : P.etape === 'chapelier' ? ['#ff9f1a', '#7bd389', '#ffffff'] : ['#5aa9ff', '#ffe066', '#ffffff'];
     this.particules(P, o.x, b.y + b.h / 2, 14, cols);
     const gain = Math.round(20 * P.diff.multi);
     P.pts += gain;
@@ -364,7 +364,7 @@ PB.jeu = {
     }
     P.tirs = P.tirs.filter(q => !q.fini && q.age < 1.3);
 
-    /* bonus : lapin (Chapelier Fou), baguette magique (Kiabi Village) */
+    /* bonus : lapin (Chapelier Fou), baguette magique (Kiabi Village), ballon (Denain Évasion) */
     for (const b of P.bonus) {
       if (b.pris || Math.abs(b.x - p.x) > 20) continue;
       if (this.touche(moi, { x: b.x - 9, y: C.SOL - b.h - 10, w: 18, h: 20 })) {
@@ -381,6 +381,9 @@ PB.jeu = {
         if (b.type === 'lapin') {
           this.donnerArme(P, { type: 'carotte', n: 3, emoji: '🥕' });
           PB.ui.annonce('🐰 Le lapin t\'aide ! Lance les carottes 🥕');
+        } else if (b.type === 'foot') {
+          this.donnerArme(P, { type: 'foot', n: 3, emoji: '⚽' });
+          PB.ui.annonce('⚽ Ballon sang et or ! Tire sur les pièges');
         } else {
           let txt = '🪄 Baguette magique ! Lance des sorts ✨';
           if (P.coeurs < P.coeursMax) { P.coeurs++; txt = '🪄 +1 ❤️ et des sorts magiques ✨'; }
@@ -474,6 +477,7 @@ PB.jeu = {
   dessinerPiege(c, o, sx, P) {
     const S = PB.sprites, th = P.etape;
     const tombeY = o.tombe ? o.y : 30;
+    if (th === 'denain') return this.piegeDenain(c, o, sx, P, tombeY);
     if (th === 'chapelier') {
       if (o.t === 'cornet') S.magicien(c, sx, o.sol, P.t + o.x);
       else if (o.t === 'ballon') { const cy = this.hautBallon(o, P); S.ombre(c, sx, o.sol, 6 - (o.sol - cy) / 8); S.magicien(c, sx, cy + 6, P.t + o.x); }

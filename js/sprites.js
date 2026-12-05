@@ -17,6 +17,10 @@ PB.LOOKS = {
   gaby: { peau: '#f3cdb0', cheveux: '#f2f2f2', boucles: true, lunettes: true, haut: '#9b6bff', hautOmbre: '#7b4fe0', bas: '#4a3a5c', basOmbre: '#3a2d4a', chaussures: '#3a2440', robe: true, motif: 'collier' },
   noel: { peau: '#8a5634', cheveux: '#e8e8e8', barbe: '#e8e8e8', haut: '#c62f3a', hautOmbre: '#9e222c', bas: '#2b3550', basOmbre: '#20283d', chaussures: '#3b2414', motif: 'pull' },
   marieange: { peau: '#8a5634', cheveux: '#c9ccd1', chignon: true, lunettes: true, haut: '#ff8c1a', hautOmbre: '#e06a00', bas: '#5a3424', basOmbre: '#45281b', chaussures: '#7a3b14', robe: true, motif: 'fleurs' },
+  /* Denain Évasion */
+  martial: { peau: '#f1c9a5', cheveux: '#f2d26b', haut: '#e8232b', hautOmbre: '#b81b21', bas: '#2b3550', basOmbre: '#20283d', chaussures: '#ffffff', motif: 'lens', bande: '#ffd23f', echarpe: true },
+  lili: { peau: '#e8b48c', cheveux: '#3a2414', queue: true, bandeau: '#ff4d9d', haut: '#2fc4b2', hautOmbre: '#22a090', bas: '#1d1f26', basOmbre: '#14161b', chaussures: '#ff4d9d', motif: 'sport' },
+  arthur: { peau: '#f3cdb0', cheveux: '#f2d26b', haut: '#ffd23f', hautOmbre: '#e0b520', bas: '#e8232b', basOmbre: '#b81b21', chaussures: '#141414', chaussettes: '#ffd23f', motif: 'lens', bande: '#e8232b', court: true },
   issa: { peau: '#8a5634', cheveux: '#141414', haut: '#e63946', hautOmbre: '#b82a35', bas: '#ffffff', basOmbre: '#dddddd', chaussures: '#141414', chaussettes: '#e63946', motif: 'foot', court: true }
 };
 
@@ -69,6 +73,9 @@ PB.sprites = {
     if (L.motif === 'collier') { R(cx - 2, ty + 1, 5, 1, '#ffe066'); R(cx, ty + 2, 1, 1, '#ffe066'); }
     if (L.motif === 'dossard' && g.corps > 4) { R(cx - 2, ty + 1, 5, 4, '#ffffff'); R(cx - 1, ty + 2, 1, 2, '#222'); R(cx + 1, ty + 2, 1, 2, '#222'); }
     if (L.motif === 'foot' && g.corps > 4) { R(cx - demi, ty, g.corpsL, 1, '#ffffff'); R(cx - 1, ty + 2, 1, 3, '#ffffff'); R(cx + 1, ty + 2, 2, 3, '#ffffff'); R(cx + 2, ty + 3, 1, 1, L.haut); }
+    if (L.motif === 'lens') { R(cx - 1, ty, 3, g.corps, L.bande); R(cx - demi, ty, g.corpsL, 1, L.bande); }   /* maillot sang et or */
+    if (L.motif === 'sport' && g.corps > 4) { R(cx - demi, ty + 3, g.corpsL, 1, '#ffffff'); R(cx - demi, ty + 5, g.corpsL, 1, '#ffffff'); }
+    if (L.echarpe) { R(cx - demi, ty, g.corpsL, 2, '#e8232b'); R(cx - 1, ty, 2, 2, '#ffd23f'); R(cx + demi - 3, ty + 1, 2, 6, '#e8232b'); R(cx + demi - 3, ty + 3, 2, 1, '#ffd23f'); R(cx + demi - 3, ty + 6, 2, 1, '#ffd23f'); }
     jambe(cx - 1 + sw, false);
     if (L.robe && g.jambe > 2) {                       /* robe ou jupe longue */
       const rh = Math.ceil(g.jambe * 0.7);
@@ -227,6 +234,7 @@ PB.sprites = {
   persoCarte(c, id, cx, pied, f, etat) {
     const C = PB.CARTES.find(k => k.id === id);
     this.humain(c, cx, pied, PB.LOOKS[id], PB.GEO[C.geo], f || 0, etat || 'debout');
+    if (id === 'arthur') { this.ballonLens(c, cx + 9, pied - 3, 3, 0.5); return; }   /* ballon sang et or */
     if (id === 'issa') {                                     /* son ballon de foot */
       this.R(cx + 6, pied - 5, 5, 5, '#ffffff'); this.R(cx + 7, pied - 4, 2, 2, '#141414'); this.R(cx + 9, pied - 2, 1, 1, '#141414');
     }

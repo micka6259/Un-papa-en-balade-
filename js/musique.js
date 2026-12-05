@@ -46,6 +46,19 @@ PB.MUSIQUES = {
       'D3 . A3 . D3 . A3 .', 'G2 . D3 . G2 . D3 .', 'A2 . E3 . A2 . C#3 .', 'D3 . A3 . D3 . . .'
     ],
     batterie: 'k h h h s h h h'
+  },
+  /* 🎢 Denain Évasion : fête foraine, entraînant (fa majeur) */
+  denain: {
+    tempo: 138, lead: 'square', volLead: 0.05,
+    melodie: [
+      'C5 . F5 . A5 . C6 .', 'A5 . F5 . C5 . F5 .', 'D5 . G5 . A#5 . D6 .', 'C6 . A5 . F5 - - .',
+      'F5 G5 A5 . F5 G5 A5 .', 'G5 A5 A#5 . G5 A5 A#5 .', 'A5 . C6 . A5 . G5 .', 'F5 - - . C5 . F5 .'
+    ],
+    basse: [
+      'F2 . C3 . F2 . C3 .', 'F2 . C3 . F2 . A2 .', 'A#2 . F3 . A#2 . F3 .', 'C3 . G3 . C3 . G3 .',
+      'F2 . C3 . F2 . C3 .', 'C3 . G3 . C3 . E3 .', 'F2 . C3 . A2 . C3 .', 'F2 . C3 . F2 . . .'
+    ],
+    batterie: 'k . h k s . h .'
   }
 };
 

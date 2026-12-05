@@ -239,10 +239,83 @@ PB.NIVEAUX = {
   }
 };
 
+/* ================= DENAIN ÉVASION : parc d'attractions en plein air ================= */
+PB.NIVEAUX.denain = {
+  nom: 'Denain Évasion',
+  fin: 6300,
+  facade: 'facadeDenain', solDehors: 'paves', plafond: false,
+  zones: [
+    { de: 0, a: 700, id: 'dehors' },
+    { de: 700, a: 1400, id: 'pousses', fond: '#9fd8f5', bas: '#4f9a4a', sol: 'bitume', motif: 'parc' },
+    { de: 1400, a: 2100, id: 'tasses', fond: '#a6dcf6', bas: '#58a352', sol: 'bitume', motif: 'parc' },
+    { de: 2100, a: 2800, id: 'ferme', fond: '#9fd8f5', bas: '#6aae4f', sol: 'gazon', motif: 'parc' },
+    { de: 2800, a: 3500, id: 'roue', fond: '#a6dcf6', bas: '#4f9a4a', sol: 'bitume', motif: 'parc' },
+    { de: 3500, a: 4200, id: 'pirates', fond: '#9fd8f5', bas: '#468f45', sol: 'bitume', motif: 'parc' },
+    { de: 4200, a: 4900, id: 'avions', fond: '#a6dcf6', bas: '#4f9a4a', sol: 'bitume', motif: 'parc' },
+    { de: 4900, a: 5600, id: 'mine', fond: '#9fd8f5', bas: '#5a9a4a', sol: 'gravier', motif: 'parc' },
+    { de: 5600, a: 6900, id: 'tour', fond: '#8fd0f5', bas: '#4f9a4a', sol: 'bitume', motif: 'parc' }
+  ],
+  plateformes: [
+    { x: 900, y: 126, w: 44, type: 'camionPousses' },
+    { x: 1190, y: 128, w: 30, type: 'canardManege' },
+    { x: 1250, y: 116, w: 30, type: 'canardManege' },
+    { x: 1540, y: 126, w: 32, type: 'tasse' },
+    { x: 1630, y: 110, w: 32, type: 'tasse' },
+    { x: 1720, y: 126, w: 32, type: 'tasse' },
+    { x: 2400, y: 122, w: 56, type: 'tracteur' },
+    { x: 2580, y: 132, w: 30, type: 'foin' },
+    { x: 2640, y: 118, w: 30, type: 'foin' },
+    { x: 3080, y: 128, w: 60, type: 'tableBois' },
+    { x: 3260, y: 112, w: 60, type: 'tableBois' },
+    { x: 3820, y: 132, w: 18, type: 'tonneau' },
+    { x: 3990, y: 116, w: 40, type: 'cabaneBateau' },
+    { x: 4560, y: 114, w: 64, type: 'conteneur' },
+    { x: 5150, y: 124, w: 40, type: 'wagonMine' },
+    { x: 5290, y: 110, w: 40, type: 'wagonMine' },
+    { x: 6040, y: 128, w: 60, type: 'tableBois' }
+  ],
+  obstacles: [
+    { t: 'cornet', x: 330, d: 1 }, { t: 'ballon', x: 500, d: 2 }, { t: 'ballonVol', x: 640, d: 3 },
+    { t: 'cornet', x: 790, d: 1 }, { t: 'ballonVol', x: 1050, d: 1 }, { t: 'ballon', x: 1340, d: 2 },
+    { t: 'cornet', x: 1460, d: 1 }, { t: 'glace', x: 1820, d: 2 }, { t: 'ballon', x: 1960, d: 1 }, { t: 'cornet', x: 2060, d: 3 },
+    { t: 'ballonVol', x: 2200, d: 1 }, { t: 'cornet', x: 2320, d: 2 }, { t: 'ballon', x: 2740, d: 1 },
+    { t: 'cornet', x: 2900, d: 1 }, { t: 'glace', x: 3000, d: 2 }, { t: 'ballonVol', x: 3200, d: 1 }, { t: 'ballon', x: 3420, d: 3 },
+    { t: 'ballon', x: 3600, d: 1 }, { t: 'cornet', x: 3720, d: 2 }, { t: 'ballonVol', x: 3920, d: 2 }, { t: 'glace', x: 4120, d: 1 },
+    { t: 'cornet', x: 4300, d: 1 }, { t: 'ballonVol', x: 4440, d: 2 }, { t: 'ballon', x: 4720, d: 1 }, { t: 'cornet', x: 4840, d: 3 },
+    { t: 'ballon', x: 4990, d: 1 }, { t: 'glace', x: 5080, d: 2 }, { t: 'cornet', x: 5460, d: 1 }, { t: 'ballonVol', x: 5560, d: 2 },
+    { t: 'cornet', x: 5700, d: 1 }, { t: 'ballon', x: 5850, d: 2 }, { t: 'ballonVol', x: 5960, d: 1 }, { t: 'glace', x: 6160, d: 2 },
+    { t: 'cornet', x: 6240, d: 3 }
+  ],
+  doudous: [].concat(
+    ligneDoudous(150, 4, 8), arcDoudous(330), ligneDoudous(560, 3, 8),
+    arcDoudous(790), ligneDoudous(950, 3, 8), [{ x: 1200, h: 34 }, { x: 1262, h: 46 }], arcDoudous(1340),
+    [{ x: 1552, h: 36 }, { x: 1642, h: 52 }, { x: 1732, h: 36 }], ligneDoudous(1880, 3, 8), arcDoudous(2060),
+    arcDoudous(2320), [{ x: 2412, h: 40 }, { x: 2440, h: 40 }], [{ x: 2592, h: 30 }, { x: 2652, h: 44 }], arcDoudous(2740),
+    arcDoudous(2900), ligneDoudous(3090, 3, 34), ligneDoudous(3270, 3, 50), arcDoudous(3420),
+    arcDoudous(3600), arcDoudous(3720), [{ x: 3826, h: 30 }, { x: 4004, h: 46 }], ligneDoudous(4150, 3, 8),
+    arcDoudous(4300), ligneDoudous(4570, 4, 48), arcDoudous(4720),
+    arcDoudous(4990), [{ x: 5162, h: 38 }, { x: 5302, h: 52 }], arcDoudous(5460),
+    arcDoudous(5700), arcDoudous(5850), ligneDoudous(6050, 3, 34), arcDoudous(6240)
+  ),
+  dore: { x: 5232, h: 74 },
+  decors: [
+    { type: 'petitesPousses', x: 720 }, { type: 'canardsDecor', x: 1120 },
+    { type: 'tasses', x: 1420 },
+    { type: 'ferme', x: 2120 },
+    { type: 'grandeRoue', x: 2860 }, { type: 'serpentinTaches', x: 3150 },
+    { type: 'galion', x: 3520 }, { type: 'miniPirate', x: 3880 },
+    { type: 'asPilotage', x: 4240 }, { type: 'kiosques', x: 4520 },
+    { type: 'trainMine', x: 4920 },
+    { type: 'dropTour', x: 5620 }, { type: 'chaisesVolantes', x: 5800 }, { type: 'terrasse', x: 5980 },
+    { type: 'arcFin', x: 6300 }
+  ]
+};
+
 /* =========================================================
    BONUS qui aident à éliminer les pièges  ✏️
      lapin    = Chapelier Fou : un lapin te suit et lance des carottes
      baguette = Kiabi Village : +1 ❤️ et des sorts contre les serpents
+     foot     = Denain Évasion : un ballon sang et or à tirer sur les pièges
      coeur    = +1 ❤️ (dans toutes les étapes)
    (à Little Cabana, ce sont les objets des métiers qu'on lance)
    h = hauteur au-dessus du sol
@@ -261,17 +334,23 @@ PB.NIVEAUX.kiabi.cartes = [
   { id: 'marieange', x: 3322, h: 36 },   /* sur le four à cookies */
   { id: 'noel', x: 5314, h: 32 }         /* sur les cadeaux de Noël */
 ];
+PB.NIVEAUX.denain.cartes = [
+  { id: 'martial', x: 2426, h: 28 },     /* sur le toit du tracteur de la ferme */
+  { id: 'lili', x: 4010, h: 34 },        /* sur la cabane du mini bateau pirate */
+  { id: 'arthur', x: 5308, h: 40 }       /* dans un wagon du train de la mine */
+];
 
 PB.NIVEAUX.cabana.bonus = [];
 PB.NIVEAUX.chapelier.bonus = [{ x: 250, h: 12, type: 'lapin' }];
 PB.NIVEAUX.kiabi.bonus = [{ x: 250, h: 12, type: 'baguette' }, { x: 2100, h: 82, type: 'baguette' }];
+PB.NIVEAUX.denain.bonus = [{ x: 250, h: 12, type: 'foot' }];
 
 /* =========================================================
    NIVEAUX PLUS LONGS : on ajoute un morceau de parcours
    à la fin de chaque décor (sauf le dehors et le dernier).
    longueur = taille du morceau ajouté (en pixels du jeu)
    ========================================================= */
-PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750 };
+PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600 };
 
 (function allongerTout() {
   const TYPES = ['cornet', 'ballon', 'ballonVol', 'glace', 'ballon', 'cornet', 'ballonVol'];
@@ -299,8 +378,8 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750 };
       }
       /* un cœur ❤️ pour récupérer une vie, un morceau sur trois */
       if (n % 3 === 1) niv.bonus.push({ x: s + L - 60, h: 14, type: 'coeur' });
-      if (n % 3 === 0 && (id === 'kiabi' || id === 'chapelier')) {
-        niv.bonus.push({ x: s + 60, h: 12, type: id === 'kiabi' ? 'baguette' : 'lapin' });
+      if (n % 3 === 0 && (id === 'kiabi' || id === 'chapelier' || id === 'denain')) {
+        niv.bonus.push({ x: s + 60, h: 12, type: { kiabi: 'baguette', chapelier: 'lapin', denain: 'foot' }[id] });
       }
     });
   }
