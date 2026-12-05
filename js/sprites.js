@@ -174,12 +174,18 @@ PB.sprites = {
 
   /* Dessine le personnage choisi */
   joueur(c, id, cx, pied, f, etat, tenue) {
-    if (id === 'papa') this.papa(c, cx, pied, f, etat === 'baisse' ? 'cours' : etat);
+    if (id === 'papa') this.papa(c, cx, pied, f, etat);
     else if (id === 'fiston') this.fiston(c, cx, pied, f, etat, tenue);
-    else if (id === 'duo') this.duo(c, cx, pied, f, etat === 'baisse' ? 'cours' : etat, tenue);
+    else if (id === 'duo' && etat === 'baisse') {         /* Papa accroupi, Fiston penché sur son dos */
+      const F = PB.LOOKS.fiston[tenue || 'hiver'];
+      this.c = c; this.R(cx - 9, pied - 13, 6, 5, F.haut);
+      this.humain(c, cx, pied, PB.LOOKS.papa, PB.GEO.adulte, f, 'baisse');
+      this.c = c; this.R(cx - 8, pied - 18, 6, 6, F.peau); this.R(cx - 9, pied - 20, 7, 3, F.cheveux); this.R(cx - 4, pied - 16, 1, 1, '#120c08');
+    }
+    else if (id === 'duo') this.duo(c, cx, pied, f, etat, tenue);
     else {                                                   /* personnage d'une carte */
       const adulte = PB.CARTES.find(k => k.id === id).geo === 'adulte';
-      this.persoCarte(c, id, cx, pied, f, adulte && etat === 'baisse' ? 'cours' : etat);
+      this.persoCarte(c, id, cx, pied, f, etat);
     }
   },
 

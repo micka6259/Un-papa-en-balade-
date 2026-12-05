@@ -129,6 +129,7 @@ PB.jeu = {
         y: -20, vy: 0, tombe: false, pose: false, eclate: false, sol: o.sol || C.SOL
       })),
       doudous: niv.doudous.map(d => ({ x: d.x, h: d.h, pris: false })),
+      trous: (niv.trous || []).filter(k => k.d <= diff.niveau),
       doreObj: { x: niv.dore.x, h: niv.dore.h, pris: false },
       plateformes: niv.plateformes.map(pl => Object.assign({}, pl, { yAct: pl.type === 'ascenseurAuto' ? C.SOL : pl.y, fait: false })),
       monte: null,
@@ -214,9 +215,13 @@ PB.jeu = {
     if (o.t === 'glace') return o.tombe ? { x: o.x - 4, y: o.y - 14, w: 8, h: 12 } : null;
     if (o.t === 'ballon') { const cy = this.hautBallon(o, P); return { x: o.x - 5, y: cy - 5, w: 10, h: 10 }; }
     if (o.t === 'ballonVol') { const cy = so - 20 + Math.sin(P.t * 2 + o.x) * 1.5; return { x: o.x - 5, y: cy - 5, w: 10, h: 10 }; }
+    if (o.t === 'barre') return { x: o.x - 6, y: 0, w: 12, h: so - 14 };     /* panneau suspendu : on passe dessous en se baissant */
     return null;
   },
   hautBallon(o, P) { return (o.sol || PB.CONFIG.SOL) - 7 - Math.abs(Math.sin(P.t * 3.2 + o.x)) * 18; },
+
+  /* le joueur est-il au-dessus d'un trou ? (il faut être bien au milieu pour tomber) */
+  dansTrou(P, x) { return P.trous.some(k => x > k.x + 3 && x < k.x + k.w - 3); },
 
   touche(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; },
 
@@ -286,7 +291,7 @@ PB.jeu = {
       pl.yAct = pl.y + Math.sin(P.t * 1.6 + pl.x) * pl.bouge;
       if (p.sur === pl && p.auSol) p.y += pl.yAct - avant;
     }
-    p.x += P.diff.vitesse * perso.vitesse * dt;
+    if (!p.tombe) p.x += P.diff.vitesse * perso.vitesse * dt;
 
     /* saut (avec petite tolérance avant/après le sol) */
     if (E.sautPresse) { p.buffer = 0.12; E.sautPresse = false; }
@@ -318,7 +323,7 @@ PB.jeu = {
         if (ancienY <= s + 6 && p.y >= s) { p.y = s; p.auSol = true; p.sur = pl; }
       }
       if (p.auSol) { /* déjà posé sur l'escalator */ }
-      else if (p.y >= C.SOL) { p.y = C.SOL; p.auSol = true; }
+      else if (p.y >= C.SOL && !p.tombe && !this.dansTrou(P, p.x)) { p.y = C.SOL; p.auSol = true; }
       else {
         for (const pl of P.plateformes) {
           if (pl.type === 'escalator') {
@@ -334,6 +339,15 @@ PB.jeu = {
       if (p.auSol) { p.vy = 0; p.sauts = 0; }
     }
     if (avaitSol && !p.auSol && p.vy >= 0) p.coyote = 0.08;
+    /* tombé dans un trou : -1 ❤️ et on repart juste après */
+    if (p.y > C.SOL + 1 && this.dansTrou(P, p.x)) p.tombe = true;
+    if (p.y > C.SOL + 34) {
+      const k = P.trous.find(k => p.x >= k.x - 6 && p.x <= k.x + k.w + 6);
+      p.x = (k ? k.x + k.w : p.x) + 8; p.y = C.SOL; p.vy = 0; p.auSol = true; p.tombe = false;
+      PB.audio.jouer('aie'); P.secousse = 0.25; P.combo = 0;
+      if (p.inv <= 0) { P.coeurs--; p.inv = P.perso.invincible || 1.5; PB.ui.hud(P, true); if (P.coeurs <= 0) { this.terminer(false); return; } }
+      else p.inv = Math.max(p.inv, 1);
+    }
     p.baisse = perso.baisser && E.bas && p.auSol;
 
     /* boîte du joueur (un peu plus petite que le dessin = plus juste) */
@@ -364,7 +378,7 @@ PB.jeu = {
       q.age += dt; q.x += q.vx * dt; q.y += Math.sin(q.age * 10) * 8 * dt;
       const zone = { x: q.x - 7, y: q.y - 11, w: 14, h: 22 };
       for (const o of P.obstacles) {
-        if (Math.abs(o.x - q.x) > 20) continue;
+        if (Math.abs(o.x - q.x) > 20 || o.t === 'barre') continue;
         const b = this.boite(o, P);
         if (b && this.touche(zone, b)) { this.elimine(P, o, b); q.fini = true; break; }
       }
@@ -493,6 +507,7 @@ PB.jeu = {
   dessinerPiege(c, o, sx, P) {
     const S = PB.sprites, th = P.etape;
     const tombeY = o.tombe ? o.y : 30;
+    if (o.t === 'barre') return PB.decors.panneau(c, sx, o.sol, th, P.t);
     if (th === 'denain') return this.piegeDenain(c, o, sx, P, tombeY);
     if (th === 'chapelier') {
       if (o.t === 'cornet') S.magicien(c, sx, o.sol, P.t + o.x);
@@ -550,6 +565,10 @@ PB.jeu = {
     if (P.secousse > 0) c.translate(Math.round((Math.random() - 0.5) * 3), Math.round((Math.random() - 0.5) * 3));
     PB.decors.niveau(c, camX, W, H, P.t, P.niv, prog);
     for (const e of P.enigmes) if (Math.abs(e.x - camX - W / 2) < W) PB.decors.porteEnigme(c, e.x - camX, SOL, e.fait, P.t);
+    for (const k of P.trous) if (k.x - camX < W + 10 && k.x + k.w - camX > -10) {
+      PB.decors.trou(c, k.x - camX, k.w, H, P.t);
+      this.danger(c, k.x - camX + k.w / 2, SOL - 3, 12, P.t, k.x + k.w / 2 - p.x);
+    }
     for (const pl of P.plateformes) if (pl.x - camX < W + 10 && pl.x + pl.w - camX > -10) PB.decors.plateforme(c, pl, camX, P.t);
     for (const d of P.doudous) if (!d.pris && d.x - camX > -10 && d.x - camX < W + 10) PB.sprites.doudou(c, d.x - camX, SOL - d.h, false, P.t);
     for (const o of P.metiers) if (!o.pris && Math.abs(o.x - camX - W / 2) < W) PB.sprites.objetMetier(c, o.x - camX, SOL - o.h, o.m, P.t);
@@ -561,7 +580,7 @@ PB.jeu = {
       const sx = o.x - camX;
       if (sx < -20 || sx > W + 20 || o.eclate) continue;
       /* petit cercle rouge + ⚠ quand le piège approche */
-      const bd = this.boite(o, P) || { x: o.x - 4, y: o.sol - 12, w: 8, h: 12 };
+      const bd = o.t === 'barre' ? { x: o.x - 6, y: o.sol - 40, w: 12, h: 24 } : (this.boite(o, P) || { x: o.x - 4, y: o.sol - 12, w: 8, h: 12 });
       this.danger(c, bd.x - camX + bd.w / 2, bd.y + bd.h / 2, Math.max(bd.w, bd.h), P.t, o.x - p.x);
       this.dessinerPiege(c, o, sx, P);
     }

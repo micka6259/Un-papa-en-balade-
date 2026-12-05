@@ -384,3 +384,44 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600 };
     });
   }
 })();
+
+/* =========================================================
+   PLUS DIFFICILE  ✏️ : des TROUS à sauter et des PANNEAUX
+   suspendus sous lesquels il faut SE BAISSER (bouton ⬇).
+   On les place tout seuls là où il y a de la place
+   (pas près d'un piège, d'une plateforme, d'une carte…).
+   ESPACE = distance mini entre deux de ces passages.
+   ========================================================= */
+PB.DIFFICULTE = { ESPACE: 520, LARGEUR_TROU: 30 };
+(function ajouterTrousEtPanneaux() {
+  const D = PB.DIFFICULTE;
+  for (const id in PB.NIVEAUX) {
+    const niv = PB.NIVEAUX[id];
+    niv.trous = [];
+    const libre = (a, b) =>
+      !niv.obstacles.some(o => o.x > a - 70 && o.x < b + 70) &&
+      !niv.plateformes.some(pl => pl.x < b + 50 && pl.x + pl.w > a - 50) &&
+      !(niv.cartes || []).some(k => Math.abs(k.x - (a + b) / 2) < 90) &&
+      !(niv.bonus || []).some(k => Math.abs(k.x - (a + b) / 2) < 60) &&
+      !(niv.enigmes || []).some(e => e.x > a - 90 && e.x < b + 90) &&
+      !niv.zones.some(z => z.metier && Math.abs(z.de + 50 - (a + b) / 2) < 70) &&
+      Math.abs(niv.dore.x - (a + b) / 2) > 70;
+    let x = 900, n = 0;
+    while (x < niv.fin - 250) {
+      const trou = n % 2 === 0, a = x, b = x + (trou ? D.LARGEUR_TROU : 12);
+      if (libre(a, b)) {
+        const d = [1, 2, 2, 3][n % 4];
+        if (trou) {
+          niv.trous.push({ x: a, w: D.LARGEUR_TROU, d });
+          niv.doudous = niv.doudous.filter(k => !(k.h < 20 && k.x > a - 6 && k.x < b + 6));
+          niv.doudous.push({ x: a + D.LARGEUR_TROU / 2, h: 34 });   /* un doudou au-dessus du trou */
+        } else {
+          niv.obstacles.push({ t: 'barre', x: a + 6, d });
+          niv.doudous = niv.doudous.filter(k => !(k.h > 14 && Math.abs(k.x - a - 6) < 16));
+          niv.doudous.push({ x: a + 6, h: 5 });                       /* un doudou à ramasser en dessous */
+        }
+        n++; x += D.ESPACE;
+      } else x += 40;
+    }
+  }
+})();
