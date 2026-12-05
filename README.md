@@ -3,7 +3,7 @@
 Petit jeu de course et de saut en pixel art, dans le navigateur (téléphone en paysage, tablette, ordinateur).
 Papa et Fiston partent de leur maison de Lille et traversent les lieux de jeux de la région.
 
-Niveau 1 « Les après-midi de jeux », 3 étapes :
+Niveau 1 « Les après-midi de jeux », 4 étapes :
 - **Little Cabana** (Croix) : 8 métiers, un objet à ramasser par décor (le personnage met le chapeau du métier).
 - **Le Chapelier Fou** (Villeneuve-d'Ascq) : 3 portes à énigmes (énigmes faciles en mode Facile).
 - **Kiabi Village** (Villeneuve-d'Ascq) : 8 univers, dont la fabrique de cookies, Pâques, le monde magique et Noël.
