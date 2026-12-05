@@ -6,7 +6,7 @@ window.PB = window.PB || {};
 /* Dialogue de l'introduction (qui parle, ce qu'il dit) */
 PB.INTRO = [
   { qui: 'Fiston', texte: "Papa ! On va où aujourd'hui ?" },
-  { qui: 'Papa', texte: "On part en balade, Fiston ! Little Cabana, le Chapelier Fou, Kiabi Village, Denain Évasion et l'île de Tortuga !" },
+  { qui: 'Papa', texte: "On part en balade, Fiston ! Little Cabana, le Chapelier Fou, Kiabi Village, Denain Évasion, l'île de Tortuga et Nausicaá !" },
   { qui: 'Fiston', texte: 'Ouiii ! Je prends mes doudous !' },
   { qui: 'Papa', texte: 'Attention, il paraît qu\'il y a des ballons et des glaces partout sur la route…' },
   { qui: 'Fiston', texte: 'Pas grave, on va tout sauter ! En voiture !' }
@@ -51,6 +51,14 @@ PB.ETAPES = [
     { qui: 'Fiston', texte: 'Et les blocs trop hauts, je saute sur le trampoline pour passer : BOING ! 🤸' },
     { qui: 'Papa', texte: 'Attention aux crabes 🦀, aux boulets de canon, aux perroquets 🦜 et aux noix de coco 🥥 !' },
     { qui: 'Fiston', texte: 'Le doudou doré est caché tout en haut du mât du bateau pirate, je vais le trouver !' }
+  ] },
+  { id: 'nausicaa', nom: 'Nausicaá', ville: 'Boulogne-sur-Mer', emoji: '🐠', dialogue: [
+    { qui: 'Papa', texte: 'Direction Boulogne-sur-Mer : on va à Nausicaá, le grand aquarium !' },
+    { qui: 'Fiston', texte: 'Le tunnel sous l\'eau, la raie manta, les manchots et les otaries !' },
+    { qui: 'Papa', texte: "Cette fois, on va même plonger ! Avant chaque bassin, ramasse le matériel de plongée 🤿" },
+    { qui: 'Papa', texte: "Sans masque ni bouteille, on manque d'air sous l'eau et on perd des ❤️ !" },
+    { qui: 'Fiston', texte: 'Sous l\'eau, je touche l\'écran pour nager vers le haut. Et attention aux requins 🦈 !' },
+    { qui: 'Papa', texte: 'Le doudou doré est tout en haut du bassin du récif de corail : nage jusqu\'à la surface !' }
   ] }
 ];
 
@@ -118,9 +126,10 @@ PB.CARTES = [
 PB.TUTO = [
   ['👆', "Touche l'écran pour <b>sauter</b>. Reste appuyé pour sauter <b>plus haut</b>."],
   ['🧸', 'Ramasse les <b>doudous</b>. Un <b>doudou doré</b> est caché dans chaque étape !'],
-  ['⚠️', 'Quand un piège approche, un <b>petit cercle rouge</b> et un ⚠️ apparaissent : il fait <b>perdre un ❤️</b> : glaces 🍦 et ballons 🎈 à Little Cabana, magiciens 🧙 et éclairs ⚡ au Chapelier Fou, serpents 🐍 à Kiabi Village, canards 🦆, mouettes et barbe à papa à Denain Évasion, crabes 🦀, boulets et perroquets 🦜 à Tortuga. Saute par-dessus !'],
+  ['⚠️', 'Quand un piège approche, un <b>petit cercle rouge</b> et un ⚠️ apparaissent : il fait <b>perdre un ❤️</b> : glaces 🍦 et ballons 🎈 à Little Cabana, magiciens 🧙 et éclairs ⚡ au Chapelier Fou, serpents 🐍 à Kiabi Village, canards 🦆, mouettes et barbe à papa à Denain Évasion, crabes 🦀, boulets et perroquets 🦜 à Tortuga, requins 🦈 et méduses à Nausicaá. Saute par-dessus !'],
   ['⬇', 'Appuie sur le bouton ⬇ (ou flèche du bas) pour <b>te baisser</b> : sous les ballons volants et sous les <b>panneaux qui pendent</b> !'],
   ['🧗', 'Devant un <b>mur d\'escalade</b>, reste <b>appuyé</b> pour grimper. Un bloc trop haut ? Le <b>trampoline</b> devant te fait rebondir par-dessus : BOING !'],
+  ['🤿', 'À Nausicaá, ramasse le <b>matériel de plongée</b> avant chaque bassin. Sous l\'eau, touche l\'écran pour <b>nager</b>. Sans masque, tu manques d\'air et tu perds des ❤️ !'],
   ['🕳️', 'Attention aux <b>trous</b> dans le sol : saute par-dessus, sinon tu perds un ❤️.'],
   ['🔧', 'À Little Cabana, ramasse l\'<b>objet de chaque métier</b> : ton personnage met le chapeau du métier !'],
   ['🎯', 'Quand le <b>bouton jaune</b> apparaît, touche-le (ou touche X / →) pour <b>lancer</b> ton objet : le piège fait POUF ! 🥖 ✈️ 🥕 🪄'],

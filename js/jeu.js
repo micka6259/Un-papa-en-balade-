@@ -128,6 +128,8 @@ PB.jeu = {
       trampos: niv.plateformes.filter(pl => pl.trampo || pl.type === 'trampoline')
         .map(pl => pl.type === 'trampoline' ? { x: pl.x, w: pl.w, t: 9 } : { x: pl.x - pl.trampo, w: pl.trampo, t: 9 }),
       aides: {},
+      /* passages sous l'eau (Nausicaá) : il faut le matériel de plongée 🤿 */
+      eaux: (niv.eaux || []).map(e => Object.assign({}, e)), plongee: false, souffle: 0, dansLEau: false,
       obstacles: niv.obstacles.filter(o => o.d <= diff.niveau).map((o, i) => Object.assign({}, o, {
         parfum: parfums[i % 5], couleur: ['#ff5a7a', '#ffd23f', '#5aa9ff', '#9b6bff', '#7bd389'][i % 5],
         y: -20, vy: 0, tombe: false, pose: false, eclate: false, sol: o.sol || C.SOL
@@ -203,7 +205,7 @@ PB.jeu = {
   /* un piège touché par un objet lancé disparaît */
   elimine(P, o, b) {
     o.eclate = true;
-    const cols = P.etape === 'tortuga' ? ['#ff7a3c', '#3fbac2', '#ffffff'] : P.etape === 'denain' ? ['#e8423f', '#ffd23f', '#ffffff'] : P.etape === 'kiabi' ? ['#c77dff', '#ffe066', '#ffffff'] : P.etape === 'chapelier' ? ['#ff9f1a', '#7bd389', '#ffffff'] : ['#5aa9ff', '#ffe066', '#ffffff'];
+    const cols = P.etape === 'nausicaa' ? ['#2fa6d8', '#8fd3ff', '#ffffff'] : P.etape === 'tortuga' ? ['#ff7a3c', '#3fbac2', '#ffffff'] : P.etape === 'denain' ? ['#e8423f', '#ffd23f', '#ffffff'] : P.etape === 'kiabi' ? ['#c77dff', '#ffe066', '#ffffff'] : P.etape === 'chapelier' ? ['#ff9f1a', '#7bd389', '#ffffff'] : ['#5aa9ff', '#ffe066', '#ffffff'];
     this.particules(P, o.x, b.y + b.h / 2, 14, cols);
     const gain = Math.round(20 * P.diff.multi);
     P.pts += gain;
@@ -225,6 +227,31 @@ PB.jeu = {
   hautBallon(o, P) { return (o.sol || PB.CONFIG.SOL) - 7 - Math.abs(Math.sin(P.t * 3.2 + o.x)) * 18; },
 
   /* le joueur est-il au-dessus d'un trou ? (il faut être bien au milieu pour tomber) */
+  dansEau(P, x) { return P.eaux.some(e => x > e.x && x < e.x + e.w); },
+
+  /* sous l'eau sans matériel de plongée : on manque d'air et on perd des ❤️.
+     En sortant de l'eau, la bouteille est vide : il faudra un nouveau matériel. */
+  respirer(P, dt, eau) {
+    const p = P.p, C = PB.CONFIG;
+    if (eau && !P.dansLEau) {
+      P.dansLEau = true; P.souffle = 0;
+      if (P.plongee) PB.ui.annonce('🤿 Plongée ! Touche l\'écran pour nager vers le haut');
+      else { PB.ui.annonce('🫧 Pas de matériel de plongée : tu manques d\'air !'); P.souffle = C.SOUFFLE; }
+    } else if (!eau && P.dansLEau) {
+      P.dansLEau = false;
+      if (P.plongee) { P.plongee = false; P.textes.push({ x: p.x, y: p.y - 40, txt: 'BOUTEILLE VIDE', vie: 1.2, col: '#8fd3ff' }); }
+    }
+    if (!eau || P.plongee) return false;
+    P.souffle += dt;
+    if (Math.random() < 0.15) this.particules(P, p.x + 3, p.y - P.perso.haut + 4, 1, ['#d8f3ff']);
+    if (P.souffle < C.SOUFFLE) return false;
+    P.souffle = 0;
+    PB.audio.jouer('aie'); P.secousse = 0.25; P.combo = 0;
+    P.textes.push({ x: p.x, y: p.y - 44, txt: "PLUS D'AIR !", vie: 1.2, col: '#ff6b8b' });
+    if (p.inv <= 0) { P.coeurs--; p.inv = 1; PB.ui.hud(P, true); if (P.coeurs <= 0) { this.terminer(false); return true; } }
+    return false;
+  },
+
   dansTrou(P, x) { return P.trous.some(k => x > k.x + 3 && x < k.x + k.w - 3); },
 
   /* pentes : escalator et rampe qui montent, toboggan qui descend.
@@ -353,11 +380,17 @@ PB.jeu = {
       pl.yAct = pl.y + Math.sin(P.t * 1.6 + pl.x) * pl.bouge;
       if (p.sur === pl && p.auSol) p.y += pl.yAct - avant;
     }
-    if (!p.tombe && !p.grimpe) p.x += P.diff.vitesse * perso.vitesse * dt;
+    const eau = this.dansEau(P, p.x);
+    if (!p.tombe && !p.grimpe) p.x += P.diff.vitesse * perso.vitesse * (eau ? C.EAU_VITESSE : 1) * dt;
     this.faces(P);
     const hw = perso.larg / 2;
     if (!this.grimper(P, dt)) {
 
+    /* sous l'eau : chaque appui = un coup de nageoire vers le haut */
+    if (eau && E.sautPresse) {
+      E.sautPresse = false; p.vy = -C.NAGE; p.auSol = false; p.coupe = true; p.sauts = 1; p.buffer = 0;
+      PB.audio.jouer('bulle'); this.particules(P, p.x, p.y - perso.haut, 3, ['#d8f3ff', '#ffffff']);
+    }
     /* saut (avec petite tolérance avant/après le sol) */
     if (E.sautPresse) { p.buffer = 0.12; E.sautPresse = false; }
     p.buffer -= dt; p.coyote -= dt;
@@ -373,9 +406,11 @@ PB.jeu = {
     }
     if (!E.saut && p.vy < -60 && !p.coupe) { p.vy *= 0.5; p.coupe = true; }
 
-    p.vy += C.GRAVITE * dt;
+    p.vy += C.GRAVITE * (eau ? 0.4 : 1) * dt;
+    if (eau) p.vy = Math.min(p.vy, 90);
     const ancienY = p.y;
     p.y += p.vy * dt;
+    if (eau && p.y < C.EAU_HAUT + perso.haut) { p.y = C.EAU_HAUT + perso.haut; p.vy = Math.max(p.vy, 0); }
     const avaitSol = p.auSol;
     p.auSol = false;
     const surAvant = p.sur;
@@ -415,6 +450,7 @@ PB.jeu = {
       if (p.inv <= 0) { P.coeurs--; p.inv = P.perso.invincible || 1.5; PB.ui.hud(P, true); if (P.coeurs <= 0) { this.terminer(false); return; } }
       else p.inv = Math.max(p.inv, 1);
     }
+    if (this.respirer(P, dt, eau)) return;
     p.baisse = perso.baisser && E.bas && p.auSol;
 
     /* boîte du joueur (un peu plus petite que le dessin = plus juste) */
@@ -466,7 +502,18 @@ PB.jeu = {
           PB.ui.hud(P, true);
           continue;
         }
-        if (b.type === 'lapin') {
+        if (b.type === 'plongee') {
+          P.plongee = true; P.souffle = 0;
+          PB.ui.annonce('🤿 Masque et bouteille : tu peux plonger !');
+          P.textes.push({ x: b.x, y: C.SOL - b.h - 16, txt: 'EQUIPE !', vie: 1.2, col: '#8fd3ff' });
+          this.particules(P, b.x, C.SOL - b.h, 10, ['#8fd3ff', '#ffffff', '#ffd23f']);
+          PB.audio.jouer('bon');
+          continue;
+        }
+        if (b.type === 'bulles') {
+          this.donnerArme(P, { type: 'bulles', n: 3, emoji: '🫧' });
+          PB.ui.annonce('🫧 Pistolet à bulles ! Envoie des bulles sur les requins');
+        } else if (b.type === 'lapin') {
           this.donnerArme(P, { type: 'carotte', n: 3, emoji: '🥕' });
           PB.ui.annonce('🐰 Le lapin t\'aide ! Lance les carottes 🥕');
         } else if (b.type === 'balles') {
@@ -580,6 +627,7 @@ PB.jeu = {
     if (o.t === 'barre') return PB.decors.panneau(c, sx, o.sol, th, P.t);
     if (th === 'denain') return this.piegeDenain(c, o, sx, P, tombeY);
     if (th === 'tortuga') return this.piegeTortuga(c, o, sx, P, tombeY);
+    if (th === 'nausicaa') return this.piegeNausicaa(c, o, sx, P, tombeY);
     if (th === 'chapelier') {
       if (o.t === 'cornet') S.magicien(c, sx, o.sol, P.t + o.x);
       else if (o.t === 'ballon') { const cy = this.hautBallon(o, P); S.ombre(c, sx, o.sol, 6 - (o.sol - cy) / 8); S.magicien(c, sx, cy + 6, P.t + o.x); }
@@ -640,6 +688,7 @@ PB.jeu = {
       PB.decors.trou(c, k.x - camX, k.w, H, P.t);
       this.danger(c, k.x - camX + k.w / 2, SOL - 3, 12, P.t, k.x + k.w / 2 - p.x);
     }
+    for (const e of P.eaux) if (e.x - camX < W + 10 && e.x + e.w - camX > -10) PB.decors.eauFond(c, e.x - camX, e.w, H, P.t);
     for (const pl of P.plateformes) if (pl.x - camX < W + 10 && pl.x + pl.w - camX > -10) PB.decors.plateforme(c, pl, camX, P.t);
     for (const k of P.trampos) { k.t += 1 / 60; if (k.x - camX < W + 10 && k.x + k.w - camX > -10) PB.decors.trampoline(c, k.x - camX, k.w, k.t, P.etape); }
     for (const d of P.doudous) if (!d.pris && d.x - camX > -10 && d.x - camX < W + 10) PB.sprites.doudou(c, d.x - camX, SOL - d.h, false, P.t);
@@ -659,10 +708,11 @@ PB.jeu = {
     /* joueur (clignote quand il est invincible) */
     if (!(p.inv > 0 && Math.floor(P.t * 14) % 2)) {
       const etat = p.grimpe ? 'grimpe' : !p.auSol ? 'saut' : (p.baisse ? 'baisse' : (P.fin === 'gagne' && p.x >= P.niv.fin + 50 ? 'debout' : 'cours'));
-      PB.sprites.chapeau = P.chapeau;
+      PB.sprites.chapeau = P.chapeau; PB.sprites.plongeur = P.plongee;
       PB.sprites.joueur(c, P.id, Math.round(p.x - camX), Math.round(p.y), Math.floor(P.t * 10) % 4, etat, P.tenue);
-      PB.sprites.chapeau = null;
+      PB.sprites.chapeau = null; PB.sprites.plongeur = false;
     }
+    for (const e of P.eaux) if (e.x - camX < W + 10 && e.x + e.w - camX > -10) PB.decors.eauDevant(c, e.x - camX, e.w, H, P.t);
     /* le lapin qui suit le joueur tant qu'il a des carottes */
     if (P.arme && P.arme.type === 'carotte' && P.arme.n > 0) {
       const saut = Math.abs(Math.sin(P.t * 9)) * 5;

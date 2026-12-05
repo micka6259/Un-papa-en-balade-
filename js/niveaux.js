@@ -414,6 +414,96 @@ PB.NIVEAUX.tortuga = {
 PB.NIVEAUX.tortuga.cartes = [];
 PB.NIVEAUX.tortuga.bonus = [{ x: 250, h: 12, type: 'balles' }];
 
+/* =========================================================
+   ÉTAPE 6 : NAUSICAÁ 🐠 (Boulogne-sur-Mer)
+   eaux = passages SOUS L'EAU. Juste avant chacun, on trouve
+   le matériel de plongée 🤿 (bonus 'plongee'). Sans lui,
+   on manque d'air et on perd des ❤️. Ennemis : les requins 🦈.
+   ========================================================= */
+PB.NIVEAUX.nausicaa = {
+  nom: 'Nausicaá',
+  fin: 6300,
+  facade: 'facadeNausicaa', solDehors: 'paves', plafond: 'spots',
+  zones: [
+    { de: 0, a: 700, id: 'dehors' },
+    { de: 700, a: 1400, id: 'hall', fond: '#eef2f6', bas: '#d5dde6', sol: 'blanc', motif: 'hall' },
+    { de: 1400, a: 2100, id: 'tunnel', fond: '#155e93', bas: '#1d2433', sol: 'moquetteBleue', motif: 'tunnel' },
+    { de: 2100, a: 2800, id: 'bassin', fond: '#0f3d6e', bas: '#1d2433', sol: 'moquetteBleue', motif: 'bassin' },
+    { de: 2800, a: 3500, id: 'lagon', fond: '#5d6a5c', bas: '#7a5a3c', sol: 'planches', motif: 'jungle', plafond: 'voiles' },
+    { de: 3500, a: 4200, id: 'recif', fond: '#f0f4f9', bas: '#d5dde6', sol: 'blanc', motif: 'hall' },
+    { de: 4200, a: 4900, id: 'manchots', fond: '#8fd0f5', bas: '#d9c6a2', sol: 'rocheBeige', motif: 'mer', plafond: false },
+    { de: 4900, a: 5600, id: 'otaries', fond: '#8fd0f5', bas: '#c98f5a', sol: 'sable', motif: 'mer', plafond: false },
+    { de: 5600, a: 6900, id: 'vision', fond: '#0b1426', bas: '#141a28', sol: 'noir', motif: 'salleNoire' }
+  ],
+  eaux: [
+    { x: 2380, w: 340 },      /* le grand bassin */
+    { x: 2960, w: 360 },      /* le lagon sous la jungle */
+    { x: 3740, w: 380 },      /* le récif de corail */
+    { x: 5160, w: 320 }       /* le bassin des otaries */
+  ],
+  plateformes: [
+    { x: 900, y: 112, w: 36, type: 'colonneAquarium' },
+    { x: 1080, y: 100, w: 36, type: 'colonneAquarium' },
+    { x: 1250, y: 112, w: 36, type: 'colonneAquarium' },
+    { x: 1690, y: 134, w: 44, type: 'bancTunnel' },
+    { x: 2160, y: 134, w: 50, type: 'gradin' },
+    { x: 2215, y: 120, w: 44, type: 'gradin' },
+    { x: 3060, y: 96, w: 50, type: 'ponton' },
+    { x: 3560, y: 112, w: 36, type: 'colonneAquarium' },
+    { x: 3820, y: 118, w: 34, type: 'corail' },
+    { x: 3960, y: 98, w: 34, type: 'corail' },
+    { x: 4350, y: 128, w: 50, type: 'rocher' },
+    { x: 4560, y: 118, w: 40, type: 'caisseBois' },
+    { x: 4610, y: 102, w: 36, type: 'caisseBois' },
+    { x: 4980, y: 122, w: 60, type: 'rocherOtarie' },
+    { x: 5750, y: 132, w: 60, type: 'gradin' },
+    { x: 5810, y: 118, w: 50, type: 'gradin' }
+  ],
+  obstacles: [
+    { t: 'cornet', x: 330, d: 1 }, { t: 'ballon', x: 500, d: 2 }, { t: 'ballonVol', x: 640, d: 3 },
+    { t: 'cornet', x: 780, d: 1 }, { t: 'ballonVol', x: 990, d: 2 }, { t: 'ballon', x: 1170, d: 1 }, { t: 'glace', x: 1340, d: 2 },
+    { t: 'cornet', x: 1460, d: 1 }, { t: 'ballon', x: 1580, d: 1 }, { t: 'ballonVol', x: 1800, d: 2 }, { t: 'glace', x: 1920, d: 1 }, { t: 'cornet', x: 2040, d: 3 },
+    { t: 'cornet', x: 2470, d: 1 }, { t: 'ballon', x: 2570, d: 2 }, { t: 'ballonVol', x: 2660, d: 1 },
+    { t: 'ballon', x: 3030, d: 1 }, { t: 'cornet', x: 3170, d: 1 }, { t: 'ballonVol', x: 3260, d: 2 }, { t: 'cornet', x: 3420, d: 1 },
+    { t: 'ballon', x: 3900, d: 1 }, { t: 'ballonVol', x: 4070, d: 2 },
+    { t: 'cornet', x: 4280, d: 1 }, { t: 'ballon', x: 4470, d: 2 }, { t: 'ballonVol', x: 4730, d: 1 }, { t: 'glace', x: 4830, d: 2 },
+    { t: 'cornet', x: 5260, d: 1 }, { t: 'ballon', x: 5380, d: 2 }, { t: 'glace', x: 5550, d: 1 },
+    { t: 'ballon', x: 5680, d: 1 }, { t: 'ballonVol', x: 5960, d: 1 }, { t: 'cornet', x: 6100, d: 2 }, { t: 'glace', x: 6200, d: 1 }
+  ],
+  doudous: [].concat(
+    ligneDoudous(150, 4, 8), arcDoudous(330), ligneDoudous(560, 3, 8),
+    arcDoudous(780), [{ x: 912, h: 46 }, { x: 1092, h: 58 }, { x: 1262, h: 46 }], arcDoudous(1170), ligneDoudous(1040, 2, 8),
+    arcDoudous(1460), arcDoudous(1580), ligneDoudous(1700, 3, 24), ligneDoudous(1850, 3, 8), arcDoudous(2040),
+    [{ x: 2172, h: 24 }, { x: 2228, h: 38 }],
+    [{ x: 2420, h: 30 }, { x: 2440, h: 50 }, { x: 2470, h: 40 }, { x: 2520, h: 70 }, { x: 2545, h: 85 }, { x: 2610, h: 50 }, { x: 2690, h: 70 }],
+    [{ x: 3000, h: 60 }, { x: 3075, h: 62 }, { x: 3095, h: 62 }, { x: 3170, h: 40 }, { x: 3210, h: 80 }, { x: 3290, h: 60 }], arcDoudous(3420),
+    [{ x: 3572, h: 46 }],
+    [{ x: 3780, h: 40 }, { x: 3832, h: 40 }, { x: 3880, h: 70 }, { x: 3972, h: 60 }, { x: 4000, h: 85 }, { x: 4100, h: 50 }],
+    arcDoudous(4280), [{ x: 4370, h: 30 }], arcDoudous(4470), [{ x: 4572, h: 40 }, { x: 4622, h: 56 }], ligneDoudous(4660, 3, 8), arcDoudous(4830),
+    [{ x: 4995, h: 36 }, { x: 5020, h: 36 }],
+    [{ x: 5200, h: 50 }, { x: 5260, h: 40 }, { x: 5300, h: 75 }, { x: 5380, h: 45 }, { x: 5440, h: 70 }], arcDoudous(5550),
+    arcDoudous(5680), [{ x: 5770, h: 26 }, { x: 5830, h: 40 }], ligneDoudous(5880, 3, 8), arcDoudous(6100), arcDoudous(6200)
+  ),
+  dore: { x: 4050, h: 92 },     /* tout en haut du bassin du récif : nage jusqu'à la surface ! */
+  decors: [
+    { type: 'hallRivages', x: 720 },
+    { type: 'raieManta', x: 1560 }, { type: 'bancPoissons', x: 1850 },
+    { type: 'grandeVitre', x: 2100 },
+    { type: 'panneauRequin', x: 2860 }, { type: 'barque', x: 3150 }, { type: 'cabaneLagon', x: 3360 },
+    { type: 'aquariumsColonnes', x: 3500 },
+    { type: 'enclosManchots', x: 4220 },
+    { type: 'batimentVitre', x: 4900 }, { type: 'otariesBassin', x: 5180 },
+    { type: 'ecranGeant', x: 5620 },
+    { type: 'arcNausicaa', x: 6300 }
+  ]
+};
+PB.NIVEAUX.nausicaa.cartes = [];
+PB.NIVEAUX.nausicaa.bonus = [
+  { x: 250, h: 12, type: 'bulles' },
+  { x: 2310, h: 12, type: 'plongee' }, { x: 2895, h: 12, type: 'plongee' },
+  { x: 3670, h: 12, type: 'plongee' }, { x: 5100, h: 12, type: 'plongee' }
+];
+
 /* Personnages à collectionner (debout sur une plateforme : il faut sauter dessus) */
 PB.NIVEAUX.cabana.cartes = [
   { id: 'maman', x: 2290, h: 34 },       /* sur le camion de pompiers */
@@ -444,7 +534,7 @@ PB.NIVEAUX.denain.bonus = [{ x: 250, h: 12, type: 'foot' }];
    à la fin de chaque décor (sauf le dehors et le dernier).
    longueur = taille du morceau ajouté (en pixels du jeu)
    ========================================================= */
-PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 550 };
+PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 550, nausicaa: 550 };
 
 (function allongerTout() {
   const TYPES = ['cornet', 'ballon', 'ballonVol', 'glace', 'ballon', 'cornet', 'ballonVol'];
@@ -453,12 +543,12 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 5
     const niv = PB.NIVEAUX[id], L = PB.ALLONGER[id];
     /* points où on insère : fin de chaque décor, si rien ne passe par-dessus (escalator, passerelle…) */
     const points = niv.zones.slice(1, -1).map(z => z.a)
-      .filter(p => !niv.plateformes.some(pl => pl.x < p && pl.x + pl.w > p));
+      .filter(p => !niv.plateformes.some(pl => pl.x < p && pl.x + pl.w > p) && !(niv.eaux || []).some(e => e.x < p && e.x + e.w > p));
     const dec = x => x + L * points.filter(p => p <= x).length;
     const bouge = o => { o.x = dec(o.x); return o; };
     niv.zones.forEach(z => { z.de = dec(z.de); z.a = dec(z.a); });
     niv.zones[0].de = 0;
-    ['plateformes', 'obstacles', 'doudous', 'decors', 'enigmes', 'bonus'].forEach(k => (niv[k] || []).forEach(bouge));
+    ['plateformes', 'obstacles', 'doudous', 'decors', 'enigmes', 'bonus', 'eaux'].forEach(k => (niv[k] || []).forEach(bouge));
     bouge(niv.dore);
     (niv.cartes || []).forEach(bouge);
     niv.fin = dec(niv.fin);
@@ -472,8 +562,8 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 5
       }
       /* un cœur ❤️ pour récupérer une vie, un morceau sur trois */
       if (n % 3 === 1) niv.bonus.push({ x: s + L - 60, h: 14, type: 'coeur' });
-      if (n % 3 === 0 && (id === 'kiabi' || id === 'chapelier' || id === 'denain' || id === 'tortuga')) {
-        niv.bonus.push({ x: s + 60, h: 12, type: { kiabi: 'baguette', chapelier: 'lapin', denain: 'foot', tortuga: 'balles' }[id] });
+      if (n % 3 === 0 && (id === 'kiabi' || id === 'chapelier' || id === 'denain' || id === 'tortuga' || id === 'nausicaa')) {
+        niv.bonus.push({ x: s + 60, h: 12, type: { kiabi: 'baguette', chapelier: 'lapin', denain: 'foot', tortuga: 'balles', nausicaa: 'bulles' }[id] });
       }
     });
   }
@@ -499,6 +589,7 @@ PB.DIFFICULTE = { ESPACE: 520, LARGEUR_TROU: 30 };
       !(niv.bonus || []).some(k => Math.abs(k.x - (a + b) / 2) < 60) &&
       !(niv.enigmes || []).some(e => e.x > a - 90 && e.x < b + 90) &&
       !niv.zones.some(z => z.metier && Math.abs(z.de + 50 - (a + b) / 2) < 70) &&
+      !(niv.eaux || []).some(e => e.x - 60 < b && e.x + e.w + 60 > a) &&
       Math.abs(niv.dore.x - (a + b) / 2) > 70;
     let x = 900, n = 0;
     while (x < niv.fin - 250) {

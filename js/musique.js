@@ -72,6 +72,19 @@ PB.MUSIQUES = {
       'D3 . A2 . D3 . A2 .', 'G2 . D3 . G2 . D3 .', 'A2 . E3 . A2 . C#3 .', 'D3 . A2 . D3 . . .'
     ],
     batterie: 'k . h s . h k .'
+  },
+  /* 🐠 Nausicaá : doux, comme des vagues (sol majeur) */
+  nausicaa: {
+    tempo: 108, lead: 'triangle', volLead: 0.09,
+    melodie: [
+      'B4 . D5 . G5 . D5 .', 'C5 . E5 . A5 . E5 .', 'D5 . F#5 . A5 . C6 .', 'B5 - - . A5 . G5 .',
+      'E5 . G5 . B5 . G5 .', 'C5 . E5 . G5 . A5 .', 'D5 . F#5 . A5 . F#5 .', 'G5 - - . D5 . G5 .'
+    ],
+    basse: [
+      'G2 . D3 . G2 . D3 .', 'C3 . G3 . C3 . G3 .', 'D3 . A3 . D3 . A3 .', 'G2 . D3 . E3 . D3 .',
+      'E2 . B2 . E3 . B2 .', 'C3 . G3 . C3 . G3 .', 'D3 . A3 . D3 . F#3 .', 'G2 . D3 . G2 . . .'
+    ],
+    batterie: 'k . . h s . . h'
   }
 };
 

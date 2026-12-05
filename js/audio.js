@@ -67,6 +67,7 @@ PB.audio = {
       case 'klaxon':  this.note(392, 0.18, 'square', 0.05); this.note(392, 0.25, 'square', 0.05, 0.25); break;
       case 'grimpe':  this.note(520 + Math.random() * 120, 0.05, 'triangle', 0.05); break;
       case 'boing':   this.note(260, 0.08, 'square', 0.05); this.note(520, 0.12, 'square', 0.04, 0.06); this.note(780, 0.12, 'triangle', 0.04, 0.12); break;
+      case 'bulle':   this.note(600 + Math.random() * 300, 0.06, 'sine', 0.06); this.note(900 + Math.random() * 300, 0.05, 'sine', 0.04, 0.04); break;
       case 'feu':     this.note(80 + Math.random() * 60, 0.35, 'sawtooth', 0.03); break;
     }
   }

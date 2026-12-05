@@ -11,6 +11,10 @@ PB.CONFIG = {
   GRAVITE: 900,
   GRIMPE: 72,         // vitesse d'escalade (pixels par seconde)
   REBOND: 470,        // force du trampoline
+  EAU_HAUT: 46,       // surface de l'eau (Nausicaá)
+  NAGE: 190,          // coup de nageoire sous l'eau
+  EAU_VITESSE: 0.85,  // on avance un peu moins vite dans l'eau
+  SOUFFLE: 2.5,       // secondes sous l'eau sans matériel avant de perdre un ❤️
 
   PERSOS: {
     papa:  { nom: 'Papa', desc: 'Saute le plus haut · +1 ❤️', saut: 335, vitesse: 1.0, coeursBonus: 1, larg: 10, haut: 32, doubleSaut: false, baisser: true },

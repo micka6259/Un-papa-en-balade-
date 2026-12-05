@@ -146,6 +146,8 @@ PB.decors = {
           }
         } else if (z.motif === 'lattes') {
           for (let x = Math.floor((camX + a) / 5) * 5; x < camX + b; x += 5) R(x - camX, 0, 1, SOL - 26, 'rgba(120,80,40,0.25)');
+        } else if (this['motif_' + z.motif]) {          /* motifs ajoutés par les étapes suivantes */
+          this['motif_' + z.motif](c, a, b, camX, t);
         } else if (z.motif === 'hangar') {
           this.hangar(c, a, b, camX, t);
         } else if (z.motif === 'parc') {
