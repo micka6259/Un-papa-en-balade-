@@ -553,7 +553,7 @@ PB.decors = {
     R(x - 9, sol - 50, 18, 3, '#141414'); R(x - 6, sol - 64, 12, 14, '#141414'); R(x - 6, sol - 54, 12, 3, '#e8423f');
   },
 
-  /* ================= KIABI VILLAGE ================= */
+  /* ================= SORTIE AU MAGASIN ================= */
   facadeKiabi(x, sol, t) {
     const R = this.R.bind(this);
     /* grand bâtiment moderne vitré, avec lattes de bois */
@@ -569,8 +569,8 @@ PB.decors = {
     for (let k = 0; k < 196; k += 28) R(x + 62 + k, sol - 28, 2, 28, '#4a5568');
     /* enseigne aux lettres multicolores */
     R(x + 90, sol - 46, 140, 14, '#ffffff');
-    const lettres = 'KIABI VILLAGE', cols = ['#3a3d46', '#e8423f', '#ffb347', '#3fae8f', '#5aa9ff', '#b388ff'];
-    for (let i = 0; i < lettres.length; i++) this.texte(lettres[i], x + 102 + i * 9.6, sol - 39, 6, i < 5 ? '#3a3d46' : cols[i % 6]);
+    const lettres = 'LE MAGASIN', cols = ['#3a3d46', '#e8423f', '#ffb347', '#3fae8f', '#5aa9ff', '#b388ff'];
+    for (let i = 0; i < lettres.length; i++) this.texte(lettres[i], x + 117 + i * 9.6, sol - 39, 6, i < 2 ? '#3a3d46' : cols[i % 6]);
   },
 
   pictos(x, sol, t) {
@@ -721,7 +721,7 @@ PB.decors = {
     for (let k = 0; k < 6; k++) { const fx = x + 360 + k * 18, fy = sol - 50 + (k % 3) * 14; this.R(fx, fy, 5, 5, '#ffffff'); this.R(fx + 1, fy + 1, 3, 3, '#ffd23f'); }
   },
 
-  /* ================= KIABI VILLAGE : décors ================= */
+  /* ================= SORTIE AU MAGASIN : décors ================= */
   arcRubans(x, sol, t) {
     const R = this.R.bind(this);
     R(x, sol - 70, 3, 70, '#8a7a66'); R(x + 50, sol - 70, 3, 70, '#8a7a66'); R(x, sol - 72, 53, 3, '#8a7a66');

@@ -1,5 +1,5 @@
 /* =========================================================
-   SOUS-NIVEAU BONUS 🐟 (derrière la petite porte de Nausicaá)
+   SOUS-NIVEAU BONUS 🐟 (derrière la petite porte de l'aquarium)
    On nage dans un grand bassin qui défile tout seul.
    - attrape le plus de doudous possible
    - ne reste pas coincé dans les algues 🌿 (sinon -1 ❤️)
@@ -126,7 +126,7 @@ Object.assign(PB.jeu, {
   blesserSous(P) {
     const p = P.p, Q = P.sous;
     PB.audio.jouer('aie'); P.secousse = 0.25; P.combo = 0;
-    if (p.inv > 0) return false;
+    if (p.inv > 0 || this.bouclier(P)) return false;
     p.inv = P.perso.invincible || 1.5;
     if (P.coeurs > 1) P.coeurs--;
     else {

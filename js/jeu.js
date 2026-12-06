@@ -128,7 +128,7 @@ PB.jeu = {
       trampos: niv.plateformes.filter(pl => pl.trampo || pl.type === 'trampoline')
         .map(pl => pl.type === 'trampoline' ? { x: pl.x, w: pl.w, t: 9 } : { x: pl.x - pl.trampo, w: pl.trampo, t: 9 }),
       aides: {},
-      /* passages sous l'eau (Nausicaá) : il faut le matériel de plongée 🤿 */
+      /* passages sous l'eau (la mer) : il faut le matériel de plongée 🤿 */
       eaux: (niv.eaux || []).map(e => Object.assign({}, e)), plongee: false,
       /* petite porte du bassin secret 🐟 */
       portes: (niv.portes || []).map(k => ({ x: k.x, fait: false })), sous: null, souffle: 0, dansLEau: false,
@@ -262,6 +262,7 @@ PB.jeu = {
   avantPhysique(P, dt) { return false; },
   apresPhysique(P, dt) { return false; },
   bonusSpecial(P, b) { return false; },
+  bouclier(P) { return false; },        /* un choc absorbé par le bouclier d'un duo ? (js/duos.js) */
 
   /* pentes : escalator et rampe qui montent, toboggan qui descend.
      pente(pl) = est-ce une pente ?   pente(pl, x) = hauteur du sol à x */
@@ -409,8 +410,8 @@ PB.jeu = {
       if (p.auSol || p.coyote > 0) {
         p.vy = -perso.saut; p.auSol = false; p.coyote = 0; p.buffer = 0; p.sauts = 1; p.coupe = false;
         PB.audio.jouer('saut');
-      } else if (perso.doubleSaut && p.sauts < 2) {
-        p.vy = -perso.saut * 0.85; p.sauts = 2; p.buffer = 0; p.coupe = false;
+      } else if (perso.doubleSaut && p.sauts < (perso.sautsMax || 2)) {
+        p.vy = -perso.saut * 0.85; p.sauts++; p.buffer = 0; p.coupe = false;
         PB.audio.jouer('saut2');
         this.particules(P, p.x, p.y, 6, ['#ffffff', '#ffe66d']);
       }
@@ -459,7 +460,8 @@ PB.jeu = {
       const k = P.trous.concat(P.vols || []).find(k => p.x >= k.x - 6 && p.x <= k.x + k.w + 6);
       p.x = (k ? k.x + k.w : p.x) + 8; p.y = C.SOL; p.vy = 0; p.auSol = true; p.tombe = false;
       PB.audio.jouer('aie'); P.secousse = 0.25; P.combo = 0;
-      if (p.inv <= 0) { P.coeurs--; p.inv = P.perso.invincible || 1.5; PB.ui.hud(P, true); if (P.coeurs <= 0) { this.terminer(false); return; } }
+      if (p.inv <= 0 && this.bouclier(P)) { /* le bouclier a tout pris */ }
+      else if (p.inv <= 0) { P.coeurs--; p.inv = P.perso.invincible || 1.5; PB.ui.hud(P, true); if (P.coeurs <= 0) { this.terminer(false); return; } }
       else p.inv = Math.max(p.inv, 1);
     }
     if (this.respirer(P, dt, eau)) return;
@@ -480,6 +482,7 @@ PB.jeu = {
       }
       const b = this.boite(o, P);
       if (b && p.inv <= 0 && this.touche(moi, b)) {
+        if (this.bouclier(P)) { if (o.t === 'ballon' || o.t === 'ballonVol') o.eclate = true; continue; }
         P.coeurs--; p.inv = P.perso.invincible || 1.5; P.secousse = 0.25; P.combo = 0;
         PB.audio.jouer('aie');
         if (o.t === 'ballon' || o.t === 'ballonVol') { o.eclate = true; this.particules(P, o.x, b.y + 5, 10, [o.couleur, '#ffffff']); }
@@ -501,7 +504,7 @@ PB.jeu = {
     }
     P.tirs = P.tirs.filter(q => !q.fini && q.age < 1.3);
 
-    /* bonus : lapin (Chapelier Fou), baguette magique (Kiabi Village), ballon (Denain Évasion) */
+    /* bonus : lapin (Chapelier Fou), baguette magique (le magasin), ballon (le parc) */
     for (const b of P.bonus) {
       if (b.pris || Math.abs(b.x - p.x) > 20) continue;
       if (this.touche(moi, { x: b.x - 9, y: C.SOL - b.h - 10, w: 18, h: 20 })) {

@@ -11,7 +11,7 @@ PB.CONFIG = {
   GRAVITE: 900,
   GRIMPE: 72,         // vitesse d'escalade (pixels par seconde)
   REBOND: 470,        // force du trampoline
-  EAU_HAUT: 46,       // surface de l'eau (Nausicaá)
+  EAU_HAUT: 46,       // surface de l'eau (la mer)
   NAGE: 190,          // coup de nageoire sous l'eau
   EAU_VITESSE: 0.85,  // on avance un peu moins vite dans l'eau
   SOUFFLE: 2.5,       // secondes sous l'eau sans matériel avant de perdre un ❤️

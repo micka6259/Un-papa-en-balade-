@@ -17,7 +17,7 @@ PB.LOOKS = {
   gaby: { peau: '#f3cdb0', cheveux: '#f2f2f2', boucles: true, lunettes: true, haut: '#9b6bff', hautOmbre: '#7b4fe0', bas: '#4a3a5c', basOmbre: '#3a2d4a', chaussures: '#3a2440', robe: true, motif: 'collier' },
   noel: { peau: '#8a5634', cheveux: '#e8e8e8', barbe: '#e8e8e8', haut: '#c62f3a', hautOmbre: '#9e222c', bas: '#2b3550', basOmbre: '#20283d', chaussures: '#3b2414', motif: 'pull' },
   marieange: { peau: '#8a5634', cheveux: '#c9ccd1', chignon: true, lunettes: true, haut: '#ff8c1a', hautOmbre: '#e06a00', bas: '#5a3424', basOmbre: '#45281b', chaussures: '#7a3b14', robe: true, motif: 'fleurs' },
-  /* Denain Évasion */
+  /* le parc */
   martial: { peau: '#f1c9a5', cheveux: '#f2d26b', haut: '#e8232b', hautOmbre: '#b81b21', bas: '#2b3550', basOmbre: '#20283d', chaussures: '#ffffff', motif: 'lens', bande: '#ffd23f', echarpe: true },
   lili: { peau: '#e8b48c', cheveux: '#3a2414', queue: true, bandeau: '#ff4d9d', haut: '#2fc4b2', hautOmbre: '#22a090', bas: '#1d1f26', basOmbre: '#14161b', chaussures: '#ff4d9d', motif: 'sport' },
   arthur: { peau: '#f3cdb0', cheveux: '#f2d26b', haut: '#ffd23f', hautOmbre: '#e0b520', bas: '#e8232b', basOmbre: '#b81b21', chaussures: '#141414', chaussettes: '#ffd23f', motif: 'lens', bande: '#e8232b', court: true },
@@ -135,7 +135,7 @@ PB.sprites = {
     else if (m === 'boulanger') { R(x - 9, y - 1, 18, 4, '#d9a05b'); R(x - 8, y - 2, 16, 1, '#e8b877'); for (let k = -6; k < 8; k += 4) R(x + k, y - 1, 2, 1, '#f3d8a8'); }
   },
 
-  /* Ballons "déguisés" selon le décor (Kiabi Village) */
+  /* Ballons "déguisés" selon le décor (le magasin) */
   ballonSkin(c, x, cy, r, t, skin) {
     this.c = c;
     if (skin === 'cookie') {
@@ -172,8 +172,14 @@ PB.sprites = {
     R(cx - 4, ty + 1, 8, 2, F.haut); R(cx + 4, ty + 1, 2, 2, F.peau);
   },
 
-  /* Dessine le personnage choisi */
+  /* Dessine le personnage choisi (ou les deux personnages d'un duo « a+b ») */
   joueur(c, id, cx, pied, f, etat, tenue) {
+    if (id.indexOf('+') < 0) return this.joueurSeul(c, id, cx, pied, f, etat, tenue);
+    const [devant, derriere] = id.split('+');
+    this.joueurSeul(c, derriere, cx - 12, pied, (f + 2) % 4, etat, tenue);   /* le copain suit juste derrière */
+    this.joueurSeul(c, devant, cx, pied, f, etat, tenue);
+  },
+  joueurSeul(c, id, cx, pied, f, etat, tenue) {
     if (id === 'papa') this.papa(c, cx, pied, f, etat);
     else if (id === 'fiston') this.fiston(c, cx, pied, f, etat, tenue);
     else if (id === 'duo' && etat === 'baisse') {         /* Papa accroupi, Fiston penché sur son dos */
@@ -373,7 +379,7 @@ PB.sprites = {
     }
   },
 
-  /* ===== Pièges de Kiabi Village : les serpents ===== */
+  /* ===== Pièges de le magasin : les serpents ===== */
   serpentTete(c, x, y, couleur, gauche, t) {
     const R = this.R.bind(this), s = gauche ? -1 : 1;
     R(x - 3, y - 3, 6, 5, couleur);

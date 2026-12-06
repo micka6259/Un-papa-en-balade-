@@ -58,7 +58,7 @@ Object.assign(PB.jeu, {
     const p = P.p;
     PB.audio.jouer('aie'); P.secousse = 0.25; P.combo = 0;
     if (txt) P.textes.push({ x: p.x, y: p.y - P.perso.haut - 10, txt, vie: 1.2, col: '#ff6b8b' });
-    if (p.inv > 0) return false;
+    if (p.inv > 0 || this.bouclier(P)) return false;
     P.coeurs--; p.inv = P.perso.invincible || 1.5; PB.ui.hud(P, true);
     if (P.coeurs > 0) return false;
     this.terminer(false);

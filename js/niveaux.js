@@ -156,9 +156,9 @@ PB.NIVEAUX = {
     ]
   },
 
-  /* ================= KIABI VILLAGE : 8 univers ================= */
+  /* ================= SORTIE AU MAGASIN : 8 univers ================= */
   kiabi: {
-    nom: 'Kiabi Village',
+    nom: 'Sortie au magasin',
     fin: 5950,
     facade: 'facadeKiabi', solDehors: 'grille', plafond: 'lattes',
     zones: [
@@ -239,9 +239,9 @@ PB.NIVEAUX = {
   }
 };
 
-/* ================= DENAIN ÉVASION : parc d'attractions en plein air ================= */
+/* ================= SORTIE AU PARC : parc d'attractions en plein air ================= */
 PB.NIVEAUX.denain = {
-  nom: 'Denain Évasion',
+  nom: 'Sortie au parc',
   fin: 6300,
   facade: 'facadeDenain', solDehors: 'paves', plafond: false,
   zones: [
@@ -314,8 +314,8 @@ PB.NIVEAUX.denain = {
 /* =========================================================
    BONUS qui aident à éliminer les pièges  ✏️
      lapin    = Chapelier Fou : un lapin te suit et lance des carottes
-     baguette = Kiabi Village : +1 ❤️ et des sorts contre les serpents
-     foot     = Denain Évasion : un ballon sang et or à tirer sur les pièges
+     baguette = Sortie au magasin : +1 ❤️ et des sorts contre les serpents
+     foot     = Sortie au parc : un ballon sang et or à tirer sur les pièges
      coeur    = +1 ❤️ (dans toutes les étapes)
    (à Little Cabana, ce sont les objets des métiers qu'on lance)
    h = hauteur au-dessus du sol
@@ -415,13 +415,13 @@ PB.NIVEAUX.tortuga.cartes = [];
 PB.NIVEAUX.tortuga.bonus = [{ x: 250, h: 12, type: 'balles' }];
 
 /* =========================================================
-   ÉTAPE 6 : NAUSICAÁ 🐠 (Boulogne-sur-Mer)
+   ÉTAPE 6 : SORTIE À LA MER 🐠 (le grand aquarium)
    eaux = passages SOUS L'EAU. Juste avant chacun, on trouve
    le matériel de plongée 🤿 (bonus 'plongee'). Sans lui,
    on manque d'air et on perd des ❤️. Ennemis : les requins 🦈.
    ========================================================= */
 PB.NIVEAUX.nausicaa = {
-  nom: 'Nausicaá',
+  nom: 'Sortie à la mer',
   fin: 6300,
   facade: 'facadeNausicaa', solDehors: 'paves', plafond: 'spots',
   zones: [

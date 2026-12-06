@@ -162,3 +162,7 @@ button.faux { background: #ff8a8a; }
 #verrou .panneau { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 16px 20px; }
 #verrou input { font-family: inherit; font-size: 14px; padding: 10px; border: 3px solid #3a2440; border-radius: 8px; width: min(260px, 70vw); text-align: center; user-select: text; -webkit-user-select: text; }
 #verrou-msg { color: #d42a2a; min-height: 1em; }
+
+/* mode duo 👥 : numéro sur les deux personnages choisis */
+.carte-perso { position: relative; }
+.carte-perso[data-rang]::after { content: attr(data-rang); position: absolute; top: 1px; left: 50%; transform: translateX(-50%); background: #ff3d8b; color: #fff; font-size: 7px; padding: 2px 4px; border-radius: 6px; white-space: nowrap; }

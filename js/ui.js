@@ -18,7 +18,15 @@ PB.ui = {
     $('btn-son').onclick = () => { S.regler('son', !S.d.son); PB.audio.init(); this.majSon(); PB.audio.jouer('clic'); };
     $('btn-passer').onclick = (e) => { e.stopPropagation(); this.dialogue(null); PB.storage.regler('introVue', true); this.allerChoix(); };
     $('dialogue').onclick = (e) => { e.stopPropagation(); PB.jeu.avancerDialogue(); };
-    $('btn-continuer').onclick = () => { PB.audio.jouer('clic'); this.allerNiveaux(); };
+    $('btn-continuer').onclick = () => {
+      if (S.d.mode === 'duo' && S.d.duo.length < 2) { PB.audio.jouer('clic'); this.messageChoix('👥 Choisis encore ' + (2 - S.d.duo.length) + ' personnage' + (S.d.duo.length ? '' : 's') + ' pour ton duo !'); this.majChoix(true); return; }
+      PB.audio.jouer('clic'); this.allerNiveaux();
+    };
+    document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+      S.d.mode = b.dataset.mode; PB.audio.jouer('blip');
+      if (S.d.mode === 'solo') S.regler('perso', S.d.solo || 'papa');
+      this.majChoix();
+    });
     $('btn-retour-choix').onclick = () => { PB.audio.jouer('clic'); this.allerChoix(); };
     $('btn-pause').onclick = (e) => { e.stopPropagation(); PB.jeu.pause(); };
     $('btn-reprendre').onclick = () => PB.jeu.reprendre();
@@ -43,6 +51,7 @@ PB.ui = {
     const cartes = $('cartes-persos');
     cartes.innerHTML = '';
     for (const id of Object.keys(PB.CONFIG.PERSOS)) {
+      if (id === 'duo' || id.indexOf('+') > 0) continue;          /* les duos se forment avec le bouton 👥 */
       const P = PB.CONFIG.PERSOS[id];
       const b = document.createElement('button');
       b.className = 'carte-perso'; b.dataset.id = id;
@@ -82,23 +91,47 @@ PB.ui = {
   /* Toucher un personnage : le choisir, ou le débloquer avec les doudous de la tirelire */
   clicPerso(id) {
     const S = PB.storage.d, P = PB.CONFIG.PERSOS[id];
-    if (PB.jeu.persoDispo(id)) { PB.storage.regler('perso', id); PB.audio.jouer('blip'); }
+    if (PB.jeu.persoDispo(id)) { this.prendre(id); PB.audio.jouer('blip'); }
     else if (!S.cartes[id]) { PB.audio.jouer('clic'); this.messageChoix('🔒 Trouve d\'abord la carte de ' + P.nom + ' dans le jeu !'); }
     else if (S.tirelire >= P.prix) {
-      S.tirelire -= P.prix; S.debloques[id] = true; PB.storage.regler('perso', id);
+      S.tirelire -= P.prix; S.debloques[id] = true; this.prendre(id);
       PB.audio.jouer('dore'); this.messageChoix('🎉 ' + P.nom + ' est débloqué ! Pouvoir : ' + P.desc);
     } else { PB.audio.jouer('clic'); this.messageChoix('Il manque ' + (P.prix - S.tirelire) + ' 🧸 pour débloquer ' + P.nom + '. Rejoue pour remplir ta tirelire !'); }
     this.majChoix(true);
   },
   messageChoix(txt) { this.msgChoix = txt; },
 
+  /* choisir un personnage : seul, ou ajouté au duo 👥 (le 1er court devant, le 2e derrière) */
+  prendre(id) {
+    const S = PB.storage.d;
+    if (S.mode !== 'duo') { S.solo = id; PB.storage.regler('perso', id); return; }
+    const i = S.duo.indexOf(id);
+    if (i >= 0) S.duo.splice(i, 1);            /* toucher un personnage déjà pris : on l'enlève */
+    else if (S.duo.length < 2) S.duo.push(id);
+    else S.duo[1] = id;                        /* déjà deux : il remplace celui de derrière */
+    this.majDuo();
+  },
+  majDuo() {
+    const S = PB.storage.d;
+    S.duo = (S.duo || []).filter(id => PB.jeu.persoDispo(id));
+    if (S.duo.length === 2) {
+      const [a, b] = S.duo, sp = PB.duos.specialite(a, b), N = PB.CONFIG.PERSOS;
+      S.perso = PB.duos.id(a, b);
+      this.messageChoix('👥 <b>' + N[a].nom + '</b> devant, <b>' + N[b].nom + '</b> derrière · <b>' + sp.nom + '</b> : ' + sp.desc);
+    } else this.messageChoix('👥 Mode duo : touche <b>' + (S.duo.length ? 'un 2e personnage' : 'deux personnages') + '</b> (le 1er court devant)');
+    PB.storage.sauver();
+  },
+
   majChoix(garderMsg) {
     const S = PB.storage.d;
     if (!garderMsg) this.msgChoix = '';
+    if (S.mode === 'duo' && !garderMsg) this.majDuo();
     this.$('tirelire').innerHTML = this.msgChoix || ('🐷 Tirelire : <b>' + S.tirelire + ' 🧸</b> · fais glisser pour voir tout le monde ➜');
     document.querySelectorAll('.carte-perso').forEach(b => {
       const id = b.dataset.id, P = PB.CONFIG.PERSOS[id], dispo = PB.jeu.persoDispo(id), trouve = !P.carte || S.cartes[id];
-      b.classList.toggle('actif', id === S.perso);
+      const rang = S.mode === 'duo' ? S.duo.indexOf(id) : -1;
+      b.classList.toggle('actif', S.mode === 'duo' ? rang >= 0 : id === S.perso);
+      if (rang >= 0) b.dataset.rang = rang ? '2 · derrière' : '1 · devant'; else delete b.dataset.rang;
       b.classList.toggle('bloque', !trouve);
       b.classList.toggle('achat', !!trouve && !dispo);
       const carte = P.carte && PB.CARTES.find(k => k.id === id);
@@ -111,6 +144,7 @@ PB.ui = {
       PB.sprites.joueur(c, id, 22, 42, 0, 'debout', S.tenue);
     });
     document.querySelectorAll('[data-tenue]').forEach(b => b.classList.toggle('actif', b.dataset.tenue === S.tenue));
+    document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('actif', b.dataset.mode === (S.mode || 'solo')));
     document.querySelectorAll('[data-diff]').forEach(b => b.classList.toggle('actif', b.dataset.diff === S.difficulte));
   },
 

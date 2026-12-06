@@ -1,5 +1,5 @@
 /* =========================================================
-   DENAIN ÉVASION 🎢 : décors des manèges, plateformes,
+   SORTIE AU PARC 🎢 : décors des manèges, plateformes,
    pièges et ballon sang et or.  ✏️ couleurs modifiables
    (inspiré des photos du parc, en version pixel simplifiée)
    ========================================================= */
@@ -40,8 +40,8 @@ Object.assign(PB.decors, {
     this.texte('BILLETS', x - 29, sol - 22, 4, '#ffffff');
     R(x + 40, sol - 96, 8, 96, '#e8742c'); R(x + 192, sol - 96, 8, 96, '#e8742c');    /* piliers */
     R(x + 30, sol - 108, 180, 34, '#ffffff'); R(x + 30, sol - 108, 180, 3, '#3a7fd5'); R(x + 30, sol - 77, 180, 3, '#3a7fd5');
-    this.texte('Denain', x + 120, sol - 99, 10, '#ff7a1a');
-    this.enseigne('ÉVASION', x + 120, sol - 84, 9, '#2fa6d8');
+    this.texte('Le grand', x + 120, sol - 99, 10, '#ff7a1a');
+    this.enseigne('PARC', x + 120, sol - 84, 9, '#2fa6d8');
     R(x + 160, sol - 118, 3, 3, '#ffd23f'); R(x + 159, sol - 117, 5, 1, '#ffd23f'); R(x + 161, sol - 120, 1, 7, '#ffd23f');
     const cols = ['#e8423f', '#ffd23f', '#2fa6d8', '#7bd389'];
     for (let k = 0; k < 9; k++) {                        /* fanions */
@@ -124,8 +124,8 @@ Object.assign(PB.decors, {
     R(x + 300, sol - 18, 18, 10, '#ffffff'); R(x + 304, sol - 18, 5, 5, '#222'); R(x + 314, sol - 14, 3, 3, '#222');
     R(x + 316, sol - 22, 7, 7, '#ffffff'); R(x + 321, sol - 18, 3, 3, '#f2a7b8'); R(x + 320, sol - 21, 1, 1, '#222');
     R(x + 301, sol - 8, 2, 8, '#ffffff'); R(x + 313, sol - 8, 2, 8, '#ffffff');
-    this.texte('LA FERME', x + 75, sol - 140, 6, '#3f8f4f');
-    this.texte('DENAISIENNE', x + 75, sol - 131, 5, '#3f8f4f');
+    this.texte('LA PETITE', x + 75, sol - 140, 6, '#3f8f4f');
+    this.texte('FERME', x + 75, sol - 131, 5, '#3f8f4f');
   },
 
   grandeRoue(x, sol, t) {
@@ -404,7 +404,7 @@ PB.sprites.bonus = function (c, x, y, type, t) {
   this.ballonLens(c, x, y, 6, t * 2);
 };
 
-/* pièges de Denain Évasion : canards, tasses folles, mouettes, barbe à papa */
+/* pièges du parc : canards, tasses folles, mouettes, barbe à papa */
 PB.jeu.piegeDenain = function (c, o, sx, P, tombeY) {
   const S = PB.sprites;
   if (o.t === 'cornet') S.canardPiege(c, sx, o.sol, P.t + o.x);

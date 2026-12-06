@@ -13,6 +13,12 @@ PB.storage = {
     this.d.cartes = this.d.cartes || {};
     this.d.tirelire = this.d.tirelire || 0;          /* doudous gardés d'une partie à l'autre */
     this.d.debloques = this.d.debloques || {};       /* personnages des cartes achetés */
+    if (!this.d.mode) {                              /* mode duo 👥 (l'ancien « Papa + Fiston » devient un duo) */
+      this.d.mode = this.d.perso === 'duo' ? 'duo' : 'solo';
+      this.d.duo = this.d.perso === 'duo' ? ['papa', 'fiston'] : [];
+      this.d.solo = this.d.perso === 'duo' ? 'papa' : this.d.perso;
+    }
+    this.d.duo = this.d.duo || [];
   },
   sauver() { try { localStorage.setItem(this.CLE, JSON.stringify(this.d)); } catch (e) { /* ignoré */ } },
   regler(cle, val) { this.d[cle] = val; this.sauver(); },

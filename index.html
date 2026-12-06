@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=22">
+  <link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
   <!-- Cadenas : code secret pour jouer (js/verrou.js) -->
@@ -45,14 +45,14 @@
     <section id="ecran-accueil" class="ecran">
       <div class="panneau titre">
         <h1>Papa<br>en balade</h1>
-        <p class="sous">Niveau 1 · Les après-midi de jeux<br>Little Cabana · Chapelier Fou · Kiabi Village</p>
+        <p class="sous">Niveau 1 · Les après-midi de jeux<br>Little Cabana · Chapelier Fou · Le magasin · Le parc · Tortuga · La mer</p>
         <button id="btn-jouer" class="gros">▶ Jouer</button>
         <div class="ligne">
           <button id="btn-son"></button>
           <button id="btn-intro" class="cache">🎬 Revoir l'intro</button>
           <button id="btn-cartes">🃏 Mes cartes</button>
         </div>
-        <p class="sous version">Version 22 · Niveau 2 : les fêtes 🎉 · 🔒</p>
+        <p class="sous version">Version 23 · Mode duo 👥 · 🔒</p>
       </div>
     </section>
 
@@ -63,7 +63,9 @@
         <p id="tirelire" class="sous"></p>
         <div id="cartes-persos"></div>
         <div class="ligne">
-          <span class="etiquette">Tenue de Fiston :</span>
+          <button data-mode="solo">👤 Seul</button>
+          <button data-mode="duo">👥 En duo</button>
+          <span class="etiquette">· Tenue de Fiston :</span>
           <button data-tenue="hiver">❄️ Hiver</button>
           <button data-tenue="ete">☀️ Été</button>
         </div>
@@ -163,26 +165,27 @@
   <!-- Téléphone tenu en hauteur -->
   <div id="tourne"><div class="ico">📱↻</div><p>Tourne ton téléphone<br>pour jouer !</p></div>
 
-  <script src="js/verrou.js?v=22"></script>
-  <script src="data/textes.js?v=22"></script>
-  <script src="js/config.js?v=22"></script>
-  <script src="js/storage.js?v=22"></script>
-  <script src="js/audio.js?v=22"></script>
-  <script src="js/musique.js?v=22"></script>
-  <script src="js/sprites.js?v=22"></script>
-  <script src="js/decors.js?v=22"></script>
-  <script src="js/niveaux.js?v=22"></script>
-  <script src="js/jeu.js?v=22"></script>
-  <script src="js/denain.js?v=22"></script>
-  <script src="js/defis.js?v=22"></script>
-  <script src="js/tortuga.js?v=22"></script>
-  <script src="js/nausicaa.js?v=22"></script>
-  <script src="js/sousniveau.js?v=22"></script>
-  <script src="js/fetes.js?v=22"></script>
-  <script src="js/noel.js?v=22"></script>
-  <script src="js/halloween.js?v=22"></script>
-  <script src="js/paques.js?v=22"></script>
-  <script src="js/ui.js?v=22"></script>
-  <script src="js/main.js?v=22"></script>
+  <script src="js/verrou.js?v=23"></script>
+  <script src="data/textes.js?v=23"></script>
+  <script src="js/config.js?v=23"></script>
+  <script src="js/storage.js?v=23"></script>
+  <script src="js/audio.js?v=23"></script>
+  <script src="js/musique.js?v=23"></script>
+  <script src="js/sprites.js?v=23"></script>
+  <script src="js/decors.js?v=23"></script>
+  <script src="js/niveaux.js?v=23"></script>
+  <script src="js/jeu.js?v=23"></script>
+  <script src="js/denain.js?v=23"></script>
+  <script src="js/defis.js?v=23"></script>
+  <script src="js/tortuga.js?v=23"></script>
+  <script src="js/nausicaa.js?v=23"></script>
+  <script src="js/sousniveau.js?v=23"></script>
+  <script src="js/fetes.js?v=23"></script>
+  <script src="js/noel.js?v=23"></script>
+  <script src="js/halloween.js?v=23"></script>
+  <script src="js/paques.js?v=23"></script>
+  <script src="js/duos.js?v=23"></script>
+  <script src="js/ui.js?v=23"></script>
+  <script src="js/main.js?v=23"></script>
 </body>
 </html>

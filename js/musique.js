@@ -34,7 +34,7 @@ PB.MUSIQUES = {
     ],
     batterie: 'k . . h s . h .'
   },
-  /* 🎄 Kiabi Village : féerique, clochettes (ré majeur) */
+  /* 🎄 Sortie au magasin : féerique, clochettes (ré majeur) */
   kiabi: {
     tempo: 124, lead: 'cloche', volLead: 0.08,
     melodie: [
@@ -47,7 +47,7 @@ PB.MUSIQUES = {
     ],
     batterie: 'k h h h s h h h'
   },
-  /* 🎢 Denain Évasion : fête foraine, entraînant (fa majeur) */
+  /* 🎢 Sortie au parc : fête foraine, entraînant (fa majeur) */
   denain: {
     tempo: 138, lead: 'square', volLead: 0.05,
     melodie: [
@@ -73,7 +73,7 @@ PB.MUSIQUES = {
     ],
     batterie: 'k . h s . h k .'
   },
-  /* 🐠 Nausicaá : doux, comme des vagues (sol majeur) */
+  /* 🐠 Sortie à la mer : doux, comme des vagues (sol majeur) */
   nausicaa: {
     tempo: 108, lead: 'triangle', volLead: 0.09,
     melodie: [

@@ -6,7 +6,7 @@ window.PB = window.PB || {};
 /* Dialogue de l'introduction (qui parle, ce qu'il dit) */
 PB.INTRO = [
   { qui: 'Fiston', texte: "Papa ! On va où aujourd'hui ?" },
-  { qui: 'Papa', texte: "On part en balade, Fiston ! Little Cabana, le Chapelier Fou, Kiabi Village, Denain Évasion, l'île de Tortuga et Nausicaá !" },
+  { qui: 'Papa', texte: "On part en balade, Fiston ! Little Cabana, le Chapelier Fou, le magasin, le parc, l'île de Tortuga et la mer !" },
   { qui: 'Fiston', texte: 'Ouiii ! Je prends mes doudous !' },
   { qui: 'Papa', texte: 'Attention, il paraît qu\'il y a des ballons et des glaces partout sur la route…' },
   { qui: 'Fiston', texte: 'Pas grave, on va tout sauter ! En voiture !' }
@@ -29,16 +29,16 @@ PB.ETAPES = [
     { qui: 'Papa', texte: 'Et attention aux magiciens et aux éclairs ⚡ : ça pique !' },
     { qui: 'Fiston', texte: 'Heureusement, un lapin 🐰 va nous aider avec ses carottes 🥕 !' }
   ] },
-  { id: 'kiabi', nom: 'Kiabi Village', ville: "Villeneuve-d'Ascq", emoji: '🧸', dialogue: [
+  { id: 'kiabi', nom: 'Sortie au magasin', ville: 'Le village des enfants', emoji: '🧸', dialogue: [
     { qui: 'Fiston', texte: 'Et maintenant, on va où ?' },
-    { qui: 'Papa', texte: "À Kiabi Village ! Il y a une fabrique de cookies, Pâques, Noël…" },
+    { qui: 'Papa', texte: "Au magasin ! Au fond, il y a un village pour les enfants : une fabrique de cookies, Pâques, Noël…" },
     { qui: 'Papa', texte: "… et on va découvrir le nouveau monde d'Harry Potter !" },
     { qui: 'Fiston', texte: 'Trop bien ! Je vais devenir un vrai sorcier !' },
     { qui: 'Papa', texte: 'Méfie-toi des serpents 🐍 : saute par-dessus !' },
     { qui: 'Fiston', texte: 'Ou je ramasse une baguette magique 🪄 et je leur lance des sorts !' }
   ] },
-  { id: 'denain', nom: 'Denain Évasion', ville: 'Denain', emoji: '🎢', dialogue: [
-    { qui: 'Papa', texte: "Et pour finir : Denain Évasion, un vrai parc d'attractions !" },
+  { id: 'denain', nom: 'Sortie au parc', ville: "Parc d'attractions", emoji: '🎢', dialogue: [
+    { qui: 'Papa', texte: "Et maintenant : sortie au parc, un vrai parc d'attractions !" },
     { qui: 'Fiston', texte: 'Le Galion, la grande roue, les tasses qui tournent… et la tour qui tombe !' },
     { qui: 'Papa', texte: 'Tonton Martial, Tatie Lili et Arthur sont cachés dans le parc : trouve-les !' },
     { qui: 'Papa', texte: 'Attention aux canards 🦆, aux tasses folles, aux mouettes et à la barbe à papa qui tombe !' },
@@ -52,8 +52,8 @@ PB.ETAPES = [
     { qui: 'Papa', texte: 'Attention aux crabes 🦀, aux boulets de canon, aux perroquets 🦜 et aux noix de coco 🥥 !' },
     { qui: 'Fiston', texte: 'Le doudou doré est caché tout en haut du mât du bateau pirate, je vais le trouver !' }
   ] },
-  { id: 'nausicaa', nom: 'Nausicaá', ville: 'Boulogne-sur-Mer', emoji: '🐠', dialogue: [
-    { qui: 'Papa', texte: 'Direction Boulogne-sur-Mer : on va à Nausicaá, le grand aquarium !' },
+  { id: 'nausicaa', nom: 'Sortie à la mer', ville: 'Le grand aquarium', emoji: '🐠', dialogue: [
+    { qui: 'Papa', texte: 'Sortie à la mer ! On va visiter le grand aquarium au bord de la plage !' },
     { qui: 'Fiston', texte: 'Le tunnel sous l\'eau, la raie manta, les manchots et les otaries !' },
     { qui: 'Papa', texte: "Cette fois, on va même plonger ! Avant chaque bassin, ramasse le matériel de plongée 🤿" },
     { qui: 'Papa', texte: "Sans masque ni bouteille, on manque d'air sous l'eau et on perd des ❤️ !" },
@@ -133,12 +133,12 @@ PB.CARTES = [
     indice: 'Saute sur les souches du terrier du lapin !' },
   { id: 'gaby', nom: 'Mamie Gaby', etape: 'chapelier', geo: 'adulte', desc: 'Les meilleurs bisous du monde 😘',
     indice: 'Grimpe sur la cabane du bateau pirate !' },
-  /* 🧸 Kiabi Village */
+  /* 🧸 Sortie au magasin */
   { id: 'marieange', nom: 'Mamie Marie-Ange', etape: 'kiabi', geo: 'adulte', desc: 'Experte en gâteaux et en cookies 🍪',
     indice: 'Saute sur le four de la fabrique de cookies !' },
   { id: 'noel', nom: 'Papy Noël', etape: 'kiabi', geo: 'adulte', desc: 'Il adore les fêtes et les cadeaux 🎁',
     indice: 'Saute sur les cadeaux du décor de Noël !' },
-  /* 🎢 Denain Évasion */
+  /* 🎢 Sortie au parc */
   { id: 'martial', nom: 'Tonton Martial', etape: 'denain', geo: 'adulte', desc: 'Supporter n°1 du RC Lens : « Allez Lens ! » 🔴🟡',
     indice: 'Grimpe sur le toit du tracteur de la ferme !' },
   { id: 'lili', nom: 'Tatie Lili', etape: 'denain', geo: 'adulte', desc: 'Toujours en baskets : la plus sportive de la famille ! 👟',
@@ -151,11 +151,11 @@ PB.CARTES = [
 PB.TUTO = [
   ['👆', "Touche l'écran pour <b>sauter</b>. Reste appuyé pour sauter <b>plus haut</b>."],
   ['🧸', 'Ramasse les <b>doudous</b>. Un <b>doudou doré</b> est caché dans chaque étape !'],
-  ['⚠️', 'Quand un piège approche, un <b>petit cercle rouge</b> et un ⚠️ apparaissent : il fait <b>perdre un ❤️</b> : glaces 🍦 et ballons 🎈 à Little Cabana, magiciens 🧙 et éclairs ⚡ au Chapelier Fou, serpents 🐍 à Kiabi Village, canards 🦆, mouettes et barbe à papa à Denain Évasion, crabes 🦀, boulets et perroquets 🦜 à Tortuga, requins 🦈 et méduses à Nausicaá. Saute par-dessus !'],
+  ['⚠️', 'Quand un piège approche, un <b>petit cercle rouge</b> et un ⚠️ apparaissent : il fait <b>perdre un ❤️</b> : glaces 🍦 et ballons 🎈 à Little Cabana, magiciens 🧙 et éclairs ⚡ au Chapelier Fou, serpents 🐍 au magasin, canards 🦆, mouettes et barbe à papa au parc, crabes 🦀, boulets et perroquets 🦜 à Tortuga, requins 🦈 et méduses à la mer. Saute par-dessus !'],
   ['⬇', 'Appuie sur le bouton ⬇ (ou flèche du bas) pour <b>te baisser</b> : sous les ballons volants et sous les <b>panneaux qui pendent</b> !'],
   ['🧗', 'Devant un <b>mur d\'escalade</b>, reste <b>appuyé</b> pour grimper. Un bloc trop haut ? Le <b>trampoline</b> devant te fait rebondir par-dessus : BOING !'],
-  ['🤿', 'À Nausicaá, ramasse le <b>matériel de plongée</b> avant chaque bassin. Sous l\'eau, touche l\'écran pour <b>nager</b>. Sans masque, tu manques d\'air et tu perds des ❤️ !'],
-  ['🐟', 'Dans le tunnel de Nausicaá, une <b>petite porte BONUS</b> mène au <b>bassin secret</b> : l\'écran défile tout seul, nage dans les <b>passages entre les algues</b> 🌿, attrape un max de doudous et évite les <b>piranhas</b> ! Au bout, tu reprends le niveau juste après la porte.'],
+  ['🤿', 'À la mer, ramasse le <b>matériel de plongée</b> avant chaque bassin. Sous l\'eau, touche l\'écran pour <b>nager</b>. Sans masque, tu manques d\'air et tu perds des ❤️ !'],
+  ['🐟', 'Dans le tunnel de l\'aquarium, une <b>petite porte BONUS</b> mène au <b>bassin secret</b> : l\'écran défile tout seul, nage dans les <b>passages entre les algues</b> 🌿, attrape un max de doudous et évite les <b>piranhas</b> ! Au bout, tu reprends le niveau juste après la porte.'],
   ['🏂', 'Niveau 2 · Noël : ramasse le <b>snowboard</b> avant la piste pour filer à toute vitesse. Saute sur les <b>tremplins</b> et appuie sur <b>⬇ en l\'air</b> pour une figure !'],
   ['🧹', 'Niveau 2 · Halloween : prends le <b>balai de sorcière</b> avant chaque ravin, puis <b>touche l\'écran pour voler</b>. Évite les chauves-souris et les ronces au fond ! La <b>lanterne</b> 🏮 éclaire le couloir noir.'],
   ['🍫', 'Niveau 2 · Pâques : trouve les <b>10 œufs cachés</b> 🥚, et devant un <b>œuf géant en chocolat</b>, <b>tape vite</b> pour le casser : surprise !'],
@@ -164,7 +164,7 @@ PB.TUTO = [
   ['🎯', 'Quand le <b>bouton jaune</b> apparaît, touche-le (ou touche X / →) pour <b>lancer</b> ton objet : le piège fait POUF ! 🥖 ✈️ 🥕 🪄'],
   ['❤️', 'Les <b>cœurs</b> sont rares : ramasse-les, ils te redonnent une <b>vie</b> !'],
   ['🃏', 'Des <b>personnages</b> sont cachés en hauteur dans chaque étape : touche-les pour gagner leur <b>carte</b> ! Pas trouvé ? Recommence autant de fois que tu veux.'],
-  ['🐰', 'Au Chapelier Fou, un <b>lapin</b> te donne des carottes. À Kiabi Village, une <b>baguette magique</b> te redonne un ❤️. À Denain Évasion, tire avec le <b>ballon sang et or</b> ⚽ !'],
+  ['🐰', 'Au Chapelier Fou, un <b>lapin</b> te donne des carottes. Au magasin, une <b>baguette magique</b> te redonne un ❤️. Au parc, tire avec le <b>ballon sang et or</b> ⚽ !'],
   ['🐷', 'Tes doudous vont dans la <b>tirelire</b>. Quand tu as trouvé la carte d\'un personnage, dépense tes doudous pour <b>jouer avec lui</b> : chacun a un <b>pouvoir</b> !'],
   ['🎩', 'Au Chapelier Fou, réponds aux <b>énigmes</b> devant les portes pour gagner des points.']
 ];
