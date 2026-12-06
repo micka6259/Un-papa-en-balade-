@@ -1,6 +1,7 @@
 # 🚗 Papa en balade – Les après-midi de jeux
 
 Petit jeu de course et de saut en pixel art, dans le navigateur (téléphone en paysage, tablette, ordinateur).
+*Version actuelle : 26 (Niveau 3 avec les sports urbains 🛹 et le golf ⛳).*
 Papa et Fiston partent de leur maison de Lille et traversent les lieux de jeux de la région.
 
 Niveau 1 « Les après-midi de jeux », 6 étapes :
