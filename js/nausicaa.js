@@ -184,7 +184,7 @@ Object.assign(PB.decors, {
     for (let k = 0; k < 7; k++) this.poisson(x + 208 + (k * 23) % 54, sol - 96 + k * 13, '#bfe3f2', -1);
     c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.beginPath(); c.arc(x + 235, sol - 70, 12, 0, Math.PI * 2); c.stroke();
     this.poisson(x + 229, sol - 72, '#ffffff', -1);
-    this.texte('AQUARIUM', x + 235, sol - 46, 7, '#ffffff');
+    this.factice('AQUARIUM', x + 235, sol - 46, 7, '#ffffff');
     R(x + 40, sol - 40, 90, 40, '#7fb9d6'); R(x + 40, sol - 42, 90, 3, '#16406e');   /* entrée */
     R(x + 84, sol - 40, 2, 40, '#16406e');
     for (let k = 0; k < 6; k++) R(x - 40 + k * 14, sol - 6 - Math.abs(Math.sin(t * 2 + k)) * 2, 8, 4, '#2f8fd8');   /* vaguelettes du parvis */
@@ -193,12 +193,12 @@ Object.assign(PB.decors, {
   hallRivages(x, sol, t) {
     const R = this.R.bind(this);
     R(x + 20, sol - 116, 300, 70, '#e6ebf1');
-    this.texte('BIENVENUE', x + 170, sol - 98, 12, '#c2cad3');
-    this.texte('SOUS LA MER', x + 170, sol - 72, 12, '#c2cad3');
+    this.factice('BIENVENUE', x + 170, sol - 98, 12, '#c2cad3');
+    this.factice('SOUS LA MER', x + 170, sol - 72, 12, '#c2cad3');
     R(x + 330, sol - 110, 30, 110, '#16406e');
     for (let k = 0; k < 6; k++) this.poisson(x + 334 + (k * 9) % 20, sol - 100 + k * 16, '#bfe3f2', -1);
     R(x + 380, sol - 70, 44, 30, '#1d2433'); R(x + 383, sol - 67, 38, 24, '#2f6fd8');   /* écran */
-    this.texte('MER', x + 402, sol - 55, 6, '#ffffff');
+    this.factice('MER', x + 402, sol - 55, 6, '#ffffff');
   },
   raieManta(x, sol, t) {
     const R = this.R.bind(this), c = this.c, mx = x + Math.sin(t * 0.4) * 60, my = 44 + Math.sin(t * 0.8) * 6, a = Math.sin(t * 2) * 4;

@@ -14,6 +14,25 @@ PB.decors = {
     c.fillStyle = col; c.fillText(t, Math.round(x), Math.round(y));
   },
 
+  /* Inscription FACTICE : des petites lettres en pixels qui ressemblent à de
+     l'écriture mais ne veulent rien dire (pas de vrais noms de lieux).
+     t sert seulement à choisir la longueur des mots (les espaces restent). */
+  factice(t, x, y, taille, col, align) {
+    const R = this.R.bind(this), u = Math.max(1, Math.round(taille / 5));
+    const larg = t.length * taille, x0 = Math.round(align === 'left' ? x : x - larg / 2), y0 = Math.round(y - taille / 2);
+    const hauteur = Math.max(3, Math.round(taille * 0.8));
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] === ' ' || t[i] === '·') continue;
+      const lx = x0 + Math.round(i * taille), lw = Math.max(2, Math.round(taille * 0.7));
+      let h = (t.charCodeAt(i) * 37 + i * 101 + t.length * 13) % 997;
+      R(lx, y0, u, hauteur, col);                                 /* le trait de gauche, toujours */
+      if (h & 1) R(lx + lw - u, y0, u, hauteur, col);              /* trait de droite */
+      if (h & 2) R(lx, y0, lw, u, col);                            /* barre du haut */
+      if (h & 4) R(lx, y0 + Math.round(hauteur / 2) - u + 1, lw, u, col);   /* barre du milieu */
+      if (h & 8 || !(h & 3)) R(lx, y0 + hauteur - u, lw, u, col);  /* barre du bas */
+    }
+  },
+
   /* Ciel : du jour (prog 0) au soir (prog 1) */
   ciel(c, W, H, prog) {
     this.c = c;
@@ -569,8 +588,8 @@ PB.decors = {
     for (let k = 0; k < 196; k += 28) R(x + 62 + k, sol - 28, 2, 28, '#4a5568');
     /* enseigne aux lettres multicolores */
     R(x + 90, sol - 46, 140, 14, '#ffffff');
-    const lettres = 'LE MAGASIN', cols = ['#3a3d46', '#e8423f', '#ffb347', '#3fae8f', '#5aa9ff', '#b388ff'];
-    for (let i = 0; i < lettres.length; i++) this.texte(lettres[i], x + 117 + i * 9.6, sol - 39, 6, i < 2 ? '#3a3d46' : cols[i % 6]);
+    const lettres = 'ABCDE FGHIJKL', cols = ['#3a3d46', '#e8423f', '#ffb347', '#3fae8f', '#5aa9ff', '#b388ff'];
+    for (let i = 0; i < lettres.length; i++) this.factice(lettres[i], x + 102 + i * 9.6, sol - 39, 6, i < 5 ? '#3a3d46' : cols[i % 6]);
   },
 
   pictos(x, sol, t) {
@@ -764,7 +783,7 @@ PB.decors = {
       R(cx - 8, sol - 6, 38, 6, ['#ffd23f', '#ff8a3c', '#3fa7ff'][(cx / 10 | 0) % 3]);
     }
     R(x + 320, sol - 100, 70, 18, '#ffffff');
-    this.texte('CANTINE', x + 355, sol - 91, 6, '#3a3d46');
+    this.factice('CANTINE', x + 355, sol - 91, 6, '#3a3d46');
     for (let k = 0; k < 3; k++) { R(x + 100 + k * 26, sol - 14, 20, 14, '#ff8a3c'); R(x + 100 + k * 26, sol - 18, 20, 4, '#ffa866'); }
   },
 
@@ -772,7 +791,7 @@ PB.decors = {
     const R = this.R.bind(this);
     R(x + 60, sol - 120, 150, 18, '#f1e4cf');
     R(x + 60, sol - 120, 150, 18, 'rgba(201,141,78,0.6)');
-    this.texte('HYGIÈNE · SOIN', x + 135, sol - 111, 6, '#ffffff');
+    this.factice('HYGIÈNE · SOIN', x + 135, sol - 111, 6, '#ffffff');
     R(x + 230, sol - 100, 70, 100, '#f2d9c2');
     for (let k = 0; k < 5; k++) for (let j = 0; j < 6; j++) R(x + 236 + j * 10, sol - 94 + k * 18, 7, 10, ['#ff9ad5', '#b388ff', '#ffffff', '#ff6b8b'][(j + k) % 4]);
     /* maisonnette au toit rouge */
@@ -784,7 +803,7 @@ PB.decors = {
   fabriqueCookies(x, sol, t) {
     const R = this.R.bind(this), c = this.c;
     R(x + 20, sol - 128, 200, 20, '#8a5a32');
-    this.texte('FABRIQUE DE COOKIES', x + 120, sol - 118, 7, '#ffe6b0');
+    this.factice('FABRIQUE DE COOKIES', x + 120, sol - 118, 7, '#ffe6b0');
     /* grand four */
     R(x + 30, sol - 100, 90, 100, '#c0563a'); R(x + 30, sol - 100, 90, 4, '#a8462e');
     c.fillStyle = '#ffb347'; c.beginPath(); c.arc(x + 75, sol - 50, 24, Math.PI, 0); c.fill(); R(x + 51, sol - 50, 48, 20, '#ffb347');
@@ -801,7 +820,7 @@ PB.decors = {
 
   paques(x, sol, t) {
     const R = this.R.bind(this), c = this.c;
-    this.texte('JOYEUSES PÂQUES !', x + 160, 30, 8, '#ff7eb6');
+    this.factice('JOYEUSES PÂQUES !', x + 160, 30, 8, '#ff7eb6');
     /* collines et fleurs */
     c.fillStyle = '#a6e6b8'; c.beginPath(); c.arc(x + 100, sol + 40, 120, Math.PI, 0); c.fill();
     c.fillStyle = '#8fdca5'; c.beginPath(); c.arc(x + 420, sol + 60, 160, Math.PI, 0); c.fill();
@@ -819,7 +838,7 @@ PB.decors = {
 
   noel(x, sol, t) {
     const R = this.R.bind(this), c = this.c;
-    this.texte('JOYEUX NOËL !', x + 200, 26, 9, '#ffe066');
+    this.factice('JOYEUX NOËL !', x + 200, 26, 9, '#ffe066');
     /* guirlande lumineuse */
     for (let k = 0; k < 60; k++) { const gx = x + k * 14, gy = 40 + Math.sin(k * 0.6) * 5; R(gx, gy, 2, 2, ['#ff5a5a', '#ffe066', '#7bd389', '#5aa9ff'][(k + Math.floor(t * 3)) % 4]); }
     /* grand sapin */

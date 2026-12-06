@@ -37,11 +37,11 @@ Object.assign(PB.decors, {
       R(kx + 8, sol - 28, 26, 12, '#8fd0f5'); R(kx + 8, sol - 30, 26, 3, '#3a7fd5');
       R(kx + 46, sol - 26, 24, 26, '#1d2026');
     }
-    this.texte('BILLETS', x - 29, sol - 22, 4, '#ffffff');
+    this.factice('BILLETS', x - 29, sol - 22, 4, '#ffffff');
     R(x + 40, sol - 96, 8, 96, '#e8742c'); R(x + 192, sol - 96, 8, 96, '#e8742c');    /* piliers */
     R(x + 30, sol - 108, 180, 34, '#ffffff'); R(x + 30, sol - 108, 180, 3, '#3a7fd5'); R(x + 30, sol - 77, 180, 3, '#3a7fd5');
-    this.texte('Le grand', x + 120, sol - 99, 10, '#ff7a1a');
-    this.enseigne('PARC', x + 120, sol - 84, 9, '#2fa6d8');
+    this.factice('Le grand', x + 120, sol - 99, 10, '#ff7a1a');
+    this.factice('PARC', x + 120, sol - 84, 9, '#2fa6d8');
     R(x + 160, sol - 118, 3, 3, '#ffd23f'); R(x + 159, sol - 117, 5, 1, '#ffd23f'); R(x + 161, sol - 120, 1, 7, '#ffd23f');
     const cols = ['#e8423f', '#ffd23f', '#2fa6d8', '#7bd389'];
     for (let k = 0; k < 9; k++) {                        /* fanions */
@@ -74,7 +74,7 @@ Object.assign(PB.decors, {
       R(px - 14, py + 2, 28, 2, '#7bd389');
       R(px + 10, py - 2 + (Math.floor(t * 20) % 2) * 6, 2, 5, '#e8423f');
     }
-    this.texte('LES PETITES POUSSES', x + 100, sol - 116, 5, '#ff7a1a');
+    this.factice('LES PETITES POUSSES', x + 100, sol - 116, 5, '#ff7a1a');
   },
 
   canardsDecor(x, sol, t) {
@@ -83,7 +83,7 @@ Object.assign(PB.decors, {
     for (let k = 0; k < 220; k += 10) R(x + 30 + ((k + t * 12) % 220), sol - 8, 6, 2, '#8fd0f5');
     R(x + 30, sol - 26, 2, 26, '#2b2e35'); R(x + 248, sol - 26, 2, 26, '#2b2e35');
     R(x + 30, sol - 26, 220, 1, '#2b2e35'); R(x + 30, sol - 16, 220, 1, '#2b2e35');
-    this.texte('LES CANARDS', x + 140, sol - 40, 5, '#ffb000');
+    this.factice('LES CANARDS', x + 140, sol - 40, 5, '#ffb000');
   },
 
   tasses(x, sol, t) {
@@ -101,8 +101,8 @@ Object.assign(PB.decors, {
     R(tx + 20, sol - 40, 12, 3, '#1fa8a0'); R(tx + 30, sol - 46, 3, 8, '#1fa8a0');
     R(tx - 28, sol - 46, 8, 3, '#1fa8a0'); R(tx - 28, sol - 46, 3, 20, '#1fa8a0'); R(tx - 28, sol - 28, 8, 3, '#1fa8a0');
     R(tx - 4, sol - 8, 8, 8, '#c95fa8');
-    this.texte('LES TASSES', x + 210, sol - 108, 6, '#e8423f');
-    this.enseigne('ENCHANTÉES', x + 210, sol - 97, 6, '#e8423f');
+    this.factice('LES TASSES', x + 210, sol - 108, 6, '#e8423f');
+    this.factice('ENCHANTÉES', x + 210, sol - 97, 6, '#e8423f');
   },
 
   ferme(x, sol, t) {
@@ -124,8 +124,8 @@ Object.assign(PB.decors, {
     R(x + 300, sol - 18, 18, 10, '#ffffff'); R(x + 304, sol - 18, 5, 5, '#222'); R(x + 314, sol - 14, 3, 3, '#222');
     R(x + 316, sol - 22, 7, 7, '#ffffff'); R(x + 321, sol - 18, 3, 3, '#f2a7b8'); R(x + 320, sol - 21, 1, 1, '#222');
     R(x + 301, sol - 8, 2, 8, '#ffffff'); R(x + 313, sol - 8, 2, 8, '#ffffff');
-    this.texte('LA PETITE', x + 75, sol - 140, 6, '#3f8f4f');
-    this.texte('FERME', x + 75, sol - 131, 5, '#3f8f4f');
+    this.factice('LA PETITE', x + 75, sol - 140, 6, '#3f8f4f');
+    this.factice('FERME', x + 75, sol - 131, 5, '#3f8f4f');
   },
 
   grandeRoue(x, sol, t) {
@@ -166,7 +166,7 @@ Object.assign(PB.decors, {
     c.beginPath(); c.moveTo(x + 20, sol); c.lineTo(px, py); c.lineTo(x + 200, sol); c.stroke();
     c.lineWidth = 3; c.beginPath(); c.moveTo(x + 52, sol - 44); c.lineTo(x + 168, sol - 44); c.stroke();
     R(x + 50, sol - 64, 120, 16, '#e8742c'); R(x + 52, sol - 62, 116, 12, '#ffd23f');
-    this.texte('LE GALION', x + 110, sol - 56, 5, '#8a3a1a');
+    this.factice('LE GALION', x + 110, sol - 56, 5, '#8a3a1a');
     /* tête de pirate tout en haut */
     R(px - 6, py - 12, 12, 10, '#f0c39a'); R(px - 9, py - 17, 18, 6, '#6b3f22'); R(px - 4, py - 4, 8, 3, '#8a5a32');
     /* le bateau qui se balance */
@@ -191,8 +191,8 @@ Object.assign(PB.decors, {
     c.save(); c.translate(bx, by); c.rotate(a);
     c.fillStyle = '#c9ced6'; c.fillRect(-16, -6, 32, 10); c.fillStyle = '#8a5a32'; c.fillRect(-18, -8, 4, 4); c.fillRect(14, -8, 4, 4);
     c.restore();
-    this.texte('LE MINI', x + 50, sol - 104, 5, '#e8423f');
-    this.texte('BATEAU PIRATE', x + 50, sol - 96, 5, '#e8423f');
+    this.factice('LE MINI', x + 50, sol - 104, 5, '#e8423f');
+    this.factice('BATEAU PIRATE', x + 50, sol - 96, 5, '#e8423f');
   },
 
   asPilotage(x, sol, t) {
@@ -212,7 +212,7 @@ Object.assign(PB.decors, {
       }]);
     }
     devant.sort((p, q) => p[0] - q[0]).forEach(p => p[1]());
-    this.texte('LES AS DU PILOTAGE', x + 100, sol - 112, 5, '#e8423f');
+    this.factice('LES AS DU PILOTAGE', x + 100, sol - 112, 5, '#e8423f');
   },
 
   kiosques(x, sol, t) {
@@ -220,7 +220,7 @@ Object.assign(PB.decors, {
     R(x + 140, sol - 40, 120, 40, '#2b2e35'); R(x + 140, sol - 42, 120, 3, '#9aa0aa');
     R(x + 148, sol - 32, 48, 14, '#8fd0f5'); R(x + 206, sol - 32, 48, 14, '#8fd0f5');
     R(x + 146, sol - 50, 108, 10, '#ff7a1a');
-    this.enseigne('LES DÉLICES SALÉS', x + 200, sol - 44, 4, '#ffffff');
+    this.factice('LES DÉLICES SALÉS', x + 200, sol - 44, 4, '#ffffff');
     R(x + 280, sol - 22, 14, 22, '#e3c26b'); for (let k = 0; k < 22; k += 5) R(x + 280, sol - 22 + k, 14, 1, '#c9a24c');
   },
 
@@ -236,7 +236,7 @@ Object.assign(PB.decors, {
       if (k === 0) { R(wx, wy, 16, 10, '#1f8a4a'); R(wx + 10, wy - 8, 4, 8, '#2b2e35'); R(wx + 1, wy - 5, 7, 5, '#1f8a4a'); R(wx + 14, wy + 3, 3, 3, '#ffe066'); }
       else { R(wx, wy + 2, 16, 8, '#1f6a3a'); R(wx + 3, wy - 2, 3, 4, '#f0c39a'); R(wx + 9, wy - 2, 3, 4, '#f0c39a'); }
     }
-    this.texte('LE TRAIN DE LA MINE', x + 160, sol - 108, 5, '#e8742c');
+    this.factice('LE TRAIN DE LA MINE', x + 160, sol - 108, 5, '#e8742c');
   },
 
   dropTour(x, sol, t) {
