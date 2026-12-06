@@ -256,6 +256,13 @@ PB.jeu = {
 
   dansTrou(P, x) { return P.trous.some(k => x > k.x + 3 && x < k.x + k.w - 3); },
 
+  /* points d'accroche pour les étapes suivantes (Niveau 2, js/fetes.js) */
+  allure(P) { return 1; },              /* vitesse multipliée (snowboard…) */
+  vole(P) { return false; },            /* en l'air sur le balai de sorcière ? */
+  avantPhysique(P, dt) { return false; },
+  apresPhysique(P, dt) { return false; },
+  bonusSpecial(P, b) { return false; },
+
   /* pentes : escalator et rampe qui montent, toboggan qui descend.
      pente(pl) = est-ce une pente ?   pente(pl, x) = hauteur du sol à x */
   pente(pl, x) {
@@ -383,14 +390,15 @@ PB.jeu = {
       pl.yAct = pl.y + Math.sin(P.t * 1.6 + pl.x) * pl.bouge;
       if (p.sur === pl && p.auSol) p.y += pl.yAct - avant;
     }
-    const eau = this.dansEau(P, p.x);
-    if (!p.tombe && !p.grimpe) p.x += P.diff.vitesse * perso.vitesse * (eau ? C.EAU_VITESSE : 1) * dt;
+    if (this.avantPhysique(P, dt)) { PB.ui.hud(P, false); return; }
+    const eau = this.dansEau(P, p.x), nage = eau || this.vole(P);
+    if (!p.tombe && !p.grimpe) p.x += P.diff.vitesse * perso.vitesse * (eau ? C.EAU_VITESSE : this.allure(P)) * dt;
     this.faces(P);
     const hw = perso.larg / 2;
     if (!this.grimper(P, dt)) {
 
     /* sous l'eau : chaque appui = un coup de nageoire vers le haut */
-    if (eau && E.sautPresse) {
+    if (nage && E.sautPresse) {
       E.sautPresse = false; p.vy = -C.NAGE; p.auSol = false; p.coupe = true; p.sauts = 1; p.buffer = 0;
       PB.audio.jouer('bulle'); this.particules(P, p.x, p.y - perso.haut, 3, ['#d8f3ff', '#ffffff']);
     }
@@ -409,11 +417,12 @@ PB.jeu = {
     }
     if (!E.saut && p.vy < -60 && !p.coupe) { p.vy *= 0.5; p.coupe = true; }
 
-    p.vy += C.GRAVITE * (eau ? 0.4 : 1) * dt;
-    if (eau) p.vy = Math.min(p.vy, 90);
+    p.vy += C.GRAVITE * (nage ? 0.4 : 1) * dt;
+    if (nage) p.vy = Math.min(p.vy, 90);
     const ancienY = p.y;
     p.y += p.vy * dt;
-    if (eau && p.y < C.EAU_HAUT + perso.haut) { p.y = C.EAU_HAUT + perso.haut; p.vy = Math.max(p.vy, 0); }
+    const plafondNage = (eau ? C.EAU_HAUT : 14) + perso.haut;
+    if (nage && p.y < plafondNage) { p.y = plafondNage; p.vy = Math.max(p.vy, 0); }
     const avaitSol = p.auSol;
     p.auSol = false;
     const surAvant = p.sur;
@@ -447,13 +456,14 @@ PB.jeu = {
     /* tombé dans un trou : -1 ❤️ et on repart juste après */
     if (p.y > C.SOL + 1 && this.dansTrou(P, p.x)) p.tombe = true;
     if (p.y > C.SOL + 34) {
-      const k = P.trous.find(k => p.x >= k.x - 6 && p.x <= k.x + k.w + 6);
+      const k = P.trous.concat(P.vols || []).find(k => p.x >= k.x - 6 && p.x <= k.x + k.w + 6);
       p.x = (k ? k.x + k.w : p.x) + 8; p.y = C.SOL; p.vy = 0; p.auSol = true; p.tombe = false;
       PB.audio.jouer('aie'); P.secousse = 0.25; P.combo = 0;
       if (p.inv <= 0) { P.coeurs--; p.inv = P.perso.invincible || 1.5; PB.ui.hud(P, true); if (P.coeurs <= 0) { this.terminer(false); return; } }
       else p.inv = Math.max(p.inv, 1);
     }
     if (this.respirer(P, dt, eau)) return;
+    if (this.apresPhysique(P, dt)) return;
     p.baisse = perso.baisser && E.bas && p.auSol;
 
     /* boîte du joueur (un peu plus petite que le dessin = plus juste) */
@@ -496,6 +506,7 @@ PB.jeu = {
       if (b.pris || Math.abs(b.x - p.x) > 20) continue;
       if (this.touche(moi, { x: b.x - 9, y: C.SOL - b.h - 10, w: 18, h: 20 })) {
         b.pris = true;
+        if (this.bonusSpecial(P, b)) { PB.ui.hud(P, true); continue; }
         if (b.type === 'coeur') {
           if (P.coeurs < P.coeursMax) { P.coeurs++; PB.ui.annonce('❤️ +1 vie !'); P.textes.push({ x: b.x, y: C.SOL - b.h - 16, txt: '+1 VIE', vie: 1.2, col: '#ff6b8b' }); }
           else PB.ui.annonce('❤️ Tes cœurs sont déjà pleins : +50 points !');

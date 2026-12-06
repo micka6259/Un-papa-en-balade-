@@ -11,6 +11,11 @@ Niveau 1 « Les après-midi de jeux », 6 étapes :
 - **L'île de Tortuga** (parc de jeux couvert) : coin des petits, grande structure en bois, **murs d'escalade** (reste appuyé pour grimper), **salle de trampolines** (le trampoline fait rebondir par-dessus les blocs trop hauts), bateau pirate et son toboggan, tour ronde, volcan rayé et café des hélicoptères. Pièges : crabes, boulets de canon, perroquets et noix de coco. Bonus : les balles de la piscine à balles 🔴.
 - **Nausicaá** (Boulogne-sur-Mer) : hall, tunnel sous l'eau, grand bassin, lagon sous la jungle, récif de corail, puis dehors les **manchots** et les **otaries**, et la salle du grand écran. **Passages sous l'eau** : ramasse le **matériel de plongée** 🤿 juste avant (sinon on manque d'air et on perd des ❤️) ; sous l'eau, chaque appui fait nager vers le haut. Ennemis : les **requins** 🦈 (et des méduses qui tombent). Bonus : le pistolet à bulles 🫧. Dans le tunnel, une **petite porte BONUS** ouvre le **bassin secret** 🐟 : un sous-niveau qui défile tout seul, où l'on nage entre les algues (si on reste coincé contre le bord : -1 ❤️) pour attraper un max de doudous sans se faire croquer par les **piranhas** ; au bout, on ressort juste après la porte.
 
+Niveau 2 « Les fêtes » 🎉, 3 étapes (onglet *Niveau 2* sur l'écran des étapes) :
+- **Noël enchanté** 🎄 : marché de Noël, atelier des jouets, forêt de sapins, **grande piste de snowboard** 🏂 (ramasse le snowboard avant la piste pour filer à toute vitesse ; sans lui on s'enfonce dans la neige ; saute sur les **tremplins** et appuie sur ⬇ en l'air pour une **figure**), lac gelé, étable des rennes et maison du Père Noël. Ennemis : les **lutins malveillants** (au sol, sur ressort, en traîneau volant) et les glaçons qui tombent. Bonus : les boules de neige ❄️.
+- **Halloween** 🎃 : jardin aux citrouilles, cimetière, **ravins à traverser sur le balai de sorcière** 🧹 (touche l'écran pour voler, évite les chauves-souris et les ronces), manoir hanté, **couloir tout noir** (la lanterne 🏮 éclaire plus loin), cuisine aux chaudrons, marais. Ennemis : citrouilles, squelettes, chauves-souris, araignées. Bonus : les bonbons 🍬.
+- **Pâques** 🐣 : prairie, potager, chocolaterie, champ de tulipes, camp des lapins, cloches. **Chasse aux 10 œufs cachés** 🥚 (dans l'herbe, sur les bottes de foin, les nids, les champignons) et **œufs géants en chocolat** 🍫 à casser en tapant vite (surprise : points, un cœur et des œufs à lancer). Ennemis : les **lapins rouges** et les œufs pourris.
+
 **Tirelire et personnages à débloquer :** les doudous ramassés vont dans la tirelire. Une fois sa carte trouvée, chaque personnage se débloque avec des doudous (enfants 300, adultes 500, papys et mamies 800) et a un pouvoir (voir `js/config.js`).
 
 ## Jouer
@@ -40,6 +45,8 @@ js/decors.js      dessin de la rue de Lille et de Little Cabana
 js/jeu.js         le moteur (physique, collisions, score)
 js/ui.js          les écrans et le HUD
 js/main.js        démarrage et commandes
+js/fetes.js       Niveau 2 : snowboard, balai, couloir noir, œufs (les actions spéciales)
+js/noel.js js/halloween.js js/paques.js   décors et ennemis du Niveau 2
 js/audio.js       sons créés par le code
 js/storage.js     sauvegarde du record
 ```

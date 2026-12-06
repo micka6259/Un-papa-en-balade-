@@ -18,7 +18,7 @@ Object.assign(PB.decors, {
   panneau(c, x, sol, etape, t) {
     this.c = c;
     const R = this.R.bind(this);
-    const col = { cabana: ['#ff6b8b', '#ffffff'], chapelier: ['#6a2bb8', '#ffe066'], kiabi: ['#2f6fb0', '#ffffff'], denain: ['#e8232b', '#ffd23f'], tortuga: ['#1d1f26', '#ffffff'] }[etape] || ['#ff6b8b', '#ffffff'];
+    const col = { cabana: ['#ff6b8b', '#ffffff'], chapelier: ['#6a2bb8', '#ffe066'], kiabi: ['#2f6fb0', '#ffffff'], denain: ['#e8232b', '#ffd23f'], tortuga: ['#1d1f26', '#ffffff'], noel: ['#c8102e', '#ffffff'], halloween: ['#ff7a1a', '#1d1f26'], paques: ['#ff7fbf', '#ffffff'] }[etape] || ['#ff6b8b', '#ffffff'];
     const bal = Math.round(Math.sin(t * 2 + x * 0.05));
     R(x - 5 + bal, 0, 1, sol - 40, '#5b5f68'); R(x + 4 + bal, 0, 1, sol - 40, '#5b5f68');
     R(x - 9 + bal, sol - 41, 18, 26, '#3a2440');

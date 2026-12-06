@@ -145,12 +145,21 @@ PB.ui = {
     this.montrer('cartes');
   },
 
-  allerNiveaux() {
+  /* monde = 1 (les balades) ou 2 (les fêtes : Noël, Halloween, Pâques) */
+  allerNiveaux(monde) {
     PB.musique.stop();
+    const derniere = PB.jeu.partie && PB.ETAPES.find(e => e.id === PB.jeu.partie.etape);
+    monde = monde || (derniere && derniere.monde) || this.monde || 1;
+    this.monde = monde;
     PB.jeu.etat = 'niveaux'; PB.jeu.partie = null;
+    document.querySelectorAll('[data-monde]').forEach(b => {
+      b.classList.toggle('actif', Number(b.dataset.monde) === monde);
+      b.onclick = () => { PB.audio.jouer('blip'); this.allerNiveaux(Number(b.dataset.monde)); };
+    });
     const liste = this.$('liste-etapes');
     liste.innerHTML = '';
     PB.ETAPES.forEach((e, i) => {
+      if ((e.monde || 1) !== monde) return;
       const r = PB.storage.record(e.id);
       e.dispo = true;   /* toutes les étapes sont ouvertes dès le début */
       const b = document.createElement('button');
@@ -230,7 +239,8 @@ PB.ui = {
     if (force || k.score !== score) { k.score = score; this.$('hud-score').textContent = score; }
     const coeurs = '❤️'.repeat(Math.max(0, P.coeurs)) + '🤍'.repeat(Math.max(0, P.coeursMax - P.coeurs));
     if (force || k.coeurs !== coeurs) { k.coeurs = coeurs; this.$('hud-coeurs').textContent = coeurs; }
-    const dd = '🧸 ' + P.nbDoudous + (P.dore ? ' ⭐' : '') + ' ' + P.metiers.filter(o => o.pris).map(o => PB.METIERS[o.m].emoji).join('');
+    const dd = '🧸 ' + P.nbDoudous + (P.dore ? ' ⭐' : '') + ' ' + P.metiers.filter(o => o.pris).map(o => PB.METIERS[o.m].emoji).join('') +
+      (P.oeufsCaches && P.oeufsCaches.length ? ' 🥚' + P.nbOeufs + '/' + P.oeufsCaches.length : '');
     if (force || k.dd !== dd) { k.dd = dd; this.$('hud-doudous').textContent = dd; }
     const pc = Math.min(100, Math.round(P.p.x / P.niv.fin * 100));
     if (force || k.pc !== pc) { k.pc = pc; this.$('hud-progres').style.width = pc + '%'; this.$('hud-auto').style.left = pc + '%'; }
@@ -257,8 +267,12 @@ PB.ui = {
     $('fin-dore').textContent = P.dore ? 'trouvé ⭐' : 'pas trouvé';
     $('fin-record').classList.toggle('cache', !P.record);
     $('ligne-enigmes').classList.toggle('cache', !P.enigmes.length);
+    const OE = P.oeufsCaches || [];
+    $('ligne-oeufs').classList.toggle('cache', !OE.length);
+    if (OE.length) $('fin-oeufs').textContent = '🥚 ' + P.nbOeufs + ' / ' + OE.length + (P.nbOeufs === OE.length ? ' — panier complet ! 🧺' : '');
     $('ligne-metiers').classList.toggle('cache', !P.metiers.length);
-    $('fin-metiers').textContent = P.nbMetiers + ' / ' + P.metiers.length + ' ' + P.metiers.filter(o => o.pris).map(o => PB.METIERS[o.m].emoji).join('');
+    $('fin-metiers').textContent = P.nbMetiers + ' / ' + P.metiers.length + ' ' + P.metiers.filter(o => o.pris).map(o => PB.METIERS[o.m].emoji).join('') +
+      (P.oeufsCaches && P.oeufsCaches.length ? ' 🥚' + P.nbOeufs + '/' + P.oeufsCaches.length : '');
     $('fin-enigmes').textContent = P.nbEnigmesOk + ' / ' + P.enigmes.length;
     /* cartes : combien on en a dans cette étape, et lesquelles sont nouvelles */
     const KS = P.cartes, nom = K => PB.CARTES.find(k => k.id === K.id).nom;
@@ -271,7 +285,9 @@ PB.ui = {
     const suivante = gagne && PB.ETAPES[i + 1];
     $('btn-suivant').classList.toggle('cache', !suivante);
     if (suivante) $('btn-suivant').textContent = 'Étape suivante : ' + suivante.nom + ' ▶';
-    if (gagne && !suivante) $('fin-sous').textContent = '🏆 Niveau 1 terminé ! Bravo Papa et Fiston !';
+    const monde = PB.ETAPES[i].monde || 1;
+    if (gagne && suivante && (suivante.monde || 1) !== monde) $('fin-sous').textContent = '🏆 Niveau 1 terminé ! Place au Niveau 2 : les fêtes 🎉';
+    if (gagne && !suivante) $('fin-sous').textContent = '🏆 Niveau 2 terminé ! Noël, Halloween et Pâques : bravo Papa et Fiston !';
     $('fin-astuce').textContent = !gagne ? 'Astuce : saute un peu avant l\'obstacle.' :
       (P.etoiles < 2 ? '⭐⭐ : ramasse au moins 70 % des doudous.' : (P.etoiles < 3 ? '⭐⭐⭐ : trouve aussi le doudou doré (vers la piscine à balles !).' : 'Parfait ! Essaie un niveau plus difficile.'));
     this.montrer('fin');

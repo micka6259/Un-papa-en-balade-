@@ -90,7 +90,10 @@ PB.decors = {
     const vx = (wx) => wx - camX;            // monde -> écran
     const ENTREE = 700;
     /* Dehors : ciel, sol et façade */
-    if (camX < ENTREE) {
+    if (camX < ENTREE && niv.dehors) {           /* dehors dessiné par l'étape (neige, nuit…) */
+      this[niv.dehors](c, camX, W, H, t, Math.min(W, vx(ENTREE)));
+      this[niv.facade](vx(360), SOL, t);
+    } else if (camX < ENTREE) {
       this.ciel(c, W, H, prog);
       this.nuages(c, W, camX * 0.3, 10);
       for (let i = 0; i < 12; i++) {
@@ -164,7 +167,7 @@ PB.decors = {
         if (pf) this.plafond(pf, a, b, camX, t);
       }
       this.fondus(c, niv, camX, W, H);
-      if (vx(ENTREE) > -20) R(vx(ENTREE), 0, 4, SOL, '#bfc3cc');
+      if (vx(ENTREE) > -20 && !niv.sansMur) R(vx(ENTREE), 0, 4, SOL, '#bfc3cc');
     }
     /* décors devant le mur */
     for (const d of niv.decors) {

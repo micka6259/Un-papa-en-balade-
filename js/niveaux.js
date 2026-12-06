@@ -531,11 +531,211 @@ PB.NIVEAUX.kiabi.bonus = [{ x: 250, h: 12, type: 'baguette' }, { x: 2100, h: 82,
 PB.NIVEAUX.denain.bonus = [{ x: 250, h: 12, type: 'foot' }];
 
 /* =========================================================
+   NIVEAU 2 · LES FÊTES 🎉 (actions spéciales : js/fetes.js)
+   ========================================================= */
+
+/* ---------- NOËL 🎄 : snowboard sur la piste (glisses) ---------- */
+PB.NIVEAUX.noel = {
+  nom: 'Noël enchanté',
+  fin: 6300,
+  facade: 'facadeNoel', dehors: 'dehorsNeige', plafond: false, sansMur: true,
+  zones: [
+    { de: 0, a: 700, id: 'dehors' },
+    { de: 700, a: 1400, id: 'marche', fond: '#16285a', bas: '#dfe8f2', sol: 'neige', motif: 'nuitNoel', plafond: 'guirlandes' },
+    { de: 1400, a: 2100, id: 'atelier', fond: '#b8743a', bas: '#7a3b22', sol: 'parquetNoel', motif: 'atelier', plafond: 'lattes' },
+    { de: 2100, a: 2800, id: 'foret', fond: '#9fc4ea', bas: '#e8f0f8', sol: 'neige', motif: 'sapins' },
+    { de: 2800, a: 3500, id: 'piste', fond: '#5aa0e0', bas: '#eef5fd', sol: 'piste', motif: 'montagne' },
+    { de: 3500, a: 4200, id: 'piste2', fond: '#5aa0e0', bas: '#eef5fd', sol: 'piste', motif: 'montagne' },
+    { de: 4200, a: 4900, id: 'lac', fond: '#16285a', bas: '#e8f0f8', sol: 'glaceLac', motif: 'lacGele' },
+    { de: 4900, a: 5600, id: 'rennes', fond: '#9fc4ea', bas: '#e8f0f8', sol: 'neige', motif: 'sapins' },
+    { de: 5600, a: 6900, id: 'maison', fond: '#16285a', bas: '#dfe8f2', sol: 'neige', motif: 'nuitNoel', plafond: 'guirlandes' }
+  ],
+  glisses: [{ x: 2860, w: 1280 }],         /* la grande descente en snowboard 🏂 */
+  plateformes: [
+    { x: 880, y: 118, w: 50, type: 'chalet' }, { x: 1120, y: 110, w: 50, type: 'chalet' }, { x: 1300, y: 126, w: 20, type: 'cadeaux' },
+    { x: 1500, y: 124, w: 50, type: 'etabli' }, { x: 1720, y: 120, w: 22, type: 'cadeaux' }, { x: 1760, y: 104, w: 22, type: 'cadeaux' }, { x: 1950, y: 120, w: 50, type: 'etabli' },
+    { x: 2200, y: 132, w: 40, type: 'congere' }, { x: 2460, y: 126, w: 46, type: 'congere' },
+    { x: 3000, y: 126, w: 60, type: 'tremplin' }, { x: 3300, y: 120, w: 60, type: 'tremplin' },
+    { x: 3620, y: 116, w: 70, type: 'tremplin' }, { x: 3950, y: 122, w: 60, type: 'tremplin' },
+    { x: 4400, y: 124, w: 20, type: 'cadeaux' },
+    { x: 5000, y: 116, w: 56, type: 'chalet' }, { x: 5200, y: 126, w: 20, type: 'cadeaux' },
+    { x: 5800, y: 124, w: 22, type: 'cadeaux' }
+  ],
+  obstacles: [
+    { t: 'cornet', x: 330, d: 1 }, { t: 'ballon', x: 500, d: 2 }, { t: 'ballonVol', x: 640, d: 3 },
+    { t: 'cornet', x: 790, d: 1 }, { t: 'ballon', x: 1010, d: 1 }, { t: 'glace', x: 1220, d: 2 }, { t: 'ballonVol', x: 1370, d: 2 },
+    { t: 'cornet', x: 1440, d: 1 }, { t: 'ballonVol', x: 1640, d: 1 }, { t: 'ballon', x: 1860, d: 2 }, { t: 'glace', x: 2050, d: 1 },
+    { t: 'cornet', x: 2310, d: 1 }, { t: 'glace', x: 2390, d: 3 }, { t: 'ballon', x: 2580, d: 1 }, { t: 'ballonVol', x: 2690, d: 2 },
+    /* sur la piste : les lutins attendent entre les tremplins (jamais là où on retombe) */
+    { t: 'cornet', x: 3245, d: 1 }, { t: 'ballonVol', x: 3555, d: 2 }, { t: 'cornet', x: 3885, d: 1 }, { t: 'ballon', x: 4230, d: 2 },
+    { t: 'cornet', x: 4340, d: 1 }, { t: 'ballon', x: 4500, d: 1 }, { t: 'ballonVol', x: 4630, d: 1 }, { t: 'glace', x: 4770, d: 2 },
+    { t: 'ballon', x: 5120, d: 1 }, { t: 'cornet', x: 5310, d: 1 }, { t: 'ballonVol', x: 5450, d: 2 }, { t: 'glace', x: 5560, d: 2 },
+    { t: 'cornet', x: 5720, d: 1 }, { t: 'ballon', x: 5900, d: 2 }, { t: 'glace', x: 6010, d: 1 }, { t: 'cornet', x: 6160, d: 2 }
+  ],
+  doudous: [].concat(
+    ligneDoudous(150, 4, 8), arcDoudous(330), ligneDoudous(560, 3, 8),
+    arcDoudous(790), ligneDoudous(890, 3, 40), arcDoudous(1010), ligneDoudous(1128, 3, 48), [{ x: 1310, h: 32 }],
+    arcDoudous(1440), ligneDoudous(1508, 3, 34), [{ x: 1730, h: 38 }, { x: 1770, h: 54 }, { x: 1790, h: 70 }], arcDoudous(1860), ligneDoudous(1958, 3, 38),
+    ligneDoudous(2205, 3, 26), arcDoudous(2310), ligneDoudous(2466, 3, 32), arcDoudous(2580),
+    [{ x: 2920, h: 8 }, { x: 2950, h: 8 }],
+    [{ x: 3090, h: 50 }, { x: 3110, h: 66 }, { x: 3130, h: 66 }, { x: 3150, h: 50 }], arcDoudous(3245),
+    [{ x: 3390, h: 56 }, { x: 3410, h: 72 }, { x: 3430, h: 72 }, { x: 3450, h: 56 }],
+    [{ x: 3720, h: 64 }, { x: 3770, h: 70 }], arcDoudous(3885),
+    [{ x: 4040, h: 52 }, { x: 4060, h: 68 }, { x: 4080, h: 52 }], arcDoudous(4230),
+    arcDoudous(4340), [{ x: 4410, h: 34 }], arcDoudous(4500), ligneDoudous(4700, 3, 8),
+    ligneDoudous(5006, 3, 44), arcDoudous(5120), [{ x: 5210, h: 32 }], arcDoudous(5310), ligneDoudous(5480, 2, 8),
+    arcDoudous(5720), [{ x: 5811, h: 34 }], arcDoudous(5900), arcDoudous(6160)
+  ),
+  dore: { x: 3745, h: 90 },     /* tout en haut du saut du grand tremplin : il faut le snowboard ! */
+  decors: [
+    { type: 'chaletMarche', x: 730 }, { type: 'sapinGeant', x: 1010 }, { type: 'boiteLettres', x: 1250 },
+    { type: 'atelierJouets', x: 1580 },
+    { type: 'bonhommeNeige', x: 2150 }, { type: 'bonhommeNeige', x: 2560 }, { type: 'cabaneSki', x: 2700 },
+    { type: 'bonhommeNeige', x: 4360 },
+    { type: 'etableRennes', x: 4930 }, { type: 'traineau', x: 5340 },
+    { type: 'maisonPereNoel', x: 6300 }
+  ],
+  cartes: [],
+  bonus: [{ x: 250, h: 12, type: 'neige' }, { x: 2830, h: 12, type: 'snowboard' }]
+};
+
+/* ---------- HALLOWEEN 🎃 : ravins à traverser en balai (vols), couloir noir ---------- */
+PB.NIVEAUX.halloween = {
+  nom: 'Halloween',
+  fin: 6300,
+  facade: 'facadeHalloween', dehors: 'dehorsNuit', plafond: false, sansMur: true,
+  zones: [
+    { de: 0, a: 700, id: 'dehors' },
+    { de: 700, a: 1400, id: 'jardin', fond: '#1a0f2e', bas: '#2a2033', sol: 'terre', motif: 'nuitLune' },
+    { de: 1400, a: 2100, id: 'cimetiere', fond: '#1a0f2e', bas: '#2a2033', sol: 'terre', motif: 'nuitLune' },
+    { de: 2100, a: 2800, id: 'ravin', fond: '#1a0f2e', bas: '#2a2033', sol: 'terre', motif: 'nuitLune' },
+    { de: 2800, a: 3500, id: 'hall', fond: '#3a1f48', bas: '#24160e', sol: 'parquetSombre', motif: 'manoir', plafond: 'toiles' },
+    { de: 3500, a: 4200, id: 'couloir', fond: '#2a1638', bas: '#24160e', sol: 'parquetSombre', motif: 'manoir', plafond: 'toiles', noir: true },
+    { de: 4200, a: 4900, id: 'cuisine', fond: '#3a1f48', bas: '#24160e', sol: 'parquetSombre', motif: 'manoir', plafond: 'toiles' },
+    { de: 4900, a: 5600, id: 'marais', fond: '#1a0f2e', bas: '#2a3020', sol: 'boue', motif: 'marais' },
+    { de: 5600, a: 6900, id: 'fete', fond: '#1a0f2e', bas: '#2a2033', sol: 'terre', motif: 'nuitLune' }
+  ],
+  vols: [{ x: 2230, w: 440 }, { x: 5020, w: 460 }],     /* ravins : il faut le balai 🧹 */
+  plateformes: [
+    { x: 900, y: 126, w: 28, type: 'potiron' }, { x: 1180, y: 120, w: 30, type: 'potiron' },
+    { x: 1500, y: 124, w: 22, type: 'tombe' }, { x: 1560, y: 112, w: 22, type: 'tombe' }, { x: 1800, y: 130, w: 40, type: 'cercueil' }, { x: 2000, y: 118, w: 22, type: 'tombe' },
+    { x: 2950, y: 110, w: 40, type: 'etagere' }, { x: 3140, y: 100, w: 40, type: 'etagere' }, { x: 3340, y: 130, w: 40, type: 'cercueil' },
+    { x: 4350, y: 112, w: 40, type: 'etagere' }, { x: 4600, y: 104, w: 40, type: 'etagere' },
+    { x: 5800, y: 124, w: 30, type: 'potiron' }, { x: 6000, y: 120, w: 22, type: 'tombe' }
+  ],
+  obstacles: [
+    { t: 'cornet', x: 330, d: 1 }, { t: 'ballon', x: 500, d: 2 }, { t: 'ballonVol', x: 640, d: 3 },
+    { t: 'cornet', x: 790, d: 1 }, { t: 'ballon', x: 1010, d: 1 }, { t: 'ballonVol', x: 1100, d: 2 }, { t: 'glace', x: 1300, d: 2 },
+    { t: 'cornet', x: 1440, d: 1 }, { t: 'ballon', x: 1680, d: 1 }, { t: 'glace', x: 1910, d: 2 }, { t: 'ballonVol', x: 2070, d: 1 },
+    /* chauves-souris dans le ravin, à différentes hauteurs (sol = hauteur de vol) */
+    { t: 'ballonVol', x: 2350, d: 1, sol: 112 }, { t: 'ballonVol', x: 2470, d: 1, sol: 150 }, { t: 'ballonVol', x: 2590, d: 2, sol: 72 },
+    { t: 'cornet', x: 2760, d: 1 },
+    { t: 'cornet', x: 2870, d: 1 }, { t: 'ballon', x: 3060, d: 1 }, { t: 'ballonVol', x: 3220, d: 2 }, { t: 'glace', x: 3300, d: 1 },
+    { t: 'cornet', x: 3600, d: 1 }, { t: 'ballonVol', x: 3780, d: 1 }, { t: 'ballon', x: 3950, d: 2 }, { t: 'cornet', x: 4120, d: 1 },
+    { t: 'ballon', x: 4270, d: 1 }, { t: 'cornet', x: 4480, d: 1 }, { t: 'glace', x: 4700, d: 2 }, { t: 'ballonVol', x: 4830, d: 1 },
+    { t: 'ballonVol', x: 5130, d: 1, sol: 92 }, { t: 'ballonVol', x: 5250, d: 1, sol: 145 }, { t: 'ballonVol', x: 5370, d: 2, sol: 62 }, { t: 'ballonVol', x: 5450, d: 3, sol: 118 },
+    { t: 'cornet', x: 5700, d: 1 }, { t: 'ballon', x: 5900, d: 1 }, { t: 'ballonVol', x: 6090, d: 2 }, { t: 'glace', x: 6210, d: 1 }
+  ],
+  doudous: [].concat(
+    ligneDoudous(150, 4, 8), arcDoudous(330), ligneDoudous(560, 3, 8),
+    arcDoudous(790), ligneDoudous(905, 2, 32), arcDoudous(1010), ligneDoudous(1186, 2, 38),
+    arcDoudous(1440), [{ x: 1510, h: 34 }, { x: 1570, h: 46 }], arcDoudous(1680), ligneDoudous(1810, 3, 28), [{ x: 2010, h: 40 }],
+    [{ x: 2290, h: 60 }, { x: 2320, h: 70 }, { x: 2400, h: 90 }, { x: 2420, h: 90 }, { x: 2470, h: 60 }, { x: 2530, h: 110 }, { x: 2600, h: 40 }, { x: 2640, h: 60 }],
+    arcDoudous(2760),
+    arcDoudous(2870), ligneDoudous(2958, 3, 48), arcDoudous(3060), ligneDoudous(3148, 3, 58), ligneDoudous(3348, 3, 28),
+    arcDoudous(3600), ligneDoudous(3680, 3, 8), arcDoudous(3950), ligneDoudous(4020, 3, 8), arcDoudous(4120),
+    arcDoudous(4270), ligneDoudous(4358, 3, 46), arcDoudous(4480), ligneDoudous(4608, 3, 54),
+    [{ x: 5070, h: 70 }, { x: 5100, h: 90 }, { x: 5180, h: 30 }, { x: 5200, h: 40 }, { x: 5300, h: 100 }, { x: 5330, h: 100 }, { x: 5410, h: 60 }, { x: 5460, h: 80 }],
+    arcDoudous(5700), ligneDoudous(5806, 2, 34), arcDoudous(5900), [{ x: 6010, h: 38 }], arcDoudous(6210)
+  ),
+  dore: { x: 2530, h: 122 },    /* tout en haut du ravin : il faut voler haut sur le balai ! */
+  decors: [
+    { type: 'citrouilleDecor', x: 760 }, { type: 'arbreMort', x: 980 }, { type: 'citrouilleDecor', x: 1250 }, { type: 'fantome', x: 1320 },
+    { type: 'portailCimetiere', x: 1450 }, { type: 'tombes', x: 1620 }, { type: 'fantome', x: 1760 }, { type: 'arbreMort', x: 1950 },
+    { type: 'arbreMort', x: 2150 }, { type: 'arbreMort', x: 2730 },
+    { type: 'bibliothequeHantee', x: 2830 }, { type: 'fantome', x: 3100 },
+    { type: 'fantome', x: 3720 },
+    { type: 'chaudron', x: 4300 }, { type: 'chaudron', x: 4530 }, { type: 'bibliothequeHantee', x: 4700 },
+    { type: 'arbreMort', x: 4940 }, { type: 'fantome', x: 5250 },
+    { type: 'citrouilleDecor', x: 5650 }, { type: 'fantome', x: 5950 }, { type: 'feteHalloween', x: 6300 }
+  ],
+  cartes: [],
+  bonus: [{ x: 250, h: 12, type: 'bonbons' }, { x: 2160, h: 12, type: 'balai' }, { x: 3530, h: 12, type: 'lanterne' }, { x: 4955, h: 12, type: 'balai' }]
+};
+
+/* ---------- PÂQUES 🐣 : œufs cachés (oeufsCaches) et œufs géants (geants) ---------- */
+PB.NIVEAUX.paques = {
+  nom: 'Pâques',
+  fin: 6300,
+  facade: 'facadePaques', dehors: 'dehorsPrintemps', plafond: false, sansMur: true,
+  zones: [
+    { de: 0, a: 700, id: 'dehors' },
+    { de: 700, a: 1400, id: 'prairie', fond: '#7cc4f2', bas: '#7cc46a', sol: 'herbe', motif: 'printemps' },
+    { de: 1400, a: 2100, id: 'potager', fond: '#7cc4f2', bas: '#7cc46a', sol: 'allee', motif: 'printemps' },
+    { de: 2100, a: 2800, id: 'oeuf', fond: '#7cc4f2', bas: '#7cc46a', sol: 'herbe', motif: 'printemps' },
+    { de: 2800, a: 3500, id: 'chocolaterie', fond: '#f5e6d0', bas: '#a8703c', sol: 'carrelageChoco', motif: 'chocolaterie', plafond: 'rubans' },
+    { de: 3500, a: 4200, id: 'tulipes', fond: '#7cc4f2', bas: '#5aa94a', sol: 'herbe', motif: 'tulipes' },
+    { de: 4200, a: 4900, id: 'lapins', fond: '#7cc4f2', bas: '#7cc46a', sol: 'allee', motif: 'printemps' },
+    { de: 4900, a: 5600, id: 'cloches', fond: '#7cc4f2', bas: '#7cc46a', sol: 'herbe', motif: 'printemps' },
+    { de: 5600, a: 6900, id: 'fete', fond: '#7cc4f2', bas: '#7cc46a', sol: 'herbe', motif: 'printemps' }
+  ],
+  geants: [{ x: 2500 }, { x: 5300 }],     /* œufs géants en chocolat 🍫 : tape vite ! */
+  oeufsCaches: [                           /* les 10 œufs de la chasse 🥚 */
+    { x: 780, h: 2 }, { x: 1168, h: 32 }, { x: 1640, h: 2 }, { x: 1815, h: 42 }, { x: 2265, h: 34 },
+    { x: 3098, h: 40 }, { x: 3915, h: 40 }, { x: 4415, h: 32 }, { x: 5065, h: 42 }, { x: 6065, h: 34 }
+  ],
+  plateformes: [
+    { x: 900, y: 128, w: 36, type: 'botteFoin' }, { x: 1150, y: 118, w: 36, type: 'botteFoin' },
+    { x: 1550, y: 120, w: 30, type: 'champignon' }, { x: 1800, y: 108, w: 30, type: 'nid' }, { x: 2000, y: 126, w: 36, type: 'botteFoin' },
+    { x: 2250, y: 116, w: 30, type: 'champignon' },
+    { x: 2900, y: 124, w: 40, type: 'tablette' }, { x: 3080, y: 110, w: 40, type: 'tablette' }, { x: 3300, y: 118, w: 40, type: 'tablette' },
+    { x: 3650, y: 124, w: 36, type: 'botteFoin' }, { x: 3900, y: 110, w: 30, type: 'nid' },
+    { x: 4400, y: 118, w: 30, type: 'champignon' }, { x: 4650, y: 126, w: 36, type: 'botteFoin' },
+    { x: 5050, y: 108, w: 30, type: 'nid' },
+    { x: 5800, y: 124, w: 36, type: 'botteFoin' }, { x: 6050, y: 116, w: 30, type: 'champignon' }
+  ],
+  obstacles: [
+    { t: 'cornet', x: 330, d: 1 }, { t: 'ballon', x: 500, d: 2 }, { t: 'ballonVol', x: 640, d: 3 },
+    { t: 'cornet', x: 1010, d: 1 }, { t: 'glace', x: 1080, d: 2 }, { t: 'ballon', x: 1270, d: 1 }, { t: 'ballonVol', x: 1350, d: 2 },
+    { t: 'cornet', x: 1470, d: 1 }, { t: 'ballon', x: 1700, d: 1 }, { t: 'ballonVol', x: 1910, d: 2 }, { t: 'glace', x: 2070, d: 2 },
+    { t: 'cornet', x: 2160, d: 1 }, { t: 'ballon', x: 2360, d: 1 }, { t: 'ballonVol', x: 2680, d: 1 }, { t: 'cornet', x: 2760, d: 2 },
+    { t: 'cornet', x: 2850, d: 1 }, { t: 'ballon', x: 3010, d: 2 }, { t: 'glace', x: 3200, d: 1 }, { t: 'ballonVol', x: 3430, d: 1 },
+    { t: 'cornet', x: 3560, d: 1 }, { t: 'ballon', x: 3780, d: 1 }, { t: 'glace', x: 3850, d: 2 }, { t: 'ballonVol', x: 4060, d: 1 }, { t: 'cornet', x: 4150, d: 2 },
+    { t: 'cornet', x: 4250, d: 1 }, { t: 'ballon', x: 4340, d: 1 }, { t: 'cornet', x: 4520, d: 1 }, { t: 'ballon', x: 4600, d: 2 }, { t: 'ballonVol', x: 4770, d: 1 }, { t: 'cornet', x: 4860, d: 2 },
+    { t: 'ballon', x: 4980, d: 1 }, { t: 'cornet', x: 5160, d: 1 }, { t: 'ballonVol', x: 5460, d: 1 }, { t: 'glace', x: 5550, d: 2 },
+    { t: 'cornet', x: 5700, d: 1 }, { t: 'ballon', x: 5910, d: 1 }, { t: 'ballonVol', x: 6160, d: 2 }, { t: 'glace', x: 6230, d: 1 }
+  ],
+  doudous: [].concat(
+    ligneDoudous(150, 4, 8), arcDoudous(330), ligneDoudous(560, 3, 8),
+    ligneDoudous(820, 3, 8), ligneDoudous(906, 2, 30), arcDoudous(1010), arcDoudous(1270),
+    arcDoudous(1470), ligneDoudous(1556, 2, 38), arcDoudous(1700), [{ x: 1830, h: 50 }], ligneDoudous(2006, 2, 32),
+    arcDoudous(2160), ligneDoudous(2256, 2, 2 + 34), arcDoudous(2360), ligneDoudous(2560, 3, 8), arcDoudous(2760),
+    arcDoudous(2850), ligneDoudous(2906, 2, 34), arcDoudous(3010), ligneDoudous(3308, 2, 40), arcDoudous(3200),
+    arcDoudous(3560), ligneDoudous(3656, 2, 34), arcDoudous(3780), ligneDoudous(3960, 3, 8), arcDoudous(4150),
+    arcDoudous(4250), arcDoudous(4520), [{ x: 4656, h: 32 }, { x: 4676, h: 32 }], arcDoudous(4860),
+    arcDoudous(4980), [{ x: 5075, h: 50 }], arcDoudous(5160), ligneDoudous(5370, 3, 8),
+    arcDoudous(5700), ligneDoudous(5806, 2, 34), arcDoudous(5910), arcDoudous(6230)
+  ),
+  dore: { x: 3320, h: 84 },     /* au-dessus de la tablette de chocolat géante */
+  decors: [
+    { type: 'poussins', x: 740 }, { type: 'lapinGentil', x: 1100 },
+    { type: 'potager', x: 1420 },
+    { type: 'poussins', x: 2180 },
+    { type: 'lapinGentil', x: 3600 },
+    { type: 'campLapins', x: 4230 },
+    { type: 'grandeCloche', x: 5000 },
+    { type: 'poussins', x: 5660 }, { type: 'feteDePaques', x: 6300 }
+  ],
+  cartes: [],
+  bonus: [{ x: 250, h: 12, type: 'choco' }]
+};
+
+/* =========================================================
    NIVEAUX PLUS LONGS : on ajoute un morceau de parcours
    à la fin de chaque décor (sauf le dehors et le dernier).
    longueur = taille du morceau ajouté (en pixels du jeu)
    ========================================================= */
-PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 550, nausicaa: 550 };
+PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 550, nausicaa: 550, noel: 550, halloween: 550, paques: 550 };
 
 (function allongerTout() {
   const TYPES = ['cornet', 'ballon', 'ballonVol', 'glace', 'ballon', 'cornet', 'ballonVol'];
@@ -544,12 +744,12 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 5
     const niv = PB.NIVEAUX[id], L = PB.ALLONGER[id];
     /* points où on insère : fin de chaque décor, si rien ne passe par-dessus (escalator, passerelle…) */
     const points = niv.zones.slice(1, -1).map(z => z.a)
-      .filter(p => !niv.plateformes.some(pl => pl.x < p && pl.x + pl.w > p) && !(niv.eaux || []).some(e => e.x < p && e.x + e.w > p));
+      .filter(p => !niv.plateformes.some(pl => pl.x < p && pl.x + pl.w > p) && !(niv.eaux || []).concat(niv.vols || [], niv.glisses || []).some(e => e.x < p && e.x + e.w > p));
     const dec = x => x + L * points.filter(p => p <= x).length;
     const bouge = o => { o.x = dec(o.x); return o; };
     niv.zones.forEach(z => { z.de = dec(z.de); z.a = dec(z.a); });
     niv.zones[0].de = 0;
-    ['plateformes', 'obstacles', 'doudous', 'decors', 'enigmes', 'bonus', 'eaux', 'portes'].forEach(k => (niv[k] || []).forEach(bouge));
+    ['plateformes', 'obstacles', 'doudous', 'decors', 'enigmes', 'bonus', 'eaux', 'portes', 'vols', 'glisses', 'geants', 'oeufsCaches'].forEach(k => (niv[k] || []).forEach(bouge));
     bouge(niv.dore);
     (niv.cartes || []).forEach(bouge);
     niv.fin = dec(niv.fin);
@@ -563,8 +763,9 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 5
       }
       /* un cœur ❤️ pour récupérer une vie, un morceau sur trois */
       if (n % 3 === 1) niv.bonus.push({ x: s + L - 60, h: 14, type: 'coeur' });
-      if (n % 3 === 0 && (id === 'kiabi' || id === 'chapelier' || id === 'denain' || id === 'tortuga' || id === 'nausicaa')) {
-        niv.bonus.push({ x: s + 60, h: 12, type: { kiabi: 'baguette', chapelier: 'lapin', denain: 'foot', tortuga: 'balles', nausicaa: 'bulles' }[id] });
+      const arme = { kiabi: 'baguette', chapelier: 'lapin', denain: 'foot', tortuga: 'balles', nausicaa: 'bulles', noel: 'neige', halloween: 'bonbons', paques: 'choco' }[id];
+      if (n % 3 === 0 && arme) {
+        niv.bonus.push({ x: s + 60, h: 12, type: arme });
       }
     });
   }
@@ -592,6 +793,8 @@ PB.DIFFICULTE = { ESPACE: 520, LARGEUR_TROU: 30 };
       !niv.zones.some(z => z.metier && Math.abs(z.de + 50 - (a + b) / 2) < 70) &&
       !(niv.eaux || []).some(e => e.x - 60 < b && e.x + e.w + 60 > a) &&
       !(niv.portes || []).some(e => e.x > a - 90 && e.x < b + 90) &&
+      !(niv.vols || []).concat(niv.glisses || []).some(e => e.x - 80 < b && e.x + e.w + 60 > a) &&
+      !(niv.geants || []).concat(niv.oeufsCaches || []).some(e => Math.abs(e.x - (a + b) / 2) < 90) &&
       Math.abs(niv.dore.x - (a + b) / 2) > 70;
     let x = 900, n = 0;
     while (x < niv.fin - 250) {

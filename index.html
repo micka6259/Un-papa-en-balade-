@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
   <div id="jeu">
@@ -42,7 +42,7 @@
           <button id="btn-intro" class="cache">🎬 Revoir l'intro</button>
           <button id="btn-cartes">🃏 Mes cartes</button>
         </div>
-        <p class="sous version">Version 20 · Le bassin secret 🐟</p>
+        <p class="sous version">Version 21 · Niveau 2 : les fêtes 🎉</p>
       </div>
     </section>
 
@@ -70,7 +70,10 @@
     <!-- Choix de l'étape -->
     <section id="ecran-niveaux" class="ecran cache">
       <div class="panneau">
-        <h2>Niveau 1 · Les après-midi de jeux</h2>
+        <div class="onglets">
+          <button data-monde="1">Niveau 1 · Les balades</button>
+          <button data-monde="2">Niveau 2 · Les fêtes 🎉</button>
+        </div>
         <div id="liste-etapes"></div>
         <div class="ligne">
           <button id="btn-retour-choix">◀ Personnage</button>
@@ -135,6 +138,7 @@
           <tr id="ligne-metiers"><td>Métiers</td><td id="fin-metiers"></td></tr>
           <tr id="ligne-carte"><td>Cartes</td><td id="fin-carte"></td></tr>
           <tr id="ligne-enigmes"><td>Énigmes</td><td id="fin-enigmes"></td></tr>
+          <tr id="ligne-oeufs"><td>Œufs cachés</td><td id="fin-oeufs"></td></tr>
         </table>
         <p id="fin-astuce" class="sous"></p>
         <div class="ligne">
@@ -149,21 +153,25 @@
   <!-- Téléphone tenu en hauteur -->
   <div id="tourne"><div class="ico">📱↻</div><p>Tourne ton téléphone<br>pour jouer !</p></div>
 
-  <script src="data/textes.js?v=20"></script>
-  <script src="js/config.js?v=20"></script>
-  <script src="js/storage.js?v=20"></script>
-  <script src="js/audio.js?v=20"></script>
-  <script src="js/musique.js?v=20"></script>
-  <script src="js/sprites.js?v=20"></script>
-  <script src="js/decors.js?v=20"></script>
-  <script src="js/niveaux.js?v=20"></script>
-  <script src="js/jeu.js?v=20"></script>
-  <script src="js/denain.js?v=20"></script>
-  <script src="js/defis.js?v=20"></script>
-  <script src="js/tortuga.js?v=20"></script>
-  <script src="js/nausicaa.js?v=20"></script>
-  <script src="js/sousniveau.js?v=20"></script>
-  <script src="js/ui.js?v=20"></script>
-  <script src="js/main.js?v=20"></script>
+  <script src="data/textes.js?v=21"></script>
+  <script src="js/config.js?v=21"></script>
+  <script src="js/storage.js?v=21"></script>
+  <script src="js/audio.js?v=21"></script>
+  <script src="js/musique.js?v=21"></script>
+  <script src="js/sprites.js?v=21"></script>
+  <script src="js/decors.js?v=21"></script>
+  <script src="js/niveaux.js?v=21"></script>
+  <script src="js/jeu.js?v=21"></script>
+  <script src="js/denain.js?v=21"></script>
+  <script src="js/defis.js?v=21"></script>
+  <script src="js/tortuga.js?v=21"></script>
+  <script src="js/nausicaa.js?v=21"></script>
+  <script src="js/sousniveau.js?v=21"></script>
+  <script src="js/fetes.js?v=21"></script>
+  <script src="js/noel.js?v=21"></script>
+  <script src="js/halloween.js?v=21"></script>
+  <script src="js/paques.js?v=21"></script>
+  <script src="js/ui.js?v=21"></script>
+  <script src="js/main.js?v=21"></script>
 </body>
 </html>

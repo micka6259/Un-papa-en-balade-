@@ -59,6 +59,31 @@ PB.ETAPES = [
     { qui: 'Papa', texte: "Sans masque ni bouteille, on manque d'air sous l'eau et on perd des ❤️ !" },
     { qui: 'Fiston', texte: 'Sous l\'eau, je touche l\'écran pour nager vers le haut. Et attention aux requins 🦈 !' },
     { qui: 'Papa', texte: 'Le doudou doré est tout en haut du bassin du récif de corail : nage jusqu\'à la surface !' }
+  ] },
+
+  /* ===== NIVEAU 2 : LES FÊTES 🎉 (monde: 2) ===== */
+  { id: 'noel', monde: 2, nom: 'Noël enchanté', ville: 'Village du Père Noël', emoji: '🎄', dialogue: [
+    { qui: 'Fiston', texte: 'Papa ! Il neige ! On est où ?' },
+    { qui: 'Papa', texte: 'Au village du Père Noël ! Mais des lutins malveillants ont volé tous les doudous…' },
+    { qui: 'Fiston', texte: 'Les vilains ! Je vais leur lancer des boules de neige ❄️ !' },
+    { qui: 'Papa', texte: 'Après la forêt, ramasse le snowboard 🏂 : on descend la grande piste à toute vitesse !' },
+    { qui: 'Papa', texte: 'Saute sur les bosses de neige, et appuie sur ⬇ en l\'air pour faire une figure !' },
+    { qui: 'Fiston', texte: 'Attention aux glaçons qui tombent des toits ! Et le doudou doré est tout en haut du grand tremplin !' }
+  ] },
+  { id: 'halloween', monde: 2, nom: 'Halloween', ville: 'Le manoir hanté', emoji: '🎃', dialogue: [
+    { qui: 'Fiston', texte: 'Papa… il fait tout noir, et il y a des citrouilles qui nous regardent !' },
+    { qui: 'Papa', texte: "C'est la nuit d'Halloween au manoir hanté ! Attention aux squelettes, aux chauves-souris et aux araignées 🕷️" },
+    { qui: 'Papa', texte: 'Pour traverser les ravins, prends le balai de sorcière 🧹 : touche l\'écran pour voler !' },
+    { qui: 'Fiston', texte: 'Et pas trop bas : au fond du ravin, il y a des ronces qui piquent !' },
+    { qui: 'Papa', texte: 'Dans le manoir, un couloir est tout noir. Ramasse la lanterne 🏮 juste avant pour y voir clair.' },
+    { qui: 'Fiston', texte: 'Et je lance des bonbons 🍬 sur les monstres ! Joyeux Halloween !' }
+  ] },
+  { id: 'paques', monde: 2, nom: 'Pâques', ville: 'Le jardin des cloches', emoji: '🐣', dialogue: [
+    { qui: 'Papa', texte: "C'est Pâques ! Les cloches sont passées et ont caché 10 œufs dans le jardin 🥚" },
+    { qui: 'Fiston', texte: "Je vais tous les trouver ! Ils sont cachés dans l'herbe et sur les bottes de foin ?" },
+    { qui: 'Papa', texte: 'Oui, et sur les nids et les champignons. Mais attention aux lapins rouges : ils sont très méchants !' },
+    { qui: 'Papa', texte: "Il y a aussi des œufs géants en chocolat 🍫 : quand tu es devant, TAPE vite pour les casser !" },
+    { qui: 'Fiston', texte: "Et à l'intérieur, il y a une surprise ! Miam !" }
   ] }
 ];
 
@@ -131,6 +156,9 @@ PB.TUTO = [
   ['🧗', 'Devant un <b>mur d\'escalade</b>, reste <b>appuyé</b> pour grimper. Un bloc trop haut ? Le <b>trampoline</b> devant te fait rebondir par-dessus : BOING !'],
   ['🤿', 'À Nausicaá, ramasse le <b>matériel de plongée</b> avant chaque bassin. Sous l\'eau, touche l\'écran pour <b>nager</b>. Sans masque, tu manques d\'air et tu perds des ❤️ !'],
   ['🐟', 'Dans le tunnel de Nausicaá, une <b>petite porte BONUS</b> mène au <b>bassin secret</b> : l\'écran défile tout seul, nage dans les <b>passages entre les algues</b> 🌿, attrape un max de doudous et évite les <b>piranhas</b> ! Au bout, tu reprends le niveau juste après la porte.'],
+  ['🏂', 'Niveau 2 · Noël : ramasse le <b>snowboard</b> avant la piste pour filer à toute vitesse. Saute sur les <b>tremplins</b> et appuie sur <b>⬇ en l\'air</b> pour une figure !'],
+  ['🧹', 'Niveau 2 · Halloween : prends le <b>balai de sorcière</b> avant chaque ravin, puis <b>touche l\'écran pour voler</b>. Évite les chauves-souris et les ronces au fond ! La <b>lanterne</b> 🏮 éclaire le couloir noir.'],
+  ['🍫', 'Niveau 2 · Pâques : trouve les <b>10 œufs cachés</b> 🥚, et devant un <b>œuf géant en chocolat</b>, <b>tape vite</b> pour le casser : surprise !'],
   ['🕳️', 'Attention aux <b>trous</b> dans le sol : saute par-dessus, sinon tu perds un ❤️.'],
   ['🔧', 'À Little Cabana, ramasse l\'<b>objet de chaque métier</b> : ton personnage met le chapeau du métier !'],
   ['🎯', 'Quand le <b>bouton jaune</b> apparaît, touche-le (ou touche X / →) pour <b>lancer</b> ton objet : le piège fait POUF ! 🥖 ✈️ 🥕 🪄'],

@@ -85,6 +85,45 @@ PB.MUSIQUES = {
       'E2 . B2 . E3 . B2 .', 'C3 . G3 . C3 . G3 .', 'D3 . A3 . D3 . F#3 .', 'G2 . D3 . G2 . . .'
     ],
     batterie: 'k . . h s . . h'
+  },
+  /* 🎄 Noël enchanté : clochettes et galop de traîneau (fa majeur) */
+  noel: {
+    tempo: 140, lead: 'cloche', volLead: 0.08,
+    melodie: [
+      'C5 . F5 . A5 . F5 .', 'G5 . A5 . G5 . E5 .', 'F5 . A5 . C6 - A5 .', 'G5 - - . . . C5 .',
+      'A#5 . A5 . G5 . F5 .', 'G5 . A5 . A#5 . D6 .', 'C6 . A5 . G5 . E5 .', 'F5 - - . C5 . F5 .'
+    ],
+    basse: [
+      'F2 . C3 . F2 . C3 .', 'C3 . G3 . C3 . G3 .', 'F2 . C3 . F2 . C3 .', 'C3 . G3 . C3 . E3 .',
+      'A#2 . F3 . A#2 . F3 .', 'G2 . D3 . G2 . D3 .', 'C3 . G3 . C3 . E3 .', 'F2 . C3 . F2 . . .'
+    ],
+    batterie: 'k h s h k h s h'
+  },
+  /* 🎃 Halloween : rigolo et un peu effrayant (mi mineur) */
+  halloween: {
+    tempo: 120, lead: 'square', volLead: 0.045,
+    melodie: [
+      'E5 . . G5 F#5 . E5 .', 'B4 . . . B4 . . .', 'E5 . . G5 F#5 . D#5 .', 'B4 - - . . . . .',
+      'C5 . E5 . G5 . E5 .', 'A5 . G5 . F#5 . D#5 .', 'E5 . G5 . B5 . A#5 .', 'B5 - - . E5 . . .'
+    ],
+    basse: [
+      'E2 . B2 . E2 . B2 .', 'E2 . B2 . E2 . B2 .', 'E2 . B2 . E2 . B2 .', 'B1 . F#2 . B1 . F#2 .',
+      'C3 . G2 . C3 . G2 .', 'A2 . E3 . B2 . F#3 .', 'E2 . B2 . E2 . B2 .', 'B1 . F#2 . E2 . . .'
+    ],
+    batterie: 'k . h . s . h h'
+  },
+  /* 🐣 Pâques : sautillant comme un lapin (sol majeur) */
+  paques: {
+    tempo: 132, lead: 'triangle', volLead: 0.09,
+    melodie: [
+      'G5 . B5 . D6 . B5 .', 'C6 . A5 . F#5 . A5 .', 'G5 . E5 . C5 . E5 .', 'D5 - - . F#5 . A5 .',
+      'B5 . G5 . B5 . D6 .', 'E6 . C6 . A5 . C6 .', 'D6 . B5 . A5 . F#5 .', 'G5 - - . D5 . G5 .'
+    ],
+    basse: [
+      'G2 . D3 . G2 . D3 .', 'D3 . A3 . D3 . A3 .', 'C3 . G3 . C3 . G3 .', 'D3 . A3 . D3 . F#3 .',
+      'G2 . D3 . G2 . D3 .', 'C3 . G3 . A2 . E3 .', 'D3 . A3 . D3 . A3 .', 'G2 . D3 . G2 . . .'
+    ],
+    batterie: 'k . h k s . h .'
   }
 };
 

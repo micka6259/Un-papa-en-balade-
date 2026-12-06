@@ -45,6 +45,10 @@ h2 { font-size: clamp(10px, 2.3vw, 16px); color: #ff3d8b; line-height: 1.4; }
 .carte-perso.achat { background: #fff3c4; }
 .carte-perso .prix { color: #c2410c; }
 #tirelire b { color: #ff3d8b; }
+/* onglets Niveau 1 / Niveau 2 */
+.onglets { display: flex; gap: 8px; justify-content: center; margin: 0 0 8px; }
+.onglets button { opacity: 0.6; }
+.onglets button.actif { opacity: 1; outline: 3px solid #ffd23f; }
 #liste-etapes { display: flex; gap: clamp(6px, 1.5vw, 12px); justify-content: center; flex-wrap: wrap; }
 .carte-perso, .carte-etape {
   display: flex; flex-direction: column; align-items: center; gap: 4px; width: clamp(96px, 20vw, 150px);
