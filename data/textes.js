@@ -130,6 +130,7 @@ PB.TUTO = [
   ['⬇', 'Appuie sur le bouton ⬇ (ou flèche du bas) pour <b>te baisser</b> : sous les ballons volants et sous les <b>panneaux qui pendent</b> !'],
   ['🧗', 'Devant un <b>mur d\'escalade</b>, reste <b>appuyé</b> pour grimper. Un bloc trop haut ? Le <b>trampoline</b> devant te fait rebondir par-dessus : BOING !'],
   ['🤿', 'À Nausicaá, ramasse le <b>matériel de plongée</b> avant chaque bassin. Sous l\'eau, touche l\'écran pour <b>nager</b>. Sans masque, tu manques d\'air et tu perds des ❤️ !'],
+  ['🐟', 'Dans le tunnel de Nausicaá, une <b>petite porte BONUS</b> mène au <b>bassin secret</b> : l\'écran défile tout seul, nage dans les <b>passages entre les algues</b> 🌿, attrape un max de doudous et évite les <b>piranhas</b> ! Au bout, tu reprends le niveau juste après la porte.'],
   ['🕳️', 'Attention aux <b>trous</b> dans le sol : saute par-dessus, sinon tu perds un ❤️.'],
   ['🔧', 'À Little Cabana, ramasse l\'<b>objet de chaque métier</b> : ton personnage met le chapeau du métier !'],
   ['🎯', 'Quand le <b>bouton jaune</b> apparaît, touche-le (ou touche X / →) pour <b>lancer</b> ton objet : le piège fait POUF ! 🥖 ✈️ 🥕 🪄'],

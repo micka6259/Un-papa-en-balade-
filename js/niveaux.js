@@ -435,6 +435,7 @@ PB.NIVEAUX.nausicaa = {
     { de: 4900, a: 5600, id: 'otaries', fond: '#8fd0f5', bas: '#c98f5a', sol: 'sable', motif: 'mer', plafond: false },
     { de: 5600, a: 6900, id: 'vision', fond: '#0b1426', bas: '#141a28', sol: 'noir', motif: 'salleNoire' }
   ],
+  portes: [{ x: 1650 }],                   /* petite porte du bassin secret 🐟 (js/sousniveau.js) */
   eaux: [
     { x: 2380, w: 340 },      /* le grand bassin */
     { x: 2960, w: 360 },      /* le lagon sous la jungle */
@@ -548,7 +549,7 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 5
     const bouge = o => { o.x = dec(o.x); return o; };
     niv.zones.forEach(z => { z.de = dec(z.de); z.a = dec(z.a); });
     niv.zones[0].de = 0;
-    ['plateformes', 'obstacles', 'doudous', 'decors', 'enigmes', 'bonus', 'eaux'].forEach(k => (niv[k] || []).forEach(bouge));
+    ['plateformes', 'obstacles', 'doudous', 'decors', 'enigmes', 'bonus', 'eaux', 'portes'].forEach(k => (niv[k] || []).forEach(bouge));
     bouge(niv.dore);
     (niv.cartes || []).forEach(bouge);
     niv.fin = dec(niv.fin);
@@ -590,6 +591,7 @@ PB.DIFFICULTE = { ESPACE: 520, LARGEUR_TROU: 30 };
       !(niv.enigmes || []).some(e => e.x > a - 90 && e.x < b + 90) &&
       !niv.zones.some(z => z.metier && Math.abs(z.de + 50 - (a + b) / 2) < 70) &&
       !(niv.eaux || []).some(e => e.x - 60 < b && e.x + e.w + 60 > a) &&
+      !(niv.portes || []).some(e => e.x > a - 90 && e.x < b + 90) &&
       Math.abs(niv.dore.x - (a + b) / 2) > 70;
     let x = 900, n = 0;
     while (x < niv.fin - 250) {

@@ -129,7 +129,9 @@ PB.jeu = {
         .map(pl => pl.type === 'trampoline' ? { x: pl.x, w: pl.w, t: 9 } : { x: pl.x - pl.trampo, w: pl.trampo, t: 9 }),
       aides: {},
       /* passages sous l'eau (Nausicaá) : il faut le matériel de plongée 🤿 */
-      eaux: (niv.eaux || []).map(e => Object.assign({}, e)), plongee: false, souffle: 0, dansLEau: false,
+      eaux: (niv.eaux || []).map(e => Object.assign({}, e)), plongee: false,
+      /* petite porte du bassin secret 🐟 */
+      portes: (niv.portes || []).map(k => ({ x: k.x, fait: false })), sous: null, souffle: 0, dansLEau: false,
       obstacles: niv.obstacles.filter(o => o.d <= diff.niveau).map((o, i) => Object.assign({}, o, {
         parfum: parfums[i % 5], couleur: ['#ff5a7a', '#ffd23f', '#5aa9ff', '#9b6bff', '#7bd389'][i % 5],
         y: -20, vy: 0, tombe: false, pose: false, eclate: false, sol: o.sol || C.SOL
@@ -331,6 +333,7 @@ PB.jeu = {
     P.particules = P.particules.filter(q => q.vie > 0);
     for (const q of P.textes) { q.vie -= dt; q.y -= 18 * dt; }
     P.textes = P.textes.filter(q => q.vie > 0);
+    if (P.sous) { this.majSous(dt); return; }
 
     if (P.fin) {
       P.finT += dt;
@@ -594,6 +597,7 @@ PB.jeu = {
       PB.audio.jouer('dore');
     }
 
+    if (P.portes.length && this.entrerPorte(P)) return;
     if (p.x >= P.niv.fin) this.terminer(true);
     PB.ui.hud(P, false);
   },
@@ -678,6 +682,7 @@ PB.jeu = {
 
   dessinerPartie(c) {
     const P = this.partie, p = P.p, W = this.W, H = this.H, SOL = PB.CONFIG.SOL;
+    if (P.sous) return this.dessinerSous(c);
     const camX = Math.round(Math.min(p.x, P.niv.fin + 20) - W * 0.28);
     const prog = Math.min(1, p.x / P.niv.fin);
     c.save();
@@ -688,6 +693,7 @@ PB.jeu = {
       PB.decors.trou(c, k.x - camX, k.w, H, P.t);
       this.danger(c, k.x - camX + k.w / 2, SOL - 3, 12, P.t, k.x + k.w / 2 - p.x);
     }
+    for (const d of P.portes) if (Math.abs(d.x - camX - W / 2) < W) PB.decors.porteSous(c, d.x - camX, SOL, d.fait, P.t);
     for (const e of P.eaux) if (e.x - camX < W + 10 && e.x + e.w - camX > -10) PB.decors.eauFond(c, e.x - camX, e.w, H, P.t);
     for (const pl of P.plateformes) if (pl.x - camX < W + 10 && pl.x + pl.w - camX > -10) PB.decors.plateforme(c, pl, camX, P.t);
     for (const k of P.trampos) { k.t += 1 / 60; if (k.x - camX < W + 10 && k.x + k.w - camX > -10) PB.decors.trampoline(c, k.x - camX, k.w, k.t, P.etape); }
