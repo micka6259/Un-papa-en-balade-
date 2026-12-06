@@ -111,6 +111,18 @@ PB.ETAPES = [
     { qui: 'Fiston', texte: 'Sur la poutre, je touche l\'écran pour me redresser quand je penche !' },
     { qui: 'Papa', texte: 'Et pour l\'enchaînement au sol, touche quand l\'étoile passe dans le rond : les juges regardent ⭐' },
     { qui: 'Fiston', texte: 'Attention aux cerceaux qui roulent et aux massues qui tombent ! Allez, champion !' }
+  ] },
+  { id: 'urbain', monde: 3, nom: 'Urbain', ville: 'Le skatepark', emoji: '🛹', dialogue: [
+    { qui: 'Fiston', texte: 'Papa, un skatepark ! Il y a des rampes, des rails et des murets partout !' },
+    { qui: 'Papa', texte: 'Quatre parcours d\'obstacles t\'attendent : BMX 🚲, trottinette 🛴, roller 🛼 et skate 🛹 !' },
+    { qui: 'Papa', texte: 'Touche l\'écran pour sauter. En l\'air, touche encore pour faire une vrille… mais finis-la avant de retomber !' },
+    { qui: 'Fiston', texte: 'Et sur le chemin : des plots de chantier, des ballons de basket et des frisbees. Baisse-toi !' }
+  ] },
+  { id: 'golf', monde: 3, nom: 'Golf', ville: 'Le club de golf', emoji: '⛳', dialogue: [
+    { qui: 'Papa', texte: 'Dernière discipline : le golf ! D\'abord le mini-golf, puis le grand parcours.' },
+    { qui: 'Fiston', texte: 'Au mini-golf, il ne faut pas taper trop fort, sinon la balle passe au-dessus du trou !' },
+    { qui: 'Papa', texte: 'Chaque fois il y a 3 trous, du plus facile au plus dur : la bosse, le moulin, le bunker et le lac 💦' },
+    { qui: 'Fiston', texte: 'Le petit drapeau sur la barre de force montre où est le trou. Attention aux taupes !' }
   ] }
 ];
 
@@ -186,7 +198,7 @@ PB.TUTO = [
   ['🏂', 'Niveau 2 · Noël : ramasse le <b>snowboard</b> avant la piste pour filer à toute vitesse. Saute sur les <b>tremplins</b> et appuie sur <b>⬇ en l\'air</b> pour une figure !'],
   ['🧹', 'Niveau 2 · Halloween : prends le <b>balai de sorcière</b> avant chaque ravin, puis <b>touche l\'écran pour voler</b>. Évite les chauves-souris et les ronces au fond ! La <b>lanterne</b> 🏮 éclaire le couloir noir.'],
   ['🍫', 'Niveau 2 · Pâques : trouve les <b>10 œufs cachés</b> 🥚, et devant un <b>œuf géant en chocolat</b>, <b>tape vite</b> pour le casser : surprise !'],
-  ['🏅', 'Niveau 3 · Les grands sportifs : devant chaque panneau <b>ÉPREUVE</b>, un <b>mini-jeu</b> commence (tirs au but, course, javelot, plongeon, poutre…). Tout se joue en <b>touchant l\'écran</b>. Médaille d\'<b>or</b> 🥇 = +1 ❤️ !'],
+  ['🏅', 'Niveau 3 · Les grands sportifs : devant chaque panneau <b>ÉPREUVE</b>, un <b>mini-jeu</b> commence (tirs au but, course, javelot, plongeon, poutre, BMX, mini-golf…). Tout se joue en <b>touchant l\'écran</b>. Médaille d\'<b>or</b> 🥇 = +1 ❤️ !'],
   ['🕳️', 'Attention aux <b>trous</b> dans le sol : saute par-dessus, sinon tu perds un ❤️.'],
   ['🔧', 'À Little Cabana, ramasse l\'<b>objet de chaque métier</b> : ton personnage met le chapeau du métier !'],
   ['🎯', 'Quand le <b>bouton jaune</b> apparaît, touche-le (ou touche X / →) pour <b>lancer</b> ton objet : le piège fait POUF ! 🥖 ✈️ 🥕 🪄'],

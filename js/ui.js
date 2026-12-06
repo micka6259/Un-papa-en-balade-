@@ -326,7 +326,7 @@ PB.ui = {
     if (suivante) $('btn-suivant').textContent = 'Étape suivante : ' + suivante.nom + ' ▶';
     const monde = PB.ETAPES[i].monde || 1;
     if (gagne && suivante && (suivante.monde || 1) !== monde) $('fin-sous').textContent = monde === 1 ? '🏆 Niveau 1 terminé ! Place au Niveau 2 : les fêtes 🎉' : '🏆 Niveau 2 terminé ! Place au Niveau 3 : les grands sportifs 🏅';
-    if (gagne && !suivante) $('fin-sous').textContent = '🏆 Niveau 3 terminé ! Foot, athlétisme, natation et gym : vous êtes de grands champions !';
+    if (gagne && !suivante) $('fin-sous').textContent = '🏆 Niveau 3 terminé ! Foot, athlé, natation, gym, sports urbains et golf : vous êtes de grands champions !';
     $('fin-astuce').textContent = !gagne ? 'Astuce : saute un peu avant l\'obstacle.' :
       (P.etoiles < 2 ? '⭐⭐ : ramasse au moins 70 % des doudous.' : (P.etoiles < 3 ? '⭐⭐⭐ : trouve aussi le doudou doré (vers la piscine à balles !).' : 'Parfait ! Essaie un niveau plus difficile.'));
     this.montrer('fin');

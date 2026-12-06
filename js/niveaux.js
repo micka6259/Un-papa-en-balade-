@@ -854,12 +854,60 @@ PB.NIVEAUX.gym = niveauSport({
   bonus: [{ x: 250, h: 12, type: 'massue' }]
 });
 
+/* 🛹 SPORTS URBAINS : le skatepark (BMX, trottinette, roller, skate) */
+const SKATEPARK = { fond: '#ffd3a1', bas: '#8a9099', sol: 'bitume', motif: 'skatepark' };
+PB.NIVEAUX.urbain = niveauSport({
+  nom: 'Sports urbains', fin: 6300, facade: 'facadeSkatepark', dehors: 'dehorsSkatepark',
+  zones: [
+    { de: 0, a: 700, id: 'dehors' },
+    zone(700, 'entree', SKATEPARK), zone(1400, 'bmx', SKATEPARK), zone(2100, 'rampes', SKATEPARK),
+    zone(2800, 'trottinette', SKATEPARK), zone(3500, 'roller', SKATEPARK), zone(4200, 'rails', SKATEPARK),
+    zone(4900, 'skate', SKATEPARK), Object.assign(zone(5600, 'fin', SKATEPARK), { a: 6900 })
+  ],
+  epreuves: [{ x: 1750, jeu: 'bmx' }, { x: 2950, jeu: 'trottinette' }, { x: 4150, jeu: 'roller' }, { x: 5350, jeu: 'skate' }],
+  plateformes: [
+    { x: 900, y: 132, w: 40, type: 'muret' }, { x: 1150, y: 126, w: 50, type: 'rail' },
+    { x: 2250, y: 118, w: 46, type: 'rampe' }, { x: 2550, y: 126, w: 60, type: 'rail' },
+    { x: 3400, y: 132, w: 40, type: 'muret' }, { x: 3650, y: 114, w: 46, type: 'rampe' },
+    { x: 4500, y: 124, w: 60, type: 'rail' }, { x: 4800, y: 104, w: 40, type: 'muret' },
+    { x: 5750, y: 120, w: 46, type: 'rampe' }
+  ],
+  dore: { x: 4818, h: 92 },     /* au-dessus du grand muret */
+  decors: [{ type: 'quarterDecor', x: 1450 }, { type: 'spectateursUrbains', x: 2050 }, { type: 'quarterDecor', x: 3300 },
+    { type: 'spectateursUrbains', x: 4400 }, { type: 'quarterDecor', x: 5100 }, { type: 'podiumFinal', x: 6300 }],
+  bonus: [{ x: 250, h: 12, type: 'frisbee' }]
+});
+
+/* ⛳ GOLF : le mini-golf puis le grand parcours */
+const MINIGOLF = { fond: '#5aa9ff', bas: '#2fd06a', sol: 'gazonMini', motif: 'minigolf' };
+const PARCOURS_GOLF = { fond: '#5aa9ff', bas: '#5fbf4e', sol: 'fairway', motif: 'golf' };
+PB.NIVEAUX.golf = niveauSport({
+  nom: 'Golf', fin: 6300, facade: 'facadeGolf', dehors: 'dehorsGolf',
+  zones: [
+    { de: 0, a: 700, id: 'dehors' },
+    zone(700, 'minigolf', MINIGOLF), zone(1400, 'moulin', MINIGOLF), zone(2100, 'chateau', MINIGOLF),
+    zone(2800, 'depart', PARCOURS_GOLF), zone(3500, 'bunker', PARCOURS_GOLF, { sol: 'sable' }), zone(4200, 'fairway', PARCOURS_GOLF),
+    zone(4900, 'green', PARCOURS_GOLF), Object.assign(zone(5600, 'fin', PARCOURS_GOLF), { a: 6900 })
+  ],
+  epreuves: [{ x: 2350, jeu: 'minigolf' }, { x: 4550, jeu: 'golf' }],
+  plateformes: [
+    { x: 950, y: 126, w: 40, type: 'chateauMini' }, { x: 1700, y: 120, w: 40, type: 'chateauMini' },
+    { x: 2700, y: 116, w: 44, type: 'voiturette' }, { x: 3100, y: 136, w: 50, type: 'tertre' },
+    { x: 3800, y: 116, w: 44, type: 'voiturette' }, { x: 4900, y: 136, w: 50, type: 'tertre' },
+    { x: 5300, y: 116, w: 44, type: 'voiturette' }
+  ],
+  dore: { x: 1718, h: 92 },     /* sur le petit château du mini-golf */
+  decors: [{ type: 'moulinGolf', x: 1450 }, { type: 'drapeauTrou', x: 2000 }, { type: 'sacGolf', x: 3050 },
+    { type: 'drapeauTrou', x: 4300 }, { type: 'sacGolf', x: 5150 }, { type: 'drapeauTrou', x: 5900 }, { type: 'podiumFinal', x: 6300 }],
+  bonus: [{ x: 250, h: 12, type: 'golfBalle' }]
+});
+
 /* =========================================================
    NIVEAUX PLUS LONGS : on ajoute un morceau de parcours
    à la fin de chaque décor (sauf le dehors et le dernier).
    longueur = taille du morceau ajouté (en pixels du jeu)
    ========================================================= */
-PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 550, nausicaa: 550, noel: 550, halloween: 550, paques: 550, foot: 550, athle: 550, natation: 550, gym: 550 };
+PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 550, nausicaa: 550, noel: 550, halloween: 550, paques: 550, foot: 550, athle: 550, natation: 550, gym: 550, urbain: 550, golf: 550 };
 
 (function allongerTout() {
   const TYPES = ['cornet', 'ballon', 'ballonVol', 'glace', 'ballon', 'cornet', 'ballonVol'];
@@ -887,7 +935,7 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 5
       }
       /* un cœur ❤️ pour récupérer une vie, un morceau sur trois */
       if (n % 3 === 1) niv.bonus.push({ x: s + L - 60, h: 14, type: 'coeur' });
-      const arme = { kiabi: 'baguette', chapelier: 'lapin', denain: 'foot', tortuga: 'balles', nausicaa: 'bulles', noel: 'neige', halloween: 'bonbons', paques: 'choco', foot: 'footBall', athle: 'temoin', natation: 'eau', gym: 'massue' }[id];
+      const arme = { kiabi: 'baguette', chapelier: 'lapin', denain: 'foot', tortuga: 'balles', nausicaa: 'bulles', noel: 'neige', halloween: 'bonbons', paques: 'choco', foot: 'footBall', athle: 'temoin', natation: 'eau', gym: 'massue', urbain: 'frisbee', golf: 'golfBalle' }[id];
       if (n % 3 === 0 && arme) {
         niv.bonus.push({ x: s + 60, h: 12, type: arme });
       }

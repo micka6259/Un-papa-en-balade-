@@ -176,6 +176,32 @@ PB.MUSIQUES = {
       'A2 . E3 . A2 . E3 .', 'D3 . A3 . D3 . A3 .', 'G2 . D3 . G2 . B2 .', 'C3 . G3 . C3 . . .'
     ],
     batterie: 'k . h . s . h .'
+  },
+  /* 🛹 Sports urbains : un rythme qui roule (mi mineur) */
+  urbain: {
+    tempo: 140, lead: 'square', volLead: 0.04,
+    melodie: [
+      'E5 . E5 G5 . E5 D5 .', 'B4 . D5 . E5 . . .', 'E5 . E5 G5 . A5 G5 .', 'E5 - D5 . B4 . . .',
+      'G5 . G5 A5 . G5 E5 .', 'D5 . E5 . G5 . . .', 'A5 . G5 . E5 . D5 .', 'E5 - - . . . B4 .'
+    ],
+    basse: [
+      'E2 . E3 E2 . E2 E3 .', 'E2 . E3 E2 . E2 D3 .', 'C3 . C3 C2 . C3 C2 .', 'D3 . D3 D2 . D3 B2 .',
+      'E2 . E3 E2 . E2 E3 .', 'G2 . G3 G2 . G2 G3 .', 'A2 . A3 A2 . B2 B3 .', 'E2 . E3 . E2 . . .'
+    ],
+    batterie: 'k . h k s h k h'
+  },
+  /* ⛳ Golf : calme et joyeux, comme une promenade (sol majeur) */
+  golf: {
+    tempo: 104, lead: 'triangle', volLead: 0.09,
+    melodie: [
+      'G5 . . D5 . . B4 .', 'C5 . D5 . E5 . D5 .', 'B4 . . G4 . . A4 .', 'B4 - - . . . D5 .',
+      'E5 . . C5 . . A4 .', 'D5 . . B4 . . G4 .', 'A4 . B4 . C5 . A4 .', 'G4 - - . . . . .'
+    ],
+    basse: [
+      'G2 . D3 . G2 . D3 .', 'C3 . G3 . C3 . G3 .', 'G2 . D3 . E2 . B2 .', 'D3 . A3 . D3 . F#3 .',
+      'C3 . G3 . A2 . E3 .', 'G2 . D3 . E2 . B2 .', 'D3 . A3 . D3 . F#3 .', 'G2 . D3 . G2 . . .'
+    ],
+    batterie: 'k . . h s . . h'
   }
 };
 
