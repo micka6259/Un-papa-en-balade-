@@ -72,6 +72,10 @@ PB.audio = {
       case 'glisse':  this.note(300 + Math.random() * 80, 0.08, 'triangle', 0.03); break;
       case 'envol':   [330, 440, 554, 660, 880].forEach((f, i) => this.note(f, 0.1, 'triangle', 0.06, i * 0.04)); break;
       case 'figure':  [523, 784, 1047, 1568].forEach((f, i) => this.note(f, 0.1, 'square', 0.04, i * 0.05)); break;
+      case 'sifflet': this.note(2100, 0.12, 'square', 0.035); this.note(2300, 0.3, 'square', 0.035, 0.14); break;
+      case 'foule':   for (let i = 0; i < 6; i++) this.note(300 + Math.random() * 500, 0.35, 'sawtooth', 0.012, i * 0.03); [523, 659, 784].forEach((f, i) => this.note(f, 0.2, 'triangle', 0.06, 0.1 + i * 0.08)); break;
+      case 'plouf':   this.note(180, 0.2, 'sine', 0.1); this.note(90, 0.3, 'sine', 0.08, 0.05); for (let i = 0; i < 4; i++) this.note(900 + Math.random() * 600, 0.05, 'sine', 0.04, 0.05 + i * 0.04); break;
+      case 'medaille': [523, 659, 784, 1047, 784, 1047].forEach((f, i) => this.note(f, i > 3 ? 0.35 : 0.14, 'square', 0.045, i * 0.11)); break;
       case 'feu':     this.note(80 + Math.random() * 60, 0.35, 'sawtooth', 0.03); break;
     }
   }

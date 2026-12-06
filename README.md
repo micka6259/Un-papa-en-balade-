@@ -16,6 +16,13 @@ Niveau 2 « Les fêtes » 🎉, 3 étapes (onglet *Niveau 2* sur l'écran des é
 - **Halloween** 🎃 : jardin aux citrouilles, cimetière, **ravins à traverser sur le balai de sorcière** 🧹 (touche l'écran pour voler, évite les chauves-souris et les ronces), manoir hanté, **couloir tout noir** (la lanterne 🏮 éclaire plus loin), cuisine aux chaudrons, marais. Ennemis : citrouilles, squelettes, chauves-souris, araignées. Bonus : les bonbons 🍬.
 - **Pâques** 🐣 : prairie, potager, chocolaterie, champ de tulipes, camp des lapins, cloches. **Chasse aux 10 œufs cachés** 🥚 (dans l'herbe, sur les bottes de foin, les nids, les champignons) et **œufs géants en chocolat** 🍫 à casser en tapant vite (surprise : points, un cœur et des œufs à lancer). Ennemis : les **lapins rouges** et les œufs pourris.
 
+Niveau 3 « Les grands sportifs » 🏅, 4 étapes (onglet *Niveau 3*). Devant chaque panneau **ÉPREUVE**, la course s'arrête et un **mini-jeu** commence, tout au toucher. Chaque mini-jeu donne une médaille 🥇🥈🥉 (l'or redonne un ❤️) :
+- **Football** ⚽ : on entre par les portes du grand stade, vestiaires, pelouse. Mini-jeux : **tirs au but** (3 tirs, vise loin du gardien) et **jongles** (touche quand le ballon arrive sur le pied). Ennemis : défenseurs qui taclent, ballons, drone-caméra. Bonus : le ballon ⚽.
+- **Athlé** 🏃 : la piste rouge. Mini-jeux : **100 mètres** (tape le plus vite possible), **javelot** (1 touche = la force, 2e touche = l'angle), **saut en longueur** (touche juste avant la planche, 2 essais). Ennemis : haies, poids, javelots, disques. Bonus : le témoin.
+- **Natation** 🏊 : bassins où l'on nage (pas besoin d'air). Mini-jeux : **plongeon** (touche en bas du rebond, puis tape pour les saltos) et **course de nage** (touche quand le curseur est dans le vert). Ennemis : canards gonflables, ballons de water-polo, frites. Bonus : le pistolet à eau.
+- **Gym** 🤸 : trampolines, poutres, chevaux d'arçons, barres. Mini-jeux : **poutre** (touche pour te redresser) et **enchaînement au sol** (touche quand l'étoile passe dans le rond). Ennemis : cerceaux, ballons de gym, rubans, massues. Bonus : les massues.
+Réglages des mini-jeux dans `js/sports.js` (`PB.MINIJEUX`).
+
 **Mode duo 👥 :** sur l'écran « Qui part en balade ? », touche *👥 En duo* puis deux personnages : le 1er court devant (c'est lui qui touche les pièges), le 2e le suit. Le duo garde les meilleurs pouvoirs des deux, plus une **spécialité** : des duos de la famille ont la leur (Les parents 💞, Papy et Mamie, Allez Lens !, Tonton et Tatie…), et les autres en ont une selon qui part ensemble (adulte + enfant : *Sur les épaules*, deux enfants : *Les copains*, deux adultes : *Main dans la main*). Liste et réglages dans `js/duos.js`.
 
 **Tirelire et personnages à débloquer :** les doudous ramassés vont dans la tirelire. Une fois sa carte trouvée, chaque personnage se débloque avec des doudous (enfants 300, adultes 500, papys et mamies 800) et a un pouvoir (voir `js/config.js`).
@@ -49,6 +56,8 @@ js/ui.js          les écrans et le HUD
 js/main.js        démarrage et commandes
 js/fetes.js       Niveau 2 : snowboard, balai, couloir noir, œufs (les actions spéciales)
 js/noel.js js/halloween.js js/paques.js   décors et ennemis du Niveau 2
+js/sports.js      Niveau 3 : les 9 mini-jeux, les médailles, les épreuves
+js/foot.js js/athle.js js/natation.js js/gym.js   décors et ennemis du Niveau 3
 js/audio.js       sons créés par le code
 js/storage.js     sauvegarde du record
 ```

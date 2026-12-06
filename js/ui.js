@@ -179,7 +179,7 @@ PB.ui = {
     this.montrer('cartes');
   },
 
-  /* monde = 1 (les balades) ou 2 (les fêtes : Noël, Halloween, Pâques) */
+  /* monde = 1 (les balades), 2 (les fêtes : Noël, Halloween, Pâques) ou 3 (les grands sportifs) */
   allerNiveaux(monde) {
     PB.musique.stop();
     const derniere = PB.jeu.partie && PB.ETAPES.find(e => e.id === PB.jeu.partie.etape);
@@ -274,7 +274,8 @@ PB.ui = {
     const coeurs = '❤️'.repeat(Math.max(0, P.coeurs)) + '🤍'.repeat(Math.max(0, P.coeursMax - P.coeurs));
     if (force || k.coeurs !== coeurs) { k.coeurs = coeurs; this.$('hud-coeurs').textContent = coeurs; }
     const dd = '🧸 ' + P.nbDoudous + (P.dore ? ' ⭐' : '') + ' ' + P.metiers.filter(o => o.pris).map(o => PB.METIERS[o.m].emoji).join('') +
-      (P.oeufsCaches && P.oeufsCaches.length ? ' 🥚' + P.nbOeufs + '/' + P.oeufsCaches.length : '');
+      (P.oeufsCaches && P.oeufsCaches.length ? ' 🥚' + P.nbOeufs + '/' + P.oeufsCaches.length : '') +
+      (P.epreuves && P.epreuves.length ? ' 🏅' + P.epreuves.filter(e => e.medaille).length + '/' + P.epreuves.length : '');
     if (force || k.dd !== dd) { k.dd = dd; this.$('hud-doudous').textContent = dd; }
     const pc = Math.min(100, Math.round(P.p.x / P.niv.fin * 100));
     if (force || k.pc !== pc) { k.pc = pc; this.$('hud-progres').style.width = pc + '%'; this.$('hud-auto').style.left = pc + '%'; }
@@ -304,6 +305,10 @@ PB.ui = {
     const OE = P.oeufsCaches || [];
     $('ligne-oeufs').classList.toggle('cache', !OE.length);
     if (OE.length) $('fin-oeufs').textContent = '🥚 ' + P.nbOeufs + ' / ' + OE.length + (P.nbOeufs === OE.length ? ' — panier complet ! 🧺' : '');
+    const EP = P.epreuves || [];
+    $('ligne-medailles').classList.toggle('cache', !EP.length);
+    if (EP.length) $('fin-medailles').textContent = EP.map(e => ({ or: '🥇', argent: '🥈', bronze: '🥉' }[e.medaille] || '➖')).join(' ') +
+      (EP.every(e => e.medaille === 'or') ? ' — que de l\'or ! 🏆' : '');
     $('ligne-metiers').classList.toggle('cache', !P.metiers.length);
     $('fin-metiers').textContent = P.nbMetiers + ' / ' + P.metiers.length + ' ' + P.metiers.filter(o => o.pris).map(o => PB.METIERS[o.m].emoji).join('') +
       (P.oeufsCaches && P.oeufsCaches.length ? ' 🥚' + P.nbOeufs + '/' + P.oeufsCaches.length : '');
@@ -320,8 +325,8 @@ PB.ui = {
     $('btn-suivant').classList.toggle('cache', !suivante);
     if (suivante) $('btn-suivant').textContent = 'Étape suivante : ' + suivante.nom + ' ▶';
     const monde = PB.ETAPES[i].monde || 1;
-    if (gagne && suivante && (suivante.monde || 1) !== monde) $('fin-sous').textContent = '🏆 Niveau 1 terminé ! Place au Niveau 2 : les fêtes 🎉';
-    if (gagne && !suivante) $('fin-sous').textContent = '🏆 Niveau 2 terminé ! Noël, Halloween et Pâques : bravo Papa et Fiston !';
+    if (gagne && suivante && (suivante.monde || 1) !== monde) $('fin-sous').textContent = monde === 1 ? '🏆 Niveau 1 terminé ! Place au Niveau 2 : les fêtes 🎉' : '🏆 Niveau 2 terminé ! Place au Niveau 3 : les grands sportifs 🏅';
+    if (gagne && !suivante) $('fin-sous').textContent = '🏆 Niveau 3 terminé ! Foot, athlétisme, natation et gym : vous êtes de grands champions !';
     $('fin-astuce').textContent = !gagne ? 'Astuce : saute un peu avant l\'obstacle.' :
       (P.etoiles < 2 ? '⭐⭐ : ramasse au moins 70 % des doudous.' : (P.etoiles < 3 ? '⭐⭐⭐ : trouve aussi le doudou doré (vers la piscine à balles !).' : 'Parfait ! Essaie un niveau plus difficile.'));
     this.montrer('fin');

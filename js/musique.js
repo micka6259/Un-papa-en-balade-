@@ -124,6 +124,58 @@ PB.MUSIQUES = {
       'G2 . D3 . G2 . D3 .', 'C3 . G3 . A2 . E3 .', 'D3 . A3 . D3 . A3 .', 'G2 . D3 . G2 . . .'
     ],
     batterie: 'k . h k s . h .'
+  },
+  /* ⚽ Football : hymne de stade, on tape dans les mains (ré majeur) */
+  foot: {
+    tempo: 136, lead: 'square', volLead: 0.045,
+    melodie: [
+      'D5 . D5 . F#5 . A5 .', 'A5 . B5 A5 F#5 . D5 .', 'E5 . E5 . G5 . B5 .', 'A5 - - . F#5 . A5 .',
+      'D6 . C#6 . B5 . A5 .', 'G5 . B5 . A5 . F#5 .', 'E5 . F#5 . G5 . E5 .', 'D5 - - . A4 . D5 .'
+    ],
+    basse: [
+      'D3 . A3 . D3 . A3 .', 'D3 . A3 . D3 . A3 .', 'A2 . E3 . A2 . E3 .', 'D3 . A3 . D3 . F#3 .',
+      'B2 . F#3 . B2 . F#3 .', 'G2 . D3 . G2 . D3 .', 'A2 . E3 . A2 . C#3 .', 'D3 . A3 . D3 . . .'
+    ],
+    batterie: 'k . s . k k s .'
+  },
+  /* 🏃 Athlétisme : rapide comme une course (la majeur) */
+  athle: {
+    tempo: 150, lead: 'square', volLead: 0.04,
+    melodie: [
+      'A4 C#5 E5 A5 E5 C#5 A4 .', 'B4 D5 F#5 B5 F#5 D5 B4 .', 'C#5 E5 A5 C#6 A5 E5 C#5 .', 'E5 - D5 - C#5 - B4 .',
+      'A5 . G#5 . F#5 . E5 .', 'F#5 . E5 . D5 . C#5 .', 'D5 . E5 . F#5 . G#5 .', 'A5 - - . E5 . A5 .'
+    ],
+    basse: [
+      'A2 . A3 . A2 . A3 .', 'B2 . B3 . B2 . B3 .', 'C#3 . C#4 . C#3 . C#4 .', 'E2 . E3 . E2 . E3 .',
+      'F#2 . F#3 . F#2 . F#3 .', 'D2 . D3 . D2 . D3 .', 'E2 . E3 . E2 . E3 .', 'A2 . E3 . A2 . . .'
+    ],
+    batterie: 'k h s h k h s h'
+  },
+  /* 🏊 Natation : ça ondule comme l'eau (mi bémol majeur, notée en ré dièse) */
+  natation: {
+    tempo: 118, lead: 'triangle', volLead: 0.09,
+    melodie: [
+      'D#5 . G5 . A#5 . G5 .', 'G#5 . A#5 . C6 . A#5 .', 'G5 . D#5 . F5 . G5 .', 'F5 - - . . . A#4 .',
+      'C6 . A#5 . G#5 . G5 .', 'F5 . G5 . G#5 . A#5 .', 'G5 . F5 . D#5 . D5 .', 'D#5 - - . A#4 . D#5 .'
+    ],
+    basse: [
+      'D#3 . A#3 . D#3 . A#3 .', 'G#2 . D#3 . G#2 . D#3 .', 'D#3 . A#3 . C3 . G3 .', 'A#2 . F3 . A#2 . F3 .',
+      'G#2 . D#3 . G#2 . D#3 .', 'A#2 . F3 . A#2 . F3 .', 'C3 . G3 . A#2 . F3 .', 'D#3 . A#3 . D#3 . . .'
+    ],
+    batterie: 'k . . h s . . h'
+  },
+  /* 🤸 Gymnastique : une valse qui tourne (do majeur) */
+  gym: {
+    tempo: 126, lead: 'cloche', volLead: 0.07,
+    melodie: [
+      'C5 . E5 . G5 . E5 .', 'F5 . A5 . C6 . A5 .', 'G5 . B5 . D6 . B5 .', 'C6 - - . G5 . E5 .',
+      'A5 . G5 . F5 . E5 .', 'D5 . E5 . F5 . A5 .', 'G5 . F5 . E5 . D5 .', 'C5 - - . G4 . C5 .'
+    ],
+    basse: [
+      'C3 . G3 . C3 . G3 .', 'F2 . C3 . F2 . C3 .', 'G2 . D3 . G2 . D3 .', 'C3 . G3 . C3 . E3 .',
+      'A2 . E3 . A2 . E3 .', 'D3 . A3 . D3 . A3 .', 'G2 . D3 . G2 . B2 .', 'C3 . G3 . C3 . . .'
+    ],
+    batterie: 'k . h . s . h .'
   }
 };
 

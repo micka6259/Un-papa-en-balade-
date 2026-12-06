@@ -84,6 +84,33 @@ PB.ETAPES = [
     { qui: 'Papa', texte: 'Oui, et sur les nids et les champignons. Mais attention aux lapins rouges : ils sont très méchants !' },
     { qui: 'Papa', texte: "Il y a aussi des œufs géants en chocolat 🍫 : quand tu es devant, TAPE vite pour les casser !" },
     { qui: 'Fiston', texte: "Et à l'intérieur, il y a une surprise ! Miam !" }
+  ] },
+
+  /* ===== NIVEAU 3 : LES GRANDS SPORTIFS 🏅 (monde: 3) ===== */
+  { id: 'foot', monde: 3, nom: 'Football', ville: 'Le grand stade', emoji: '⚽', dialogue: [
+    { qui: 'Fiston', texte: 'Papa ! Regarde le grand stade ! On va jouer au foot ?' },
+    { qui: 'Papa', texte: "Oui ! On entre par les portes du stade, on passe par les vestiaires, et en avant sur la pelouse !" },
+    { qui: 'Papa', texte: 'Attention aux défenseurs qui taclent, aux ballons et au drone-caméra qui vole !' },
+    { qui: 'Fiston', texte: 'Et devant les panneaux ÉPREUVE, il y a des mini-jeux : les tirs au but et les jongles ⚽' },
+    { qui: 'Papa', texte: 'Une médaille d\'or 🥇 te redonne un ❤️. Le doudou doré est au-dessus d\'une cage de but !' }
+  ] },
+  { id: 'athle', monde: 3, nom: 'Athlé', ville: 'La piste rouge', emoji: '🏃', dialogue: [
+    { qui: 'Papa', texte: "Sur la piste d'athlétisme, il y a trois épreuves : la course, le lancer et le saut !" },
+    { qui: 'Fiston', texte: 'Pour la course, je tape TRÈS vite sur l\'écran pour courir plus vite que les autres 🏃' },
+    { qui: 'Papa', texte: 'Pour le javelot : une touche pour la force, une touche pour l\'angle. Pour le saut : touche juste avant la planche !' },
+    { qui: 'Fiston', texte: 'Et sur la piste, je saute les haies et je me baisse sous les javelots !' }
+  ] },
+  { id: 'natation', monde: 3, nom: 'Natation', ville: 'La piscine', emoji: '🏊', dialogue: [
+    { qui: 'Fiston', texte: 'La piscine ! Est-ce qu\'il faut le masque et la bouteille comme à la mer ?' },
+    { qui: 'Papa', texte: 'Non, ici on nage tout seul ! Dans les bassins, touche l\'écran pour nager vers le haut 🏊' },
+    { qui: 'Papa', texte: 'Méfie-toi des canards gonflables, des ballons de water-polo et des frites qui volent !' },
+    { qui: 'Fiston', texte: 'Et les épreuves : le plongeon avec des saltos, et la course de nage en rythme !' }
+  ] },
+  { id: 'gym', monde: 3, nom: 'Gym', ville: 'Le gymnase', emoji: '🤸', dialogue: [
+    { qui: 'Papa', texte: 'Dernière discipline : la gymnastique ! Trampolines, poutres, chevaux d\'arçons et barres.' },
+    { qui: 'Fiston', texte: 'Sur la poutre, je touche l\'écran pour me redresser quand je penche !' },
+    { qui: 'Papa', texte: 'Et pour l\'enchaînement au sol, touche quand l\'étoile passe dans le rond : les juges regardent ⭐' },
+    { qui: 'Fiston', texte: 'Attention aux cerceaux qui roulent et aux massues qui tombent ! Allez, champion !' }
   ] }
 ];
 
@@ -159,6 +186,7 @@ PB.TUTO = [
   ['🏂', 'Niveau 2 · Noël : ramasse le <b>snowboard</b> avant la piste pour filer à toute vitesse. Saute sur les <b>tremplins</b> et appuie sur <b>⬇ en l\'air</b> pour une figure !'],
   ['🧹', 'Niveau 2 · Halloween : prends le <b>balai de sorcière</b> avant chaque ravin, puis <b>touche l\'écran pour voler</b>. Évite les chauves-souris et les ronces au fond ! La <b>lanterne</b> 🏮 éclaire le couloir noir.'],
   ['🍫', 'Niveau 2 · Pâques : trouve les <b>10 œufs cachés</b> 🥚, et devant un <b>œuf géant en chocolat</b>, <b>tape vite</b> pour le casser : surprise !'],
+  ['🏅', 'Niveau 3 · Les grands sportifs : devant chaque panneau <b>ÉPREUVE</b>, un <b>mini-jeu</b> commence (tirs au but, course, javelot, plongeon, poutre…). Tout se joue en <b>touchant l\'écran</b>. Médaille d\'<b>or</b> 🥇 = +1 ❤️ !'],
   ['🕳️', 'Attention aux <b>trous</b> dans le sol : saute par-dessus, sinon tu perds un ❤️.'],
   ['🔧', 'À Little Cabana, ramasse l\'<b>objet de chaque métier</b> : ton personnage met le chapeau du métier !'],
   ['🎯', 'Quand le <b>bouton jaune</b> apparaît, touche-le (ou touche X / →) pour <b>lancer</b> ton objet : le piège fait POUF ! 🥖 ✈️ 🥕 🪄'],

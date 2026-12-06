@@ -731,11 +731,135 @@ PB.NIVEAUX.paques = {
 };
 
 /* =========================================================
+   NIVEAU 3 : LES GRANDS SPORTIFS 🏅
+   Les adversaires et les doudous sont placés tout seuls par
+   niveauSport() : un adversaire tous les ~170 pixels, jamais
+   près d'une ÉPREUVE (mini-jeu), d'un bassin ou d'un trampoline.
+   ========================================================= */
+function niveauSport(n) {
+  const TYPES = ['cornet', 'ballon', 'cornet', 'ballonVol', 'glace', 'ballon', 'cornet', 'ballonVol'];
+  const DIFF = [1, 1, 2, 1, 2, 1, 3, 2];
+  const loin = (x, l, m) => (l || []).every(e => x < e.x - m || x > e.x + (e.w || 0) + m);
+  const trampos = n.plateformes.filter(pl => pl.type === 'trampoline');
+  n.obstacles = []; n.doudous = [];
+  let i = 0;
+  n.zones.slice(1).forEach(z => {
+    for (let x = z.de + 110; x < Math.min(z.a - 50, n.fin - 220); x += 170) {
+      if (!loin(x, n.epreuves, 170) || !loin(x, n.eaux, 50) || !loin(x, trampos, 80)) continue;
+      n.obstacles.push({ t: TYPES[i % TYPES.length], x, d: DIFF[i % DIFF.length] });
+      n.doudous.push.apply(n.doudous, arcDoudous(x));
+      if (loin(x + 85, n.epreuves, 120)) n.doudous.push.apply(n.doudous, ligneDoudous(x + 70, 2, 8));
+      i++;
+    }
+  });
+  n.plateformes.forEach(pl => { if (pl.type !== 'trampoline') n.doudous.push.apply(n.doudous, ligneDoudous(pl.x + 6, Math.max(1, Math.floor(pl.w / 16)), PB.CONFIG.SOL - pl.y + 8)); });
+  (n.eaux || []).forEach(e => { for (let x = e.x + 40; x < e.x + e.w - 30; x += 34) n.doudous.push({ x, h: 40 + ((x / 34) % 3 | 0) * 14 }); });
+  n.doudous.push.apply(n.doudous, ligneDoudous(150, 4, 8));
+  n.cartes = []; n.sansMur = true; n.plafond = false;
+  return n;
+}
+const PELOUSE = { fond: '#2b5aa8', bas: '#4f9a3f', sol: 'pelouse', motif: 'tribunes' };
+const PISTE = { fond: '#2b5aa8', bas: '#5fae4e', sol: 'piste', motif: 'stadeAthle' };
+const BASSIN = { fond: '#e8f4fb', bas: '#c9d3df', sol: 'carrelage', motif: 'piscine' };
+const GYMNASE = { fond: '#f3e2c4', bas: '#d9b077', sol: 'parquetGym', motif: 'gymnase' };
+const zone = (de, id, style, plus) => Object.assign({ de, a: de + 700, id }, style, plus || {});
+
+/* ⚽ FOOTBALL : on entre par le grand stade */
+PB.NIVEAUX.foot = niveauSport({
+  nom: 'Football', fin: 6300, facade: 'facadeStade', dehors: 'dehorsStade',
+  zones: [
+    { de: 0, a: 700, id: 'dehors' },
+    zone(700, 'vestiaires', { fond: '#d6dde6', bas: '#8a8f98', sol: 'beton', motif: 'vestiaires', plafond: 'neons' }),
+    zone(1400, 'pelouse', PELOUSE), zone(2100, 'penalty', PELOUSE), zone(2800, 'entrainement', PELOUSE),
+    zone(3500, 'jongles', PELOUSE), zone(4200, 'tribunes', PELOUSE),
+    zone(4900, 'vestiaires2', { fond: '#d6dde6', bas: '#8a8f98', sol: 'beton', motif: 'vestiaires', plafond: 'neons' }),
+    Object.assign(zone(5600, 'finale', PELOUSE), { a: 6900 })
+  ],
+  epreuves: [{ x: 2450, jeu: 'penalty' }, { x: 3850, jeu: 'jongles' }],
+  plateformes: [
+    { x: 900, y: 128, w: 44, type: 'banc' }, { x: 1150, y: 112, w: 30, type: 'casiers' },
+    { x: 1600, y: 112, w: 44, type: 'cage' }, { x: 1880, y: 128, w: 44, type: 'banc' },
+    { x: 2950, y: 110, w: 44, type: 'cage' }, { x: 3250, y: 126, w: 50, type: 'panneauPub' },
+    { x: 4400, y: 108, w: 44, type: 'cage' }, { x: 4680, y: 126, w: 50, type: 'panneauPub' },
+    { x: 5100, y: 128, w: 44, type: 'banc' }, { x: 5350, y: 112, w: 30, type: 'casiers' },
+    { x: 5900, y: 120, w: 36, type: 'podium' }
+  ],
+  dore: { x: 4422, h: 86 },     /* au-dessus de la cage de but : saute depuis la barre ! */
+  decors: [{ type: 'bancTouche', x: 2150 }, { type: 'bancTouche', x: 4950 }, { type: 'coupe', x: 6300 }],
+  bonus: [{ x: 250, h: 12, type: 'footBall' }]
+});
+
+/* 🏃 ATHLÉTISME : course, lancer, saut */
+PB.NIVEAUX.athle = niveauSport({
+  nom: 'Athlétisme', fin: 6300, facade: 'facadeAthle', dehors: 'dehorsStade',
+  zones: [
+    { de: 0, a: 700, id: 'dehors' },
+    zone(700, 'echauffement', PISTE), zone(1400, 'course', PISTE), zone(2100, 'haies', PISTE),
+    zone(2800, 'lancer', PISTE), zone(3500, 'hauteur', PISTE), zone(4200, 'saut', PISTE, { sol: 'piste' }),
+    zone(4900, 'relais', PISTE), Object.assign(zone(5600, 'podium', PISTE), { a: 6900 })
+  ],
+  epreuves: [{ x: 1750, jeu: 'course' }, { x: 3150, jeu: 'lancer' }, { x: 4550, jeu: 'saut' }],
+  plateformes: [
+    { x: 900, y: 138, w: 16, type: 'plotsDepart' }, { x: 1150, y: 122, w: 50, type: 'tribuneBanc' },
+    { x: 2300, y: 128, w: 44, type: 'tapisSaut' }, { x: 2600, y: 118, w: 50, type: 'tribuneBanc' },
+    { x: 3694, y: 134, w: 76, type: 'tapisSaut' }, { x: 3950, y: 116, w: 44, type: 'tapisSaut' },
+    { x: 5000, y: 138, w: 16, type: 'plotsDepart' }, { x: 5250, y: 120, w: 50, type: 'tribuneBanc' }
+  ],
+  dore: { x: 3972, h: 90 },     /* au-dessus du grand tapis de saut */
+  decors: [{ type: 'sautoirDecor', x: 3700 }, { type: 'podiumFinal', x: 6300 }],
+  bonus: [{ x: 250, h: 12, type: 'temoin' }]
+});
+
+/* 🏊 NATATION : la grande piscine (on nage sans matériel) */
+PB.NIVEAUX.natation = niveauSport({
+  nom: 'Natation', fin: 6300, facade: 'facadePiscine', dehors: 'dehorsPiscine', piscine: true,
+  zones: [
+    { de: 0, a: 700, id: 'dehors' },
+    zone(700, 'hall', BASSIN, { motif: 'hallPiscine' }), zone(1400, 'bassin1', BASSIN), zone(2100, 'plongeoir', BASSIN),
+    zone(2800, 'bassin2', BASSIN), zone(3500, 'nage', BASSIN), zone(4200, 'toboggan', BASSIN),
+    zone(4900, 'bassin3', BASSIN), Object.assign(zone(5600, 'fin', BASSIN), { a: 6900 })
+  ],
+  eaux: [{ x: 1520, w: 420 }, { x: 2900, w: 520 }, { x: 4450, w: 360 }, { x: 5050, w: 400 }],
+  epreuves: [{ x: 2450, jeu: 'plongeon' }, { x: 3850, jeu: 'nage' }],
+  plateformes: [
+    { x: 900, y: 136, w: 32, type: 'transat' }, { x: 1200, y: 136, w: 32, type: 'transat' },
+    { x: 1470, y: 138, w: 14, type: 'plot' }, { x: 2650, y: 100, w: 40, type: 'tremplinPiscine' },
+    { x: 2860, y: 138, w: 14, type: 'plot' }, { x: 4410, y: 138, w: 14, type: 'plot' },
+    { x: 5700, y: 136, w: 32, type: 'transat' }
+  ],
+  dore: { x: 2672, h: 96 },     /* tout en haut du grand plongeoir */
+  decors: [{ type: 'coinBouees', x: 1000 }, { type: 'toboggan', x: 4250 }, { type: 'coinBouees', x: 5820 }, { type: 'podiumFinal', x: 6300 }],
+  bonus: [{ x: 250, h: 12, type: 'eau' }]
+});
+
+/* 🤸 GYMNASTIQUE : le grand gymnase */
+PB.NIVEAUX.gym = niveauSport({
+  nom: 'Gymnastique', fin: 6300, facade: 'facadeGymnase', dehors: 'dehorsGymnase',
+  zones: [
+    { de: 0, a: 700, id: 'dehors' },
+    zone(700, 'gymnase', GYMNASE), zone(1400, 'agres', GYMNASE), zone(2100, 'poutre', GYMNASE),
+    zone(2800, 'trampolines', GYMNASE, { sol: 'praticable' }), zone(3500, 'sol', GYMNASE, { sol: 'praticable' }),
+    zone(4200, 'barres', GYMNASE), zone(4900, 'cordes', GYMNASE), Object.assign(zone(5600, 'fin', GYMNASE), { a: 6900 })
+  ],
+  epreuves: [{ x: 2450, jeu: 'poutre' }, { x: 3850, jeu: 'sol' }],
+  plateformes: [
+    { x: 900, y: 134, w: 40, type: 'tapis' }, { x: 1150, y: 124, w: 34, type: 'cheval' },
+    { x: 1550, y: 120, w: 60, type: 'poutre' }, { x: 1850, y: 122, w: 34, type: 'cheval' },
+    { x: 2950, w: 30, type: 'trampoline' }, { x: 3150, y: 104, w: 40, type: 'tapis' },
+    { x: 4300, y: 118, w: 60, type: 'poutre' }, { x: 4600, y: 108, w: 30, type: 'barres' },
+    { x: 5000, w: 30, type: 'trampoline' }, { x: 5150, y: 112, w: 40, type: 'tapis' }, { x: 5400, y: 124, w: 34, type: 'cheval' }
+  ],
+  dore: { x: 4615, h: 98 },     /* au-dessus des barres */
+  decors: [{ type: 'anneaux', x: 4380 }, { type: 'cordeGym', x: 5260 }, { type: 'cordeGym', x: 5300 }, { type: 'juges', x: 5760 }, { type: 'podiumFinal', x: 6300 }],
+  bonus: [{ x: 250, h: 12, type: 'massue' }]
+});
+
+/* =========================================================
    NIVEAUX PLUS LONGS : on ajoute un morceau de parcours
    à la fin de chaque décor (sauf le dehors et le dernier).
    longueur = taille du morceau ajouté (en pixels du jeu)
    ========================================================= */
-PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 550, nausicaa: 550, noel: 550, halloween: 550, paques: 550 };
+PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 550, nausicaa: 550, noel: 550, halloween: 550, paques: 550, foot: 550, athle: 550, natation: 550, gym: 550 };
 
 (function allongerTout() {
   const TYPES = ['cornet', 'ballon', 'ballonVol', 'glace', 'ballon', 'cornet', 'ballonVol'];
@@ -749,7 +873,7 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 5
     const bouge = o => { o.x = dec(o.x); return o; };
     niv.zones.forEach(z => { z.de = dec(z.de); z.a = dec(z.a); });
     niv.zones[0].de = 0;
-    ['plateformes', 'obstacles', 'doudous', 'decors', 'enigmes', 'bonus', 'eaux', 'portes', 'vols', 'glisses', 'geants', 'oeufsCaches'].forEach(k => (niv[k] || []).forEach(bouge));
+    ['plateformes', 'obstacles', 'doudous', 'decors', 'enigmes', 'bonus', 'eaux', 'portes', 'vols', 'glisses', 'geants', 'oeufsCaches', 'epreuves'].forEach(k => (niv[k] || []).forEach(bouge));
     bouge(niv.dore);
     (niv.cartes || []).forEach(bouge);
     niv.fin = dec(niv.fin);
@@ -763,7 +887,7 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 5
       }
       /* un cœur ❤️ pour récupérer une vie, un morceau sur trois */
       if (n % 3 === 1) niv.bonus.push({ x: s + L - 60, h: 14, type: 'coeur' });
-      const arme = { kiabi: 'baguette', chapelier: 'lapin', denain: 'foot', tortuga: 'balles', nausicaa: 'bulles', noel: 'neige', halloween: 'bonbons', paques: 'choco' }[id];
+      const arme = { kiabi: 'baguette', chapelier: 'lapin', denain: 'foot', tortuga: 'balles', nausicaa: 'bulles', noel: 'neige', halloween: 'bonbons', paques: 'choco', foot: 'footBall', athle: 'temoin', natation: 'eau', gym: 'massue' }[id];
       if (n % 3 === 0 && arme) {
         niv.bonus.push({ x: s + 60, h: 12, type: arme });
       }
@@ -795,6 +919,7 @@ PB.DIFFICULTE = { ESPACE: 520, LARGEUR_TROU: 30 };
       !(niv.portes || []).some(e => e.x > a - 90 && e.x < b + 90) &&
       !(niv.vols || []).concat(niv.glisses || []).some(e => e.x - 80 < b && e.x + e.w + 60 > a) &&
       !(niv.geants || []).concat(niv.oeufsCaches || []).some(e => Math.abs(e.x - (a + b) / 2) < 90) &&
+      !(niv.epreuves || []).some(e => e.x > a - 150 && e.x < b + 180) &&
       Math.abs(niv.dore.x - (a + b) / 2) > 70;
     let x = 900, n = 0;
     while (x < niv.fin - 250) {
