@@ -745,7 +745,8 @@ function niveauSport(n) {
   let i = 0;
   n.zones.slice(1).forEach(z => {
     for (let x = z.de + 110; x < Math.min(z.a - 50, n.fin - 220); x += 170) {
-      if (!loin(x, n.epreuves, 170) || !loin(x, n.eaux, 50) || !loin(x, trampos, 80)) continue;
+      if (!loin(x, n.epreuves, 170) || !loin(x, n.eaux, 50) || !loin(x, trampos, 80) || !loin(x, n.vols, 60)) continue;
+      if (!loin(x, n.glisses, 40)) { n.doudous.push.apply(n.doudous, arcDoudous(x)); continue; }   /* balade sur un animal : que des doudous */
       n.obstacles.push({ t: TYPES[i % TYPES.length], x, d: DIFF[i % DIFF.length] });
       n.doudous.push.apply(n.doudous, arcDoudous(x));
       if (loin(x + 85, n.epreuves, 120)) n.doudous.push.apply(n.doudous, ligneDoudous(x + 70, 2, 8));
@@ -753,6 +754,7 @@ function niveauSport(n) {
     }
   });
   n.plateformes.forEach(pl => { if (pl.type !== 'trampoline') n.doudous.push.apply(n.doudous, ligneDoudous(pl.x + 6, Math.max(1, Math.floor(pl.w / 16)), PB.CONFIG.SOL - pl.y + 8)); });
+  (n.vols || []).forEach(e => { for (let x = e.x + 50; x < e.x + e.w - 30; x += 40) n.doudous.push({ x, h: 46 + ((x / 40) % 3 | 0) * 16 }); });
   (n.eaux || []).forEach(e => { for (let x = e.x + 40; x < e.x + e.w - 30; x += 34) n.doudous.push({ x, h: 40 + ((x / 34) % 3 | 0) * 14 }); });
   n.doudous.push.apply(n.doudous, ligneDoudous(150, 4, 8));
   n.cartes = []; n.sansMur = true; n.plafond = false;
@@ -909,10 +911,11 @@ PB.NIVEAUX.golf = niveauSport({
    ========================================================= */
 PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 550, nausicaa: 550, noel: 550, halloween: 550, paques: 550, foot: 550, athle: 550, natation: 550, gym: 550, urbain: 550, golf: 550 };
 
-(function allongerTout() {
+PB.allongerTout = function (ids) {
   const TYPES = ['cornet', 'ballon', 'ballonVol', 'glace', 'ballon', 'cornet', 'ballonVol'];
   const DIFF = [1, 2, 1, 3, 1, 2, 2];
-  for (const id in PB.ALLONGER) {
+  for (const id of ids) {
+    if (!PB.ALLONGER[id] || !PB.NIVEAUX[id]) continue;
     const niv = PB.NIVEAUX[id], L = PB.ALLONGER[id];
     /* points où on insère : fin de chaque décor, si rien ne passe par-dessus (escalator, passerelle…) */
     const points = niv.zones.slice(1, -1).map(z => z.a)
@@ -935,13 +938,16 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 5
       }
       /* un cœur ❤️ pour récupérer une vie, un morceau sur trois */
       if (n % 3 === 1) niv.bonus.push({ x: s + L - 60, h: 14, type: 'coeur' });
-      const arme = { kiabi: 'baguette', chapelier: 'lapin', denain: 'foot', tortuga: 'balles', nausicaa: 'bulles', noel: 'neige', halloween: 'bonbons', paques: 'choco', foot: 'footBall', athle: 'temoin', natation: 'eau', gym: 'massue', urbain: 'frisbee', golf: 'golfBalle' }[id];
+      const arme = PB.ARME_ETAPE[id];
       if (n % 3 === 0 && arme) {
         niv.bonus.push({ x: s + 60, h: 12, type: arme });
       }
     });
   }
-})();
+};
+/* l'objet à lancer donné dans les morceaux ajoutés, pour chaque étape */
+PB.ARME_ETAPE = { kiabi: 'baguette', chapelier: 'lapin', denain: 'foot', tortuga: 'balles', nausicaa: 'bulles', noel: 'neige', halloween: 'bonbons', paques: 'choco', foot: 'footBall', athle: 'temoin', natation: 'eau', gym: 'massue', urbain: 'frisbee', golf: 'golfBalle' };
+PB.allongerTout(Object.keys(PB.ALLONGER));
 
 /* =========================================================
    PLUS DIFFICILE  ✏️ : des TROUS à sauter et des PANNEAUX
@@ -951,9 +957,9 @@ PB.ALLONGER = { cabana: 550, chapelier: 500, kiabi: 750, denain: 600, tortuga: 5
    ESPACE = distance mini entre deux de ces passages.
    ========================================================= */
 PB.DIFFICULTE = { ESPACE: 520, LARGEUR_TROU: 30 };
-(function ajouterTrousEtPanneaux() {
+PB.ajouterTrousEtPanneaux = function (ids) {
   const D = PB.DIFFICULTE;
-  for (const id in PB.NIVEAUX) {
+  for (const id of ids) {
     const niv = PB.NIVEAUX[id];
     niv.trous = [];
     const libre = (a, b) =>
@@ -978,7 +984,7 @@ PB.DIFFICULTE = { ESPACE: 520, LARGEUR_TROU: 30 };
           niv.trous.push({ x: a, w: D.LARGEUR_TROU, d });
           niv.doudous = niv.doudous.filter(k => !(k.h < 20 && k.x > a - 6 && k.x < b + 6));
           niv.doudous.push({ x: a + D.LARGEUR_TROU / 2, h: 34 });   /* un doudou au-dessus du trou */
-        } else {
+        } else if (!(niv.gravite < 1)) {                              /* pas de panneau quand on flotte (Lune, planète) */
           niv.obstacles.push({ t: 'barre', x: a + 6, d });
           niv.doudous = niv.doudous.filter(k => !(k.h > 14 && Math.abs(k.x - a - 6) < 16));
           niv.doudous.push({ x: a + 6, h: 5 });                       /* un doudou à ramasser en dessous */
@@ -987,4 +993,5 @@ PB.DIFFICULTE = { ESPACE: 520, LARGEUR_TROU: 30 };
       } else x += 40;
     }
   }
-})();
+};
+PB.ajouterTrousEtPanneaux(Object.keys(PB.NIVEAUX));

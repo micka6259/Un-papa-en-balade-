@@ -503,8 +503,8 @@ PB.jeu.avantPhysique = function (P, dt) {
 /* dans une piscine, on nage sans manquer d'air */
 const respirerAvantSports = PB.jeu.respirer;
 PB.jeu.respirer = function (P, dt, eau) {
-  if (!P.niv.piscine) return respirerAvantSports.call(this, P, dt, eau);
-  if (eau && !P.dansLEau) PB.ui.annonce('🏊 À l\'eau ! Touche l\'écran pour nager · attention aux bouées');
+  if (!P.niv.piscine && !P.niv.eauLibre) return respirerAvantSports.call(this, P, dt, eau);
+  if (eau && !P.dansLEau) PB.ui.annonce(P.niv.annonceEau || '🏊 À l\'eau ! Touche l\'écran pour nager · attention aux bouées');
   P.dansLEau = eau;
   return false;
 };

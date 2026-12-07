@@ -128,6 +128,10 @@ PB.ETAPES = [
 
 /* Énigmes du Chapelier Fou : la première réponse est la bonne
    (le jeu mélange l'ordre des réponses tout seul) */
+/* le nom de chaque niveau (pour les messages de fin) ✏️ */
+PB.NOMS_MONDES = { 1: 'les balades 🚗', 2: 'les fêtes 🎉', 3: 'les grands sportifs 🏅', 4: 'l\'espace 🚀', 5: 'le grand voyage ✈️',
+  6: 'les animaux du monde 🦁', 7: 'le voyage dans le temps 🦖', 8: 'tout petit dans la maison 🐜', 9: 'les métiers 🚒' };
+
 PB.ENIGMES = [
   /* faciles (4 ans) : en mode Facile, on ne tombe que sur celles-ci */
   { q: 'Quel animal fait « Meuh »\u00a0?', r: ['🐄 La vache', '🐶 Le chien', '🦆 Le canard'], facile: true },

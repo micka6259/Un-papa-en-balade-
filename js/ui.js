@@ -179,7 +179,7 @@ PB.ui = {
     this.montrer('cartes');
   },
 
-  /* monde = 1 (les balades), 2 (les fêtes : Noël, Halloween, Pâques) ou 3 (les grands sportifs) */
+  /* monde = le numéro du niveau (1 à 9, voir PB.NOMS_MONDES dans data/textes.js) */
   allerNiveaux(monde) {
     PB.musique.stop();
     const derniere = PB.jeu.partie && PB.ETAPES.find(e => e.id === PB.jeu.partie.etape);
@@ -189,6 +189,7 @@ PB.ui = {
     document.querySelectorAll('[data-monde]').forEach(b => {
       b.classList.toggle('actif', Number(b.dataset.monde) === monde);
       b.onclick = () => { PB.audio.jouer('blip'); this.allerNiveaux(Number(b.dataset.monde)); };
+      if (Number(b.dataset.monde) === monde && b.parentNode) setTimeout(() => { const o = b.parentNode; o.scrollLeft += b.getBoundingClientRect().left - o.getBoundingClientRect().left - (o.clientWidth - b.offsetWidth) / 2; }, 30);   /* on fait défiler seulement la barre d'onglets */
     });
     const liste = this.$('liste-etapes');
     liste.innerHTML = '';
@@ -325,8 +326,9 @@ PB.ui = {
     $('btn-suivant').classList.toggle('cache', !suivante);
     if (suivante) $('btn-suivant').textContent = 'Étape suivante : ' + suivante.nom + ' ▶';
     const monde = PB.ETAPES[i].monde || 1;
-    if (gagne && suivante && (suivante.monde || 1) !== monde) $('fin-sous').textContent = monde === 1 ? '🏆 Niveau 1 terminé ! Place au Niveau 2 : les fêtes 🎉' : '🏆 Niveau 2 terminé ! Place au Niveau 3 : les grands sportifs 🏅';
-    if (gagne && !suivante) $('fin-sous').textContent = '🏆 Niveau 3 terminé ! Foot, athlé, natation, gym, sports urbains et golf : vous êtes de grands champions !';
+    const sm = suivante && (suivante.monde || 1);
+    if (gagne && suivante && sm !== monde) $('fin-sous').textContent = '🏆 Niveau ' + monde + ' terminé ! Place au Niveau ' + sm + ' : ' + (PB.NOMS_MONDES[sm] || '');
+    if (gagne && !suivante) $('fin-sous').textContent = '🏆 Dernier niveau terminé ! Vous avez fini tout le jeu : bravo Papa et Fiston !';
     $('fin-astuce').textContent = !gagne ? 'Astuce : saute un peu avant l\'obstacle.' :
       (P.etoiles < 2 ? '⭐⭐ : ramasse au moins 70 % des doudous.' : (P.etoiles < 3 ? '⭐⭐⭐ : trouve aussi le doudou doré (vers la piscine à balles !).' : 'Parfait ! Essaie un niveau plus difficile.'));
     this.montrer('fin');
