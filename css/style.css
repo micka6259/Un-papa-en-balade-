@@ -46,8 +46,9 @@ h2 { font-size: clamp(10px, 2.3vw, 16px); color: #ff3d8b; line-height: 1.4; }
 .carte-perso .prix { color: #c2410c; }
 #tirelire b { color: #ff3d8b; }
 /* onglets Niveau 1 / Niveau 2 */
-.onglets { display: flex; gap: 6px; justify-content: flex-start; margin: 0 0 8px; overflow-x: auto; max-width: 100%; min-width: 0; align-self: stretch; box-sizing: border-box; padding: 3px; scrollbar-width: thin; }
-.onglets button { flex: 0 0 auto; white-space: nowrap; font-size: 11px; padding: 6px 9px; }
+.onglets { display: grid; grid-template-columns: repeat(5, auto); gap: 4px; justify-content: center; margin: 0 0 6px; padding: 3px; }   /* les 9 niveaux toujours visibles, sur 2 lignes */
+.onglets button { white-space: nowrap; font-size: clamp(9px, 1.35vw, 11px); padding: 4px 6px; }
+@media (max-width: 760px) { .onglets { grid-template-columns: repeat(3, auto); } }   /* petit téléphone : 3 lignes de 3 */
 .onglets button { opacity: 0.6; }
 .onglets button.actif { opacity: 1; outline: 3px solid #ffd23f; }
 #liste-etapes { display: flex; gap: clamp(6px, 1.5vw, 12px); justify-content: center; flex-wrap: wrap; }

@@ -189,7 +189,7 @@ PB.ui = {
     document.querySelectorAll('[data-monde]').forEach(b => {
       b.classList.toggle('actif', Number(b.dataset.monde) === monde);
       b.onclick = () => { PB.audio.jouer('blip'); this.allerNiveaux(Number(b.dataset.monde)); };
-      if (Number(b.dataset.monde) === monde && b.parentNode) setTimeout(() => { const o = b.parentNode; o.scrollLeft += b.getBoundingClientRect().left - o.getBoundingClientRect().left - (o.clientWidth - b.offsetWidth) / 2; }, 30);   /* on fait défiler seulement la barre d'onglets */
+     
     });
     const liste = this.$('liste-etapes');
     liste.innerHTML = '';
