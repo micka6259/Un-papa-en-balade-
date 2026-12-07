@@ -1,7 +1,7 @@
 # 🚗 Papa en balade – Les après-midi de jeux
 
 Petit jeu de course et de saut en pixel art, dans le navigateur (téléphone en paysage, tablette, ordinateur).
-*Version actuelle : 28 (6 nouveaux niveaux : l'espace 🚀, le voyage ✈️, les animaux 🦁, le temps 🦖, tout petit 🐜 et les métiers 🚒).*
+*Version actuelle : 29 (Niveaux 4 à 9 : 3 mini-jeux dans chaque étape, 72 mini-jeux en tout).*
 Papa et Fiston partent de leur maison de Lille et traversent les lieux de jeux de la région.
 
 Niveau 1 « Les après-midi de jeux », 6 étapes :
@@ -34,6 +34,8 @@ Réglages des mini-jeux dans `js/sports.js` (`PB.MINIJEUX`), des parcours dans `
 - **Niveau 8 · Tout petit dans la maison** 🐜 (`js/petit.js`) : rétrécis par la machine de Papa ! La **cuisine** (mini-jeu *les miettes*), la **chambre** (mini-jeu *la tour de cubes* ; le lit fait trampoline, gare à l'aspirateur robot), la **salle de bain** (mini-jeu *les bulles de savon* ; on nage dans les flaques) et le **jardin** (herbe géante, champignons trampolines). Objet à lancer : les petits pois 🟢.
 - **Niveau 9 · Les métiers** 🚒 (`js/metiers.js`) : **pompier** (mini-jeu *éteindre le feu* ; coussins de saut trampolines), **docteur** des doudous (mini-jeu *écouter le cœur*), **boulanger** (mini-jeu *le grand gâteau*) et **policier** (mini-jeu *la pie voleuse*, puis patrouille à **cheval**). Objet à lancer : les jets d'eau 💧.
 La boîte à outils commune (décors, sols, blocs, entrées, montures, moteurs de mini-jeux) est dans `js/mondes.js`.
+**3 mini-jeux par étape** dans les Niveaux 4 à 9. Les nouveaux sont faits avec 4 « moules » de `js/mondes.js` : **attrape** (touche pour changer de sens et attrape ce qui tombe), **viser** (touche quand l'objet est sous la cible), **tape vite** (tape le plus vite possible) et **empile** (pose chaque étage bien droit). Exemples : tir à l'arc et donjon chez les chevaliers, pêche et coquillages en bateau, igloo sur la banquise, grande échelle chez les pompiers…
+Pour créer ton propre mini-jeu, copie une ligne `PB.MINIJEUX.xxx = PB.jeuAttrape({ … })` (dans la partie « encore des mini-jeux » d'un niveau), change le nom, le titre et les emojis, puis ajoute `{ x: 3000, jeu: 'xxx' }` dans la liste `epreuves` d'une étape.
 
 **Mode duo 👥 :** sur l'écran « Qui part en balade ? », touche *👥 En duo* puis deux personnages : le 1er court devant (c'est lui qui touche les pièges), le 2e le suit. Le duo garde les meilleurs pouvoirs des deux, plus une **spécialité** : des duos de la famille ont la leur (Les parents 💞, Papy et Mamie, Allez Lens !, Tonton et Tatie…), et les autres en ont une selon qui part ensemble (adulte + enfant : *Sur les épaules*, deux enfants : *Les copains*, deux adultes : *Main dans la main*). Liste et réglages dans `js/duos.js`.
 

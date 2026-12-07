@@ -183,6 +183,19 @@ window.PB = window.PB || {};
     note(M) { const v = M.choc; return { medaille: v < 16 ? 'or' : v < 26 ? 'argent' : v < 36 ? 'bronze' : null, txt: v < 36 ? 'POSE A LA VITESSE ' + Math.round(v) : 'TROP VITE : BOUM !' }; }
   };
 
+  /* ---------------- encore des mini-jeux (avec les moules de mondes.js) ✏️ ---------------- */
+  const NUIT = { ciel: '#1d2440', sol: '#5b5f68' }, LUNE = { ciel: '#2b3150', sol: '#b9bcc4' }, ZORG = { ciel: '#3a1f6b', sol: '#5b3aa8' };
+  PB.MINIJEUX.decollage = PB.jeuTapeVite(Object.assign({ titre: 'LE DECOLLAGE', emoji: '🚀', consigne: 'TAPE TRES VITE POUR ALLUMER LES MOTEURS !', bravo: 'DECOLLAGE !', rate: 'PAS ASSEZ DE GAZ…', mode: 'monte', perso: '🚀', but: '⭐' }, NUIT));
+  PB.MINIJEUX.etoilesFilantes = PB.jeuAttrape(Object.assign({ titre: 'LES ETOILES FILANTES', emoji: '🌠', unite: 'ETOILES', panier: '🧺', objets: ['⭐', '🌟', '✨'] }, NUIT));
+  PB.MINIJEUX.cailloux = PB.jeuAttrape(Object.assign({ titre: 'LES CAILLOUX DE LUNE', emoji: '🌑', unite: 'CAILLOUX', panier: '🛒', objets: ['🌕', '💎', '🌖'] }, LUNE));
+  PB.MINIJEUX.drapeau = PB.jeuViser(Object.assign({ titre: 'PLANTER LE DRAPEAU', emoji: '🚩', consigne: 'TOUCHE QUAND LE DRAPEAU EST SOUS LE CRATERE', unite: 'DRAPEAUX', bravo: 'PLANTE !', cible: '🕳️', curseur: '🚩' }, LUNE));
+  PB.MINIJEUX.amarrage = PB.jeuViser(Object.assign({ titre: 'L\'AMARRAGE', emoji: '🛰️', consigne: 'TOUCHE QUAND LA FUSEE EST SOUS LA STATION', unite: 'AMARRAGES', bravo: 'CLAC ! ACCROCHE', cible: '🛰️', curseur: '🚀' }, NUIT));
+  PB.MINIJEUX.repas = PB.jeuAttrape(Object.assign({ titre: 'LE REPAS QUI FLOTTE', emoji: '🍕', unite: 'BOUCHEES', panier: '🥣', objets: ['🍎', '🍕', '🥕', '🧃'], bravo: 'MIAM !' }, { ciel: '#e8eef5', sol: '#8a9099' }));
+  PB.MINIJEUX.velo = PB.jeuTapeVite(Object.assign({ titre: 'LE VELO DE L\'ESPACE', emoji: '🚴', consigne: 'PEDALE ! TAPE TRES VITE POUR RESTER EN FORME', bravo: 'EN PLEINE FORME !', mode: 'course', perso: '🚴', but: '🏁' }, { ciel: '#e8eef5', sol: '#8a9099' }));
+  PB.MINIJEUX.cristaux = PB.jeuEmpile(Object.assign({ titre: 'LA TOUR DE CRISTAUX', emoji: '💎', unite: 'CRISTAUX', bravo: 'QUI BRILLE !', couleurs: ['#c9a6ff', '#7b4fe0', '#2fd0c4', '#ff7fbf'], sommet: '💎' }, ZORG));
+  PB.MINIJEUX.fruitsAlien = PB.jeuAttrape(Object.assign({ titre: 'LES FRUITS DE ZORG', emoji: '🍇', unite: 'FRUITS', panier: '👽', objets: ['🍇', '🍒', '🍑', '🍐'], bravo: 'MERCI !' }, ZORG));
+  PB.MINIJEUX.soucoupe = PB.jeuViser(Object.assign({ titre: 'LA SOUCOUPE', emoji: '🛸', consigne: 'TOUCHE QUAND LE RAYON EST SOUS LE COPAIN', unite: 'COPAINS', bravo: 'BIP BIP !', cible: '👽', curseur: '🛸' }, ZORG));
+
   /* ---------------- la musique (inventée) ---------------- */
   PB.MUSIQUES.espace = {
     tempo: 112, lead: 'triangle', volLead: 0.09,
@@ -206,7 +219,7 @@ window.PB = window.PB || {};
     { qui: 'Fiston', texte: 'Attention aux petits robots, aux boulons qui rebondissent et aux drones !' }
   ] }, E), {
     zones: PB.zones8(Array(8).fill(Z('solBase', 'baseSpatiale', '#c9ecff', '#9fb9d0'))),
-    epreuves: [{ x: 2450, jeu: 'reparation' }],
+    epreuves: [{ x: 2450, jeu: 'reparation' }, { x: 3650, jeu: 'decollage' }, { x: 4850, jeu: 'etoilesFilantes' }],
     plateformes: [metal(900, 132, 40), caisse(1200, 124, 30), metal(1650, 118, 44), { x: 2000, w: 30, type: 'trampoline' },
       metal(3000, 114, 44), caisse(3300, 128, 30), metal(3900, 120, 50), caisse(4500, 126, 30), metal(5000, 108, 44), caisse(5400, 128, 30)],
     dore: { x: 5018, h: 86 },
@@ -221,7 +234,7 @@ window.PB = window.PB || {};
   ] }, E), {
     gravite: 0.7,
     zones: PB.zones8(Array(8).fill(Z('lune', 'lune', '#05060f', '#8a8d96'))),
-    epreuves: [{ x: 1750, jeu: 'atterrissage' }],
+    epreuves: [{ x: 1750, jeu: 'atterrissage' }, { x: 3150, jeu: 'cailloux' }, { x: 4700, jeu: 'drapeau' }],
     plateformes: [{ x: 1000, y: 120, w: 40, type: 'bloc', look: 'lune' }, { x: 2400, y: 104, w: 44, type: 'bloc', look: 'lune' }, { x: 2800, y: 84, w: 40, type: 'bloc', look: 'lune' },
       { x: 3500, y: 118, w: 50, type: 'bloc', look: 'lune' }, { x: 4200, y: 96, w: 40, type: 'bloc', look: 'lune' }, { x: 4900, y: 112, w: 44, type: 'bloc', look: 'lune' }, { x: 5500, y: 100, w: 40, type: 'bloc', look: 'lune' }],
     dore: { x: 2818, h: 126 },     /* très haut : profite de la Lune pour sauter ! */
@@ -235,6 +248,7 @@ window.PB = window.PB || {};
     { qui: 'Fiston', texte: 'Et j\'évite les débris qui flottent tout en bas !' }
   ] }, E), {
     zones: PB.zones8(Array(8).fill(Z('solStation', 'station', '#e8eef5', '#8a9099'))),
+    epreuves: [{ x: 1850, jeu: 'amarrage' }, { x: 3650, jeu: 'repas' }, { x: 5500, jeu: 'velo' }],
     vols: [{ x: 2300, w: 460 }, { x: 4600, w: 480 }],
     vol: {
       engin(c, cx, y, t) { R(c, cx - 10, y - 18, 7, 14, '#d6dde6'); R(c, cx - 10, y - 18, 7, 2, '#e8232b'); for (let k = 0; k < 2; k++) R(c, cx - 9 + k * 3, y - 4, 2, 4 + Math.abs(Math.sin(t * 25 + k)) * 6, k ? '#ffd23f' : '#ff7a1a'); },
@@ -261,6 +275,7 @@ window.PB = window.PB || {};
   ] }, E), {
     gravite: 0.8,
     zones: PB.zones8(Array(8).fill(Z('solAlien', 'planete', '#3a1f6b', '#5b3aa8'))),
+    epreuves: [{ x: 1800, jeu: 'cristaux' }, { x: 3300, jeu: 'fruitsAlien' }, { x: 4800, jeu: 'soucoupe' }],
     plateformes: [{ x: 1000, y: 124, w: 40, type: 'bloc', look: 'alien' }, { x: 1500, w: 30, type: 'trampoline' }, { x: 2200, y: 110, w: 44, type: 'bloc', look: 'alien' },
       { x: 2900, w: 30, type: 'trampoline' }, { x: 3600, y: 100, w: 40, type: 'bloc', look: 'alien' }, { x: 4300, w: 30, type: 'trampoline' }, { x: 5000, y: 116, w: 50, type: 'bloc', look: 'alien' }, { x: 5600, w: 30, type: 'trampoline' }],
     dore: { x: 3618, h: 100 },

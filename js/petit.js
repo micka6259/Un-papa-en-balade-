@@ -170,6 +170,18 @@ window.PB = window.PB || {};
     }
   });
 
+  /* ---------------- encore des mini-jeux (avec les moules de mondes.js) ✏️ ---------------- */
+  const CUIS = { ciel: '#fff3d6', sol: '#c98d4e' }, CHAMB = { ciel: '#c9e8ff', sol: '#ff9ecb' }, BAIN = { ciel: '#e8f4fb', sol: '#8fd3ff' }, JARD = { ciel: '#c9f2c7', sol: '#3f8f3a' };
+  PB.MINIJEUX.crepes = PB.jeuEmpile(Object.assign({ titre: 'LA PILE DE CREPES', emoji: '🥞', unite: 'CREPES', bravo: 'MIAM MIAM !', couleurs: ['#ecc06a', '#d9a04a', '#f5da9a'], sommet: '🍓' }, CUIS));
+  PB.MINIJEUX.fouetter = PB.jeuTapeVite(Object.assign({ titre: 'FOUETTER LA PATE', emoji: '🥣', consigne: 'TAPE TRES VITE POUR FOUETTER LA PATE !', bravo: 'BIEN MOUSSEUX !', mode: 'grandit', perso: '🥣' }, CUIS));
+  PB.MINIJEUX.billes = PB.jeuViser(Object.assign({ titre: 'LES BILLES', emoji: '🔵', consigne: 'TOUCHE QUAND LA BILLE EST SOUS LE BUT', unite: 'BUTS', bravo: 'BUT !', cible: '🥅', curseur: '🔵' }, CHAMB));
+  PB.MINIJEUX.jouets = PB.jeuAttrape(Object.assign({ titre: 'RANGER LES JOUETS', emoji: '🧸', unite: 'JOUETS', panier: '📦', objets: ['🧸', '🚗', '🎲', '⚽'], bravo: 'RANGE !' }, CHAMB));
+  PB.MINIJEUX.canards = PB.jeuViser(Object.assign({ titre: 'LAVER LE CANARD', emoji: '🦆', consigne: 'TOUCHE QUAND L\'EPONGE EST SOUS LE CANARD', unite: 'CANARDS', bravo: 'TOUT PROPRE !', cible: '🦆', curseur: '🧽' }, BAIN));
+  PB.MINIJEUX.savon = PB.jeuAttrape(Object.assign({ titre: 'LE SAVON QUI GLISSE', emoji: '🧼', unite: 'SAVONS', panier: '🛁', objets: ['🧼', '🧴', '🧽'] }, BAIN));
+  PB.MINIJEUX.pollen = PB.jeuViser(Object.assign({ titre: 'L\'ABEILLE ET LA FLEUR', emoji: '🐝', consigne: 'TOUCHE QUAND L\'ABEILLE EST SOUS LA FLEUR', unite: 'FLEURS', bravo: 'BZZZ !', cible: '🌼', curseur: '🐝' }, JARD));
+  PB.MINIJEUX.arrosage = PB.jeuAttrape(Object.assign({ titre: 'LA GRAINE A SOIF', emoji: '🌱', unite: 'GOUTTES', panier: '🌱', objets: ['💧'], bravo: 'ELLE POUSSE !' }, JARD));
+  PB.MINIJEUX.chenille = PB.jeuTapeVite(Object.assign({ titre: 'LA COURSE DE LA CHENILLE', emoji: '🐛', consigne: 'TAPE TRES VITE : LA CHENILLE VA VERS LA FRAISE !', bravo: 'MIAM LA FRAISE !', mode: 'course', perso: '🐛', but: '🍓' }, JARD));
+
   /* ---------------- la musique (inventée) ---------------- */
   PB.MUSIQUES.petit = {
     tempo: 136, lead: 'cloche', volLead: 0.07,
@@ -192,7 +204,7 @@ window.PB = window.PB || {};
     { qui: 'Fiston', texte: 'Attention aux grains de raisin qui roulent et aux mouches !' }
   ] }, E), {
     zones: PB.zones8(Array(8).fill(Z('carrelage', 'cuisine', '#fff3d6', '#c9bfa6'))),
-    epreuves: [{ x: 2450, jeu: 'miettes' }],
+    epreuves: [{ x: 2450, jeu: 'miettes' }, { x: 3700, jeu: 'crepes' }, { x: 5000, jeu: 'fouetter' }],
     plateformes: [B(950, 124, 40, 'biscuit'), B(1300, 110, 44, 'biscuit'), B(1700, 122, 36, 'livres'), B(3100, 120, 44, 'biscuit'), B(3500, 104, 40, 'biscuit'), B(3900, 90, 36, 'livres'),
       B(4700, 122, 44, 'biscuit'), B(5300, 108, 40, 'livres'), B(5800, 124, 36, 'biscuit')],
     dore: { x: 3918, h: 104 },
@@ -204,7 +216,7 @@ window.PB = window.PB || {};
     { qui: 'Papa', texte: 'Le lit fait trampoline ! Et méfie-toi de l\'aspirateur robot qui avale tout…' }
   ] }, E), {
     zones: PB.zones8(Array(8).fill(Z('tapis', 'chambre', '#c9e8ff', '#ff9ecb'))),
-    epreuves: [{ x: 1750, jeu: 'tour' }],
+    epreuves: [{ x: 1750, jeu: 'tour' }, { x: 3200, jeu: 'billes' }, { x: 4450, jeu: 'jouets' }],
     plateformes: [B(950, 124, 40, 'cubes'), B(1300, 110, 28, 'cubes'), { x: 2500, w: 30, type: 'trampoline' }, B(3000, 118, 40, 'livres'), B(3400, 100, 28, 'cubes'),
       { x: 4000, w: 30, type: 'trampoline' }, B(4600, 120, 42, 'cubes'), B(5200, 106, 40, 'livres'), { x: 5700, w: 30, type: 'trampoline' }],
     dore: { x: 3412, h: 96 },
@@ -217,7 +229,7 @@ window.PB = window.PB || {};
   ] }, E), {
     eauLibre: true, annonceEau: '🛁 Plouf, une flaque géante ! Touche l\'écran pour nager',
     zones: PB.zones8(Array(8).fill(Z('carrelageBain', 'bain', '#e8f4fb', '#8fd3ff'))),
-    epreuves: [{ x: 1750, jeu: 'bulles' }],
+    epreuves: [{ x: 1750, jeu: 'bulles' }, { x: 3450, jeu: 'canards' }, { x: 5150, jeu: 'savon' }],
     eaux: [{ x: 2500, w: 420 }, { x: 4400, w: 440 }],
     plateformes: [B(950, 124, 40, 'savon'), B(1300, 112, 36, 'savon'), B(3200, 118, 44, 'savon'), B(3600, 104, 36, 'savon'), B(5300, 120, 40, 'savon'), B(5700, 106, 36, 'savon')],
     dore: { x: 3618, h: 90 },
@@ -229,6 +241,7 @@ window.PB = window.PB || {};
     { qui: 'Papa', texte: 'Au bout du jardin, la machine nous rendra notre taille normale. Courage, on y est presque 🌼' }
   ] }, E), {
     zones: PB.zones8(Array(8).fill(Z('herbeGeante', 'jardinGeant', '#c9f2c7', '#3f8f3a'))),
+    epreuves: [{ x: 1800, jeu: 'pollen' }, { x: 3500, jeu: 'arrosage' }, { x: 5200, jeu: 'chenille' }],
     plateformes: [B(950, 124, 40, 'pot'), { x: 1500, w: 30, type: 'trampoline' }, B(2100, 112, 44, 'pot'), B(2500, 98, 36, 'pot'), { x: 3200, w: 30, type: 'trampoline' },
       B(3800, 120, 40, 'pot'), B(4200, 104, 36, 'pot'), { x: 4900, w: 30, type: 'trampoline' }, B(5500, 116, 44, 'pot')],
     dore: { x: 2518, h: 98 },

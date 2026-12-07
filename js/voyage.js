@@ -187,6 +187,19 @@ window.PB = window.PB || {};
     }
   });
 
+  /* ---------------- encore des mini-jeux (avec les moules de mondes.js) ✏️ ---------------- */
+  const AERO = { ciel: '#c9e8ff', sol: '#c9d3df' }, MER = { ciel: '#8fd3ff', sol: '#2f6fd8' }, CIEL = { ciel: '#8fd3ff', sol: '#7cc46a' };
+  PB.MINIJEUX.passeport = PB.jeuViser(Object.assign({ titre: 'LE TAMPON', emoji: '🛂', consigne: 'TOUCHE QUAND LE TAMPON EST SOUS LE PASSEPORT', unite: 'TAMPONS', bravo: 'TAMPONNE !', cible: '📘', curseur: '🖍️' }, AERO));
+  PB.MINIJEUX.envol = PB.jeuTapeVite(Object.assign({ titre: 'L\'ENVOL', emoji: '✈️', consigne: 'TAPE TRES VITE POUR FAIRE DECOLLER L\'AVION !', bravo: 'ON VOLE !', mode: 'monte', perso: '✈️', but: '☁️' }, AERO));
+  PB.MINIJEUX.bagages = PB.jeuEmpile(Object.assign({ titre: 'LES BAGAGES', emoji: '🧳', unite: 'VALISES', bravo: 'TOUT EST RANGE !', couleurs: ['#e8232b', '#2f6fd8', '#ffd23f', '#2fae5a', '#ff7fbf'], sommet: '🧸' }, { ciel: '#f5f0e6', sol: '#a8703c' }));
+  PB.MINIJEUX.sandwich = PB.jeuAttrape(Object.assign({ titre: 'LE GOUTER DU TRAIN', emoji: '🥪', unite: 'GOUTERS', panier: '🎒', objets: ['🥪', '🍌', '🍪', '🧃'], bravo: 'MIAM !' }, { ciel: '#f5f0e6', sol: '#a8703c' }));
+  PB.MINIJEUX.peche = PB.jeuViser(Object.assign({ titre: 'LA PECHE', emoji: '🎣', consigne: 'TOUCHE QUAND LA CANNE EST SOUS LE POISSON', unite: 'POISSONS', bravo: 'UN POISSON !', cible: '🐟', curseur: '🎣' }, MER));
+  PB.MINIJEUX.voile = PB.jeuTapeVite(Object.assign({ titre: 'SOUFFLE DANS LA VOILE', emoji: '⛵', consigne: 'TAPE TRES VITE POUR FAIRE AVANCER LE BATEAU !', bravo: 'TERRE !', mode: 'course', perso: '⛵', but: '🏝️' }, MER));
+  PB.MINIJEUX.coquillages = PB.jeuAttrape(Object.assign({ titre: 'LES COQUILLAGES', emoji: '🐚', unite: 'COQUILLAGES', panier: '🛒', objets: ['🐚', '⭐', '🦀'] }, { ciel: '#8fd3ff', sol: '#ecd08a' }));
+  PB.MINIJEUX.bruleur = PB.jeuTapeVite(Object.assign({ titre: 'LE BRULEUR', emoji: '🔥', consigne: 'TAPE VITE POUR CHAUFFER : LE BALLON MONTE !', bravo: 'TOUT LA-HAUT !', mode: 'monte', perso: '🎈', but: '☁️' }, CIEL));
+  PB.MINIJEUX.photo = PB.jeuViser(Object.assign({ titre: 'LA PHOTO', emoji: '📷', consigne: 'TOUCHE QUAND L\'APPAREIL EST SOUS LE CHATEAU', unite: 'PHOTOS', bravo: 'CLIC !', cible: '🏰', curseur: '📷' }, CIEL));
+  PB.MINIJEUX.nuages = PB.jeuAttrape(Object.assign({ titre: 'LES PETITS NUAGES', emoji: '☁️', unite: 'NUAGES', panier: '🧺', objets: ['☁️', '🌈', '☀️'] }, CIEL));
+
   /* ---------------- la musique (inventée) ---------------- */
   PB.MUSIQUES.voyage = {
     tempo: 132, lead: 'square', volLead: 0.04,
@@ -208,7 +221,7 @@ window.PB = window.PB || {};
     { qui: 'Fiston', texte: 'Et attention aux valises folles qui roulent toutes seules !' }
   ] }, E), {
     zones: PB.zones8(Array(8).fill(Z('dalleAero', 'aeroport', '#d8f3ff', '#c9d3df'))),
-    epreuves: [{ x: 2450, jeu: 'valise' }],
+    epreuves: [{ x: 2450, jeu: 'valise' }, { x: 3700, jeu: 'passeport' }, { x: 5250, jeu: 'envol' }],
     plateformes: [B(900, 128, 36, 'valises'), B(1250, 118, 40, 'metal'), B(1700, 128, 36, 'valises'), B(3000, 112, 40, 'valises'), B(3400, 124, 44, 'metal'),
       B(3900, 116, 36, 'valises'), B(4500, 128, 44, 'metal'), B(5000, 106, 36, 'valises'), B(5500, 122, 40, 'metal')],
     dore: { x: 5018, h: 88 },
@@ -222,7 +235,7 @@ window.PB = window.PB || {};
     zones: PB.zones8([Z('quai', 'gare', '#e8eef5', '#5b5f68'), Z('quai', 'gare', '#e8eef5', '#5b5f68'), Z('quai', 'gare', '#e8eef5', '#5b5f68'),
       Z('plancherTrain', 'wagon', '#f5f0e6', '#c8553d'), Z('plancherTrain', 'wagon', '#f5f0e6', '#c8553d'), Z('plancherTrain', 'wagon', '#f5f0e6', '#c8553d'),
       Z('plancherTrain', 'wagon', '#f5f0e6', '#c8553d'), Z('plancherTrain', 'wagon', '#f5f0e6', '#c8553d')]),
-    epreuves: [{ x: 1750, jeu: 'train' }],
+    epreuves: [{ x: 1750, jeu: 'train' }, { x: 3250, jeu: 'bagages' }, { x: 4700, jeu: 'sandwich' }],
     plateformes: [B(1000, 126, 36, 'valises'), B(1300, 118, 40, 'caisse'), B(2500, 120, 44, 'valises'), B(3000, 124, 40, 'caisse'), B(3600, 112, 36, 'valises'),
       B(4200, 126, 40, 'caisse'), B(4800, 104, 36, 'valises'), B(5400, 120, 44, 'caisse')],
     dore: { x: 4818, h: 90 },
@@ -235,6 +248,7 @@ window.PB = window.PB || {};
   ] }, E), {
     eauLibre: true, annonceEau: '🌊 Plouf ! Touche l\'écran pour nager · attention aux poissons',
     zones: PB.zones8(Array(8).fill(Z('pont', 'pleineMer', '#5aa9ff', '#ffffff'))),
+    epreuves: [{ x: 2450, jeu: 'peche' }, { x: 4000, jeu: 'voile' }, { x: 5500, jeu: 'coquillages' }],
     eaux: [{ x: 1550, w: 400 }, { x: 3000, w: 480 }, { x: 4600, w: 420 }],
     plateformes: [B(1000, 124, 40, 'caisse'), B(1300, 116, 36, 'metal'), B(2300, 120, 40, 'caisse'), B(2650, 108, 36, 'metal'), B(3800, 122, 44, 'caisse'),
       B(4200, 110, 36, 'metal'), B(5300, 118, 40, 'caisse'), B(5700, 126, 36, 'metal')],
@@ -247,6 +261,7 @@ window.PB = window.PB || {};
     { qui: 'Papa', texte: 'Attention aux oiseaux, et en bas il y a l\'orage : ne descends pas trop !' }
   ] }, E), {
     zones: PB.zones8(Array(8).fill(Z('colline', 'cielHaut', '#5aa9ff', '#7cc46a'))),
+    epreuves: [{ x: 1450, jeu: 'bruleur' }, { x: 2800, jeu: 'photo' }, { x: 4400, jeu: 'nuages' }],
     vols: [{ x: 1800, w: 480 }, { x: 3400, w: 520 }, { x: 5000, w: 480 }],
     vol: {
       engin(c, cx, y, t) { S.montgolfiere(c, cx, y + 2, ['#ff3d8b', '#ffd23f'], t); },

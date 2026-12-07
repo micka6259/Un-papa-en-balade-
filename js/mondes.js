@@ -484,4 +484,66 @@ window.PB = window.PB || {};
       }
     };
   };
+
+  /* =========================================================
+     11. LES MOULES À MINI-JEUX ✏️ : un mini-jeu en quelques lignes
+     On choisit un moule, des couleurs et des emojis :
+       PB.jeuAttrape({ titre, emoji, unite, ciel, sol, panier: '🧺', objets: ['🥚'] })
+       PB.jeuViser({ titre, emoji, consigne, unite, ciel, sol, cible: '🎯', curseur: '🏹' })
+       PB.jeuTapeVite({ titre, emoji, consigne, ciel, sol, mode: 'course' | 'monte' | 'grandit', perso: '🐆', but: '🏁' })
+       PB.jeuEmpile({ titre, emoji, unite, ciel, sol, couleurs: ['#…'], sommet: '🍒' })
+     ========================================================= */
+  PB.emo = (c, e, x, y, s) => {
+    c.save(); c.font = Math.round(s) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(e, x, y); c.restore();
+  };
+  const fond = (c, b, cfg) => { PB.px(c, b.x, b.y, b.w, b.h, cfg.ciel || '#c9e8ff'); PB.px(c, b.x, b.y + b.h - 10, b.w, 10, cfg.sol || '#7cc46a'); };
+
+  PB.jeuAttrape = cfg => PB.mjAttrape(Object.assign({}, cfg, {
+    dessin(c, M, P, b, X, D) {
+      fond(c, b, cfg);
+      const o = cfg.objets || ['⭐'];
+      if (M.etat === 'tombe') PB.emo(c, o[M.o.sorte % o.length], X(M.o.x), b.y + 14 + M.o.y * (b.h - 38), 15);
+      PB.emo(c, cfg.panier || '🧺', X(M.x), b.y + b.h - 20, 20);
+      if (M.etat === 'res') D.texte(M.res ? (cfg.bravo || 'ATTRAPE !') : (cfg.rate || 'RATE !'), b.x + b.w / 2, b.y + 30, 8, M.res ? '#2fae5a' : '#e8232b');
+    }
+  }));
+  PB.jeuViser = cfg => PB.mjTiming(Object.assign({}, cfg, {
+    dessin(c, M, P, b, X, D, Rr) {
+      fond(c, b, cfg);
+      const cy = b.y + 34, by = b.y + b.h - 28;
+      PB.emo(c, cfg.cible || '🎯', X(M.z), cy, 20);
+      if (M.etat === 'res') {                                          /* le curseur file vers la cible */
+        const k = Math.min(1, M.te * 4), y = by + (cy - by) * k;
+        PB.emo(c, cfg.curseur || '🏹', X(M.u), y, 16);
+        if (M.res && k >= 1) PB.emo(c, cfg.ok || '✨', X(M.z) + 10, cy - 10, 12);
+      } else PB.emo(c, cfg.curseur || '🏹', X(M.u), by, 16);
+      PB.barreTiming(M, b, X, Rr);
+    }
+  }));
+  PB.jeuTapeVite = cfg => PB.mjTapeVite(Object.assign({}, cfg, {
+    dessin(c, M, P, b, X) {
+      fond(c, b, cfg);
+      const p = M.p, saut = M.cd <= 0 && M.fini === null ? Math.abs(Math.sin(P.t * 14)) * 2 : 0;
+      if (cfg.mode === 'monte') {
+        const x = b.x + b.w / 2, haut = b.y + 22, bas = b.y + b.h - 22;
+        if (cfg.but) PB.emo(c, cfg.but, x + 34, haut, 16);
+        PB.emo(c, cfg.perso || '🚀', x, bas - p * (bas - haut) - saut, 20);
+      } else if (cfg.mode === 'grandit') {
+        PB.emo(c, cfg.perso || '🎈', b.x + b.w / 2, b.y + b.h / 2 + 6 - saut, 12 + p * 44);
+      } else {
+        const y = b.y + b.h - 22;
+        if (cfg.but) PB.emo(c, cfg.but, X(0.95), y, 18);
+        PB.emo(c, cfg.perso || '🏃', X(0.04 + p * 0.82), y - saut, 20);
+      }
+    }
+  }));
+  PB.jeuEmpile = cfg => PB.mjEmpile(Object.assign({}, cfg, {
+    fond: (c, b) => fond(c, b, cfg),
+    couche(c, x, y, w, h, i) {
+      const cols = cfg.couleurs || ['#e8232b', '#2f6fd8', '#ffd23f', '#2fae5a'];
+      PB.px(c, x, y, w, h, cols[i % cols.length]); PB.px(c, x, y, w, 1, 'rgba(255,255,255,0.6)'); PB.px(c, x, y + h - 1, w, 1, 'rgba(0,0,0,0.2)');
+    },
+    sommet: (c, x, y) => PB.emo(c, cfg.sommet || '⭐', x, y - 8, 14)
+  }));
 })();

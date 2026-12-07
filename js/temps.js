@@ -202,6 +202,18 @@ window.PB = window.PB || {};
     sommet(c, x, y, Rr) { c.fillStyle = '#ffd23f'; c.beginPath(); c.moveTo(x - 8, y); c.lineTo(x, y - 10); c.lineTo(x + 8, y); c.fill(); }
   });
 
+  /* ---------------- encore des mini-jeux (avec les moules de mondes.js) ✏️ ---------------- */
+  const PREH = { ciel: '#ffd59a', sol: '#8a5a32' }, CHATEAU = { ciel: '#c9e8ff', sol: '#7cc46a' }, DESERT = { ciel: '#ffe8b0', sol: '#ecc77a' }, AN3000 = { ciel: '#1d1040', sol: '#2b2e45' };
+  PB.MINIJEUX.oeufsDino = PB.jeuAttrape(Object.assign({ titre: 'LES OEUFS DE DINO', emoji: '🥚', unite: 'OEUFS', panier: '🦕', objets: ['🥚'], bravo: 'MERCI !' }, PREH));
+  PB.MINIJEUX.gigot = PB.jeuViser(Object.assign({ titre: 'LE GOUTER DU T-REX', emoji: '🍖', consigne: 'TOUCHE QUAND LE GIGOT EST SOUS LE T-REX', unite: 'GIGOTS', bravo: 'CROC !', cible: '🦖', curseur: '🍖' }, PREH));
+  PB.MINIJEUX.arc = PB.jeuViser(Object.assign({ titre: 'LE TIR A L\'ARC', emoji: '🏹', consigne: 'TOUCHE QUAND L\'ARC EST SOUS LA CIBLE', unite: 'FLECHES', bravo: 'DANS LE MILLE !', cible: '🎯', curseur: '🏹' }, CHATEAU));
+  PB.MINIJEUX.donjon = PB.jeuEmpile(Object.assign({ titre: 'LE DONJON', emoji: '🏰', unite: 'ETAGES', bravo: 'QUEL CHATEAU !', couleurs: ['#a39382', '#8a7a68', '#c4b8a6'], sommet: '🚩' }, CHATEAU));
+  PB.MINIJEUX.tresor = PB.jeuAttrape(Object.assign({ titre: 'LE TRESOR DU PHARAON', emoji: '💰', unite: 'TRESORS', panier: '🏺', objets: ['💰', '💎', '👑'] }, DESERT));
+  PB.MINIJEUX.chameau = PB.jeuTapeVite(Object.assign({ titre: 'LA COURSE DE CHAMEAU', emoji: '🐪', consigne: 'TAPE TRES VITE POUR ARRIVER A L\'OASIS !', bravo: 'A L\'OMBRE !', mode: 'course', perso: '🐪', but: '🌴' }, DESERT));
+  PB.MINIJEUX.recharge = PB.jeuTapeVite(Object.assign({ titre: 'RECHARGER LE ROBOT', emoji: '🔋', consigne: 'TAPE TRES VITE : LE ROBOT FILE VERS LA PRISE !', bravo: 'PLEIN D\'ENERGIE !', mode: 'course', perso: '🤖', but: '🔌' }, AN3000));
+  PB.MINIJEUX.pilote = PB.jeuViser(Object.assign({ titre: 'LE PILOTE DU FUTUR', emoji: '🛸', consigne: 'TOUCHE QUAND LA SOUCOUPE EST SOUS LA PLANETE', unite: 'ATTERRISSAGES', bravo: 'BIEN POSE !', cible: '🪐', curseur: '🛸' }, AN3000));
+  PB.MINIJEUX.robotGeant = PB.jeuEmpile(Object.assign({ titre: 'LE ROBOT GEANT', emoji: '🤖', unite: 'PIECES', bravo: 'BIP BIP BRAVO !', couleurs: ['#c9cdd2', '#2fd0c4', '#8a9099', '#ff3d8b'], sommet: '🤖' }, AN3000));
+
   /* ---------------- la musique (inventée) ---------------- */
   PB.MUSIQUES.temps = {
     tempo: 118, lead: 'square', volLead: 0.05,
@@ -230,7 +242,7 @@ window.PB = window.PB || {};
         ['❄️ Pas de snowboard : on s\'enfonce dans la neige…', '🌋 À pied dans la boue, on avance tout doucement…'], ['SNOWBOARD RANGE', 'MERCI TRICERATOPS !']]
     },
     zones: PB.zones8(Array(8).fill(Z('terreDino', 'dinos', '#ffd59a', '#5fae4e'))),
-    epreuves: [{ x: 1750, jeu: 'fouilles' }],
+    epreuves: [{ x: 1750, jeu: 'fouilles' }, { x: 4600, jeu: 'oeufsDino' }, { x: 5550, jeu: 'gigot' }],
     glisses: [{ x: 3000, w: 1300 }],
     plateformes: [B(950, 124, 40, 'rocher'), B(1300, 112, 36, 'tronc'), B(2400, 120, 44, 'rocher'), B(2650, 104, 36, 'rocher'), B(4800, 118, 40, 'tronc'), { x: 5300, w: 30, type: 'trampoline' }, B(5700, 110, 40, 'rocher')],
     bonus: [{ x: 2860, h: 12, type: 'snowboard' }],
@@ -243,7 +255,7 @@ window.PB = window.PB || {};
     { qui: 'Fiston', texte: 'Attention aux boulets qui roulent et aux petits dragons qui volent !' }
   ] }, E), {
     zones: PB.zones8(Array(8).fill(Z('paves', 'chateau', '#c9e8ff', '#7cc46a'))),
-    epreuves: [{ x: 2450, jeu: 'joute' }],
+    epreuves: [{ x: 2450, jeu: 'joute' }, { x: 3700, jeu: 'arc' }, { x: 5000, jeu: 'donjon' }],
     plateformes: [B(950, 124, 40, 'pierre'), B(1300, 110, 44, 'pierre'), B(1700, 96, 36, 'pierre'), B(3100, 122, 40, 'caisse'), B(3500, 108, 44, 'pierre'), B(3900, 92, 36, 'pierre'),
       B(4700, 120, 44, 'caisse'), B(5300, 104, 40, 'pierre'), B(5700, 120, 36, 'caisse')],
     dore: { x: 3918, h: 102 },
@@ -260,7 +272,7 @@ window.PB = window.PB || {};
     zones: PB.zones8([Z('sableEgypte', 'egypte', '#ffe8b0', '#ecc77a'), Z('sableEgypte', 'egypte', '#ffe8b0', '#ecc77a'), Z('sableEgypte', 'egypte', '#ffe8b0', '#ecc77a'),
       Z('dalleTombeau', 'tombeau', '#3a2a1a', '#5b4228', { noir: true }), Z('dalleTombeau', 'tombeau', '#3a2a1a', '#5b4228', { noir: true }),
       Z('sableEgypte', 'egypte', '#ffe8b0', '#ecc77a'), Z('sableEgypte', 'egypte', '#ffe8b0', '#ecc77a'), Z('sableEgypte', 'egypte', '#ffe8b0', '#ecc77a')]),
-    epreuves: [{ x: 1750, jeu: 'pyramide' }],
+    epreuves: [{ x: 1750, jeu: 'pyramide' }, { x: 4600, jeu: 'tresor' }, { x: 5450, jeu: 'chameau' }],
     plateformes: [B(950, 124, 40, 'sable'), B(1300, 112, 36, 'sable'), B(2400, 120, 44, 'sable'), B(2700, 104, 36, 'sable'), B(3200, 122, 40, 'pierre'), B(3800, 116, 40, 'pierre'),
       B(4300, 104, 36, 'pierre'), B(5100, 118, 44, 'sable'), B(5600, 108, 40, 'sable')],
     bonus: [{ x: 2950, h: 12, type: 'lanterne' }],
@@ -273,6 +285,7 @@ window.PB = window.PB || {};
     { qui: 'Papa', texte: 'Et après, on rentre à la maison avec la machine à remonter le temps 🕰️' }
   ] }, E), {
     zones: PB.zones8(Array(8).fill(Z('solFutur', 'futur', '#1d1040', '#2b2e45'))),
+    epreuves: [{ x: 1550, jeu: 'recharge' }, { x: 3650, jeu: 'pilote' }, { x: 5550, jeu: 'robotGeant' }],
     vols: [{ x: 2300, w: 460 }, { x: 4600, w: 480 }],
     vol: {
       engin(c, cx, y, t) { R(c, cx - 12, y + 1, 24, 3, '#2fd0c4'); R(c, cx - 10, y + 4, 20, 1, '#ff3d8b'); for (let k = 0; k < 3; k++) R(c, cx - 8 + k * 7, y + 5, 3, 2 + Math.abs(Math.sin(t * 20 + k)) * 3, 'rgba(47,208,196,0.6)'); },

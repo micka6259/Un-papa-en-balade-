@@ -191,6 +191,17 @@ window.PB = window.PB || {};
     }
   });
 
+  /* ---------------- encore des mini-jeux (avec les moules de mondes.js) ✏️ ---------------- */
+  const FEU = { ciel: '#ffd59a', sol: '#5b5f68' }, HOPI = { ciel: '#e8fbf2', sol: '#bfe7d6' }, FOUR = { ciel: '#fff3e0', sol: '#c8553d' }, RUE = { ciel: '#c9e8ff', sol: '#a8a8a8' };
+  PB.MINIJEUX.echelle = PB.jeuTapeVite(Object.assign({ titre: 'LA GRANDE ECHELLE', emoji: '🧗', consigne: 'TAPE TRES VITE POUR GRIMPER JUSQU\'AU CHAT !', bravo: 'CHAT SAUVE !', mode: 'monte', perso: '🧗', but: '🐱' }, FEU));
+  PB.MINIJEUX.sauvetage = PB.jeuAttrape(Object.assign({ titre: 'LE GRAND SAUVETAGE', emoji: '🐶', unite: 'ANIMAUX', panier: '🧺', objets: ['🐱', '🐶', '🐰'], bravo: 'SAUVE !' }, FEU));
+  PB.MINIJEUX.vitamines = PB.jeuAttrape(Object.assign({ titre: 'LES VITAMINES', emoji: '🍎', unite: 'FRUITS', panier: '🧸', objets: ['🍎', '🍊', '🥕', '🍌'], bravo: 'EN FORME !' }, HOPI));
+  PB.MINIJEUX.pansement = PB.jeuViser(Object.assign({ titre: 'LE PANSEMENT', emoji: '🩹', consigne: 'TOUCHE QUAND LE PANSEMENT EST SOUS LE DOUDOU', unite: 'BOBOS', bravo: 'PLUS DE BOBO !', cible: '🧸', curseur: '🩹' }, HOPI));
+  PB.MINIJEUX.petrir = PB.jeuTapeVite(Object.assign({ titre: 'PETRIR LA PATE', emoji: '🍞', consigne: 'TAPE TRES VITE POUR PETRIR : LE PAIN GONFLE !', bravo: 'BEAU PAIN !', mode: 'grandit', perso: '🍞' }, FOUR));
+  PB.MINIJEUX.croissants = PB.jeuAttrape(Object.assign({ titre: 'LES CROISSANTS', emoji: '🥐', unite: 'CROISSANTS', panier: '🧺', objets: ['🥐', '🥖', '🍪'] }, FOUR));
+  PB.MINIJEUX.circulation = PB.jeuViser(Object.assign({ titre: 'LA CIRCULATION', emoji: '🚦', consigne: 'TOUCHE QUAND LA VOITURE EST SOUS LE FEU', unite: 'VOITURES', bravo: 'BIEN ARRETEE !', cible: '🚦', curseur: '🚗' }, RUE));
+  PB.MINIJEUX.ballons = PB.jeuAttrape(Object.assign({ titre: 'LES BALLONS PERDUS', emoji: '🎈', unite: 'BALLONS', panier: '🧒', objets: ['🎈', '🪁', '🧢'], bravo: 'MERCI !' }, RUE));
+
   /* ---------------- la musique (inventée) ---------------- */
   PB.MUSIQUES.metiers = {
     tempo: 130, lead: 'square', volLead: 0.045,
@@ -212,7 +223,7 @@ window.PB = window.PB || {};
     { qui: 'Papa', texte: 'Les gros coussins de saut font trampoline. Et éteins les petites flammes avec tes jets d\'eau 💧' }
   ] }, E), {
     zones: PB.zones8(Array(8).fill(Z('bitume', 'villeFeu', '#ffd59a', '#8a5a4a'))),
-    epreuves: [{ x: 2450, jeu: 'pompier' }],
+    epreuves: [{ x: 2450, jeu: 'pompier' }, { x: 3900, jeu: 'echelle' }, { x: 5050, jeu: 'sauvetage' }],
     plateformes: [B(950, 124, 40, 'caisse'), { x: 1500, w: 30, type: 'trampoline' }, B(1800, 108, 40, 'brique'), B(3100, 118, 44, 'brique'), { x: 3600, w: 30, type: 'trampoline' },
       B(4100, 100, 36, 'brique'), B(4800, 120, 44, 'caisse'), { x: 5300, w: 30, type: 'trampoline' }, B(5800, 112, 40, 'brique')],
     dore: { x: 4118, h: 98 },
@@ -224,7 +235,7 @@ window.PB = window.PB || {};
     { qui: 'Fiston', texte: 'Et je chasse les microbes avec mes jets d\'eau ! Ils sont tout verts !' }
   ] }, E), {
     zones: PB.zones8(Array(8).fill(Z('solHopital', 'hopital', '#e8fbf2', '#bfe7d6'))),
-    epreuves: [{ x: 1750, jeu: 'docteur' }],
+    epreuves: [{ x: 1750, jeu: 'docteur' }, { x: 3300, jeu: 'vitamines' }, { x: 4800, jeu: 'pansement' }],
     plateformes: [B(950, 124, 44, 'lit'), B(1300, 112, 40, 'lit'), B(2400, 120, 44, 'lit'), B(2800, 104, 40, 'caisse'), B(3200, 90, 36, 'caisse'), B(4200, 122, 44, 'lit'),
       B(4600, 108, 40, 'lit'), B(5200, 118, 44, 'lit'), B(5700, 104, 36, 'caisse')],
     dore: { x: 3218, h: 104 },
@@ -236,7 +247,7 @@ window.PB = window.PB || {};
     { qui: 'Papa', texte: 'Attention à la petite souris qui vient chiper les croissants… et aux pains ronds qui roulent !' }
   ] }, E), {
     zones: PB.zones8(Array(8).fill(Z('tomettes', 'fournil', '#fff3e0', '#e8c45a'))),
-    epreuves: [{ x: 1750, jeu: 'gateau' }],
+    epreuves: [{ x: 1750, jeu: 'gateau' }, { x: 3350, jeu: 'petrir' }, { x: 4750, jeu: 'croissants' }],
     plateformes: [B(950, 124, 40, 'painMie'), B(1300, 110, 44, 'painMie'), B(2400, 120, 40, 'caisse'), B(2800, 104, 44, 'painMie'), B(3200, 90, 36, 'painMie'), B(4200, 120, 44, 'caisse'),
       B(4600, 106, 40, 'painMie'), B(5200, 118, 44, 'painMie'), B(5700, 104, 36, 'caisse')],
     dore: { x: 3218, h: 104 },
@@ -254,7 +265,7 @@ window.PB = window.PB || {};
         ['❄️ Pas de snowboard : on s\'enfonce dans la neige…', '🚶 À pied, la patrouille avance tout doucement…'], ['SNOWBOARD RANGE', 'MERCI LE CHEVAL !']]
     },
     zones: PB.zones8(Array(8).fill(Z('trottoir', 'villePolice', '#c9e8ff', '#9aa3ad'))),
-    epreuves: [{ x: 1750, jeu: 'policier' }],
+    epreuves: [{ x: 1750, jeu: 'policier' }, { x: 2550, jeu: 'circulation' }, { x: 5100, jeu: 'ballons' }],
     glisses: [{ x: 3000, w: 1400 }],
     plateformes: [B(950, 124, 40, 'caisse'), B(1300, 112, 36, 'brique'), B(2400, 120, 44, 'brique'), B(2700, 104, 36, 'caisse'), B(4900, 118, 44, 'brique'), B(5300, 104, 40, 'caisse'), B(5800, 120, 36, 'brique')],
     bonus: [{ x: 2860, h: 12, type: 'snowboard' }],

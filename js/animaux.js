@@ -200,6 +200,19 @@ window.PB = window.PB || {};
     }
   });
 
+  /* ---------------- encore des mini-jeux (avec les moules de mondes.js) ✏️ ---------------- */
+  const PRE = { ciel: '#bfe7ff', sol: '#7cc46a' }, JUNGLE = { ciel: '#9fd88a', sol: '#6b4422' }, SAVANE = { ciel: '#ffe39a', sol: '#d9b56a' }, GLACE = { ciel: '#8fd3ff', sol: '#ffffff' };
+  PB.MINIJEUX.oeufs = PB.jeuAttrape(Object.assign({ titre: 'LES OEUFS DES POULES', emoji: '🥚', unite: 'OEUFS', panier: '🧺', objets: ['🥚'], bravo: 'PAS CASSE !' }, PRE));
+  PB.MINIJEUX.bottes = PB.jeuEmpile(Object.assign({ titre: 'LES BOTTES DE FOIN', emoji: '🌾', unite: 'BOTTES', bravo: 'COCORICO !', couleurs: ['#e8c45a', '#d9b04a', '#f5da7a'], sommet: '🐓' }, PRE));
+  PB.MINIJEUX.lianes = PB.jeuViser(Object.assign({ titre: 'LE SINGE SUR SA LIANE', emoji: '🐒', consigne: 'TOUCHE QUAND LE SINGE EST SOUS LA BANANE', unite: 'BANANES', bravo: 'HOP !', cible: '🍌', curseur: '🐒' }, JUNGLE));
+  PB.MINIJEUX.tamtam = PB.jeuTapeVite(Object.assign({ titre: 'LE TAM-TAM', emoji: '🥁', consigne: 'TAPE TRES VITE SUR LE TAM-TAM !', bravo: 'BOUM BOUM !', mode: 'grandit', perso: '🥁' }, JUNGLE));
+  PB.MINIJEUX.noix = PB.jeuAttrape(Object.assign({ titre: 'LES FRUITS DE LA JUNGLE', emoji: '🥥', unite: 'FRUITS', panier: '🐵', objets: ['🥥', '🍍', '🥭'], bravo: 'MERCI !' }, JUNGLE));
+  PB.MINIJEUX.guepard = PB.jeuTapeVite(Object.assign({ titre: 'LA COURSE DU GUEPARD', emoji: '🐆', consigne: 'TAPE TRES VITE : LE GUEPARD FONCE !', bravo: 'QUELLE VITESSE !', mode: 'course', perso: '🐆', but: '🏁' }, SAVANE));
+  PB.MINIJEUX.pointEau = PB.jeuAttrape(Object.assign({ titre: 'L\'ELEPHANT A SOIF', emoji: '💧', unite: 'GOUTTES', panier: '🐘', objets: ['💧'], bravo: 'SLURP !' }, SAVANE));
+  PB.MINIJEUX.pecheGlace = PB.jeuViser(Object.assign({ titre: 'LE PINGOUIN PLONGE', emoji: '🐧', consigne: 'TOUCHE QUAND LE PINGOUIN EST SOUS LE POISSON', unite: 'POISSONS', bravo: 'MIAM !', cible: '🐟', curseur: '🐧' }, GLACE));
+  PB.MINIJEUX.igloo = PB.jeuEmpile(Object.assign({ titre: 'L\'IGLOO', emoji: '🧊', unite: 'BLOCS', bravo: 'BIEN AU CHAUD !', couleurs: ['#ffffff', '#e8f4fb', '#bfe7ff'], sommet: '🐧' }, GLACE));
+  PB.MINIJEUX.flocons = PB.jeuAttrape(Object.assign({ titre: 'LES FLOCONS', emoji: '❄️', unite: 'FLOCONS', panier: '🧤', objets: ['❄️'] }, { ciel: '#1d2a5a', sol: '#ffffff' }));
+
   /* ---------------- la musique (inventée) ---------------- */
   PB.MUSIQUES.animaux = {
     tempo: 124, lead: 'cloche', volLead: 0.07,
@@ -223,7 +236,7 @@ window.PB = window.PB || {};
   ] }, E), {
     monture: monture('Poney', '🐴', S.poney, 13),
     zones: PB.zones8(Array(8).fill(Z('herbeFerme', 'ferme', '#d8f3ff', '#7cc46a'))),
-    epreuves: [{ x: 1750, jeu: 'moutons' }],
+    epreuves: [{ x: 1750, jeu: 'moutons' }, { x: 2450, jeu: 'oeufs' }, { x: 4900, jeu: 'bottes' }],
     glisses: [{ x: 3000, w: 1300 }],
     plateformes: [B(950, 126, 40, 'foin'), B(1300, 118, 36, 'caisse'), B(2300, 124, 44, 'foin'), B(2600, 108, 36, 'caisse'), B(4700, 120, 40, 'foin'), B(5100, 112, 36, 'caisse'), B(5600, 126, 44, 'foin')],
     bonus: [{ x: 2860, h: 12, type: 'snowboard' }],
@@ -237,6 +250,7 @@ window.PB = window.PB || {};
   ] }, E), {
     eauLibre: true, annonceEau: '🐊 La rivière ! Touche l\'écran pour nager · reste loin des crocos',
     zones: PB.zones8(Array(8).fill(Z('terreJungle', 'jungleSauvage', '#2f7a3a', '#3f6a2a'))),
+    epreuves: [{ x: 1600, jeu: 'lianes' }, { x: 3400, jeu: 'tamtam' }, { x: 4950, jeu: 'noix' }],
     eaux: [{ x: 2400, w: 420 }, { x: 4300, w: 460 }],
     plateformes: [B(950, 124, 40, 'tronc'), B(1300, 112, 36, 'rocher'), { x: 1800, w: 30, type: 'trampoline' }, B(3200, 118, 40, 'tronc'), B(3600, 104, 36, 'rocher'),
       { x: 5200, w: 30, type: 'trampoline' }, B(5600, 120, 40, 'tronc')],
@@ -250,7 +264,7 @@ window.PB = window.PB || {};
   ] }, E), {
     monture: monture('Éléphant', '🐘', S.elephant, 20),
     zones: PB.zones8(Array(8).fill(Z('savane', 'savane', '#ffe39a', '#d9b56a'))),
-    epreuves: [{ x: 2450, jeu: 'nourrir' }],
+    epreuves: [{ x: 1550, jeu: 'guepard' }, { x: 2450, jeu: 'nourrir' }, { x: 5500, jeu: 'pointEau' }],
     glisses: [{ x: 3700, w: 1400 }],
     plateformes: [B(950, 124, 40, 'rocher'), B(1300, 114, 36, 'tronc'), B(1700, 126, 44, 'rocher'), B(3000, 116, 40, 'tronc'), B(5400, 106, 36, 'rocher'), B(5800, 122, 40, 'tronc')],
     bonus: [{ x: 3560, h: 12, type: 'snowboard' }],
@@ -265,6 +279,7 @@ window.PB = window.PB || {};
     monture: monture('Phoque', '🦭', S.phoque, 8),
     eauLibre: true, annonceEau: '🐧 Plouf, c\'est froid ! Touche l\'écran pour nager',
     zones: PB.zones8(Array(8).fill(Z('banquise', 'banquise', '#8fd3ff', '#bfe7ff'))),
+    epreuves: [{ x: 1400, jeu: 'pecheGlace' }, { x: 3250, jeu: 'igloo' }, { x: 5350, jeu: 'flocons' }],
     glisses: [{ x: 1700, w: 1200 }],
     eaux: [{ x: 3500, w: 420 }, { x: 4700, w: 440 }],
     plateformes: [B(950, 124, 40, 'glace'), B(1300, 112, 36, 'glace'), B(3100, 118, 40, 'glace'), B(4200, 106, 36, 'glace'), B(5500, 120, 44, 'glace')],
