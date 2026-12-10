@@ -41,6 +41,14 @@ Pour créer ton propre mini-jeu, copie une ligne `PB.MINIJEUX.xxx = PB.jeuAttrap
 
 **Tirelire et personnages à débloquer :** les doudous ramassés vont dans la tirelire. Une fois sa carte trouvée, chaque personnage se débloque avec des doudous (enfants 300, adultes 500, papys et mamies 800) et a un pouvoir (voir `js/config.js`).
 
+## Nouveau look « dessin animé » et boss de fin
+Tout le jeu est maintenant dessiné en **style doux** : formes rondes, contours, ciels en dégradé, collines et décors qui défilent en profondeur. L'ancienne version en pixels est gardée telle quelle dans le dossier `classique/` (en ligne : https://micka6259.github.io/Un-papa-en-balade-/classique/).
+
+À la fin de **chaque étape**, un **boss** barre la route (un par thème : le Roi des Canards au parc, le Bonhomme de Neige Grognon à Noël, la Citrouille Géante à Halloween…).
+- **Saute sur sa tête** quand il fonce vers toi (ou lance-lui un objet si tu en as).
+- **Saute** par-dessus ce qu'il lance au sol, **baisse-toi** sous ce qui vole.
+- 3 coups et il s'envole : la route est libre !
+
 ## Jouer
 Double-cliquer sur `index.html` (ou ouvrir la version en ligne).
 
@@ -78,6 +86,9 @@ js/espace.js js/voyage.js js/animaux.js   ✏️ Niveaux 4, 5 et 6
 js/temps.js js/petit.js js/metiers.js     ✏️ Niveaux 7, 8 et 9
 js/audio.js       sons créés par le code
 js/storage.js     sauvegarde du record
+js/style-doux.js  ✏️ le style « dessin animé » (personnages, doudous, plateformes) — PB.STYLE_DOUX = {} pour revenir aux pixels
+js/scenes-doux.js ✏️ les décors de fond doux de chaque ambiance (ciel, montagnes, murs…) et les sols
+js/boss.js        ✏️ les boss de fin : nom, forme, couleurs, accessoires, ce qu'ils lancent
 ```
 
 ## Exercice
