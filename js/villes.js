@@ -227,11 +227,68 @@ window.PB = window.PB || {};
     dore: { x: 4963, h: 92 }, decors: FIN
   });
 
+  /* ================= 🇬🇧 LONDRES ================= */
+  Object.assign(S, {
+    garde(c, x, sol, t) {
+      const p = Math.sin(t * 8) > 0 ? 1 : 0;
+      boite(c, x - 3, sol - 6, 2.4, 6 - p, 1, '#2a2a3a'); boite(c, x + 0.6, sol - 6, 2.4, 5 + p, 1, '#2a2a3a');
+      boite(c, x - 4, sol - 14, 8, 9, 2, '#e8232b'); boite(c, x - 4, sol - 9, 8, 1.2, 0.5, '#ffffff', 0); for (let k = 0; k < 3; k++) rond(c, x, sol - 13 + k * 2.4, 0.5, '#ffd23f', 0);
+      rond(c, x, sol - 16.4, 2.8, '#f2c8a0'); boite(c, x - 3.4, sol - 26, 6.8, 9, 3.2, '#1a1a24');
+      rond(c, x - 1, sol - 16.4, 0.5, TRAIT, 0); rond(c, x + 1, sol - 16.4, 0.5, TRAIT, 0); trait(c, [x - 1, sol - 14.6, x + 1, sol - 14.6], TRAIT, 0.5);
+    },
+    balleCricket(c, x, cy, t) { rond(c, x, cy, 5.4, '#c8232b'); c.beginPath(); c.arc(x, cy, 5.4, t * 4, t * 4 + Math.PI); c.strokeStyle = '#ffffff'; c.lineWidth = 0.6; c.stroke(); rond(c, x - 1.8, cy - 2, 1.2, 'rgba(255,255,255,0.5)', 0); },
+    parapluie(c, x, y, t) {
+      const a = Math.sin(t * 5) * 0.2;
+      c.save(); c.translate(x, y); c.rotate(a);
+      c.beginPath(); c.moveTo(-9, 1); c.quadraticCurveTo(0, -10, 9, 1); for (let k = 3; k >= 0; k--) c.quadraticCurveTo(-9 + (k + 0.5) * 4.5, -1.6, -9 + k * 4.5, 1); c.fillStyle = '#2a2a3a'; c.fill(); c.lineWidth = 0.7; c.strokeStyle = TRAIT; c.stroke();
+      trait(c, [0, -1, 0, 8], '#7a5a3a', 0.9); c.beginPath(); c.arc(-1.4, 8, 1.4, 0, Math.PI); c.stroke();
+      c.restore();
+    },
+    tasseThe(c, x, y, pose, t) { boite(c, x - 4.5, y - 7, 9, 7, 2.6, '#ffffff'); boite(c, x - 3.6, y - 7, 7.2, 1.4, 0.6, '#c87a4a', 0); c.beginPath(); c.arc(x + 5, y - 4, 2, -1.4, 1.4); c.strokeStyle = TRAIT; c.lineWidth = 0.8; c.stroke(); ovale(c, x, y, 6, 1.4, '#ffffff', 0.5); for (let k = 0; k < 2; k++) trait(c, [x - 1 + k * 2, y - 9, x - 2 + k * 2 + Math.sin(t * 4 + k), y - 13], 'rgba(200,200,210,0.7)', 0.5); }
+  });
+  PB.facade('londres', { style: 'arche', texte: 'LONDRES', col: '#e8232b', mur: '#d8ccb0', deco: (D, c, R, x, sol, t) => { M.bigBen(c, x + 300, sol, 150, t, {}); M.cabine(c, x - 10, sol, 40, t, {}); } });
+  PB.dehors('londres', { ciel: ['#6aa8e0', '#f0ece0'], couches: [], sol: PB.SOLS.pavesLondres });
+  PB.pieges('londres', { cornet: S.garde, ballon: S.balleCricket, vol: S.parapluie, tombe: S.tasseThe });
+  const LONDRES = { ciel: '#8ab0d8', sol: '#c8c4bc' };
+  Object.assign(PB.MINIJEUX, {
+    heureDuThe: J(PB.jeuAttrape, { titre: 'L\'HEURE DU THE', emoji: '☕', unite: 'BISCUITS', panier: '☕', objets: ['🍪', '🧁', '🍰'], bravo: 'DELICIEUX !' }, LONDRES),
+    grandeHorloge: J(PB.jeuViser, { titre: 'LA GRANDE HORLOGE', emoji: '🕰️', consigne: 'TOUCHE QUAND L\'AIGUILLE EST SOUS LA CLOCHE', unite: 'COUPS', bravo: 'BONG !', cible: '🔔', curseur: '🕰️' }, LONDRES),
+    busEtages: J(PB.jeuEmpile, { titre: 'LE BUS A ETAGES', emoji: '🚌', unite: 'ETAGES', bravo: 'QUEL GRAND BUS !', couleurs: ['#e8232b', '#c8232b', '#ff4a4a', '#e8232b'], sommet: '🎩' }, LONDRES)
+  });
+  /* le bus rouge à étage, sur lequel on monte */
+  const bus = (c, cx, pied, t) => {
+    const b = Math.sin(t * 14) * 0.4;
+    boite(c, cx - 18, pied - 22 + b, 36, 19, 4, '#e8232b');
+    for (const r of [19, 11]) for (let k = 0; k < 4; k++) boite(c, cx - 15 + k * 8.4, pied - r + b, 6, 4.4, 1.2, '#d8eef8', 0.3);
+    boite(c, cx - 18, pied - 13.4 + b, 36, 1.2, 0, '#f6ecd0', 0);
+    for (const s of [-1, 1]) { rond(c, cx + s * 11, pied - 3, 3, '#2a2a3a', 0.5); rond(c, cx + s * 11, pied - 3, 1.2, '#c8c8c8', 0); }
+  };
+  PB.ajouterEtape(Object.assign({ id: 'londres', nom: 'Londres', ville: 'De l\'autre côté de la Manche', emoji: '🎡', dialogue: [
+    { qui: 'Papa', texte: 'Hello ! Nous voilà à Londres, en Angleterre 🇬🇧' },
+    { qui: 'Fiston', texte: 'Regarde la grande horloge, le pont qui s\'ouvre et la grande roue au bord de la rivière !' },
+    { qui: 'Papa', texte: 'On monte sur le toit du bus rouge à étage pour visiter 🚌 Ramasse-le et accroche-toi !' },
+    { qui: 'Fiston', texte: 'Attention aux gardes au grand chapeau, aux parapluies et aux tasses de thé qui tombent ☕' }
+  ] }, E), {
+    monture: {
+      dessin: bus, selle: 24,
+      bonus(c, x, y, t) { c.save(); c.translate(x, y + 6); c.scale(0.45, 0.45); bus(c, 0, 0, t); c.restore(); },
+      mots: [['🏂 Snowboard ! Fonce sur la piste', '🚌 Bus à étage ! Grimpe sur le toit'], ['🏂 Descente ! Saute sur les tremplins · ⬇ en l\'air = figure', '🚌 En route ! Saute les obstacles · ⬇ en l\'air = figure'],
+        ['❄️ Pas de snowboard : on s\'enfonce dans la neige…', '🐾 À pied, on avance tout doucement…'], ['SNOWBOARD RANGE', 'TERMINUS !']]
+    },
+    zones: zones('pavesLondres', ['londresBigBen', 'londresTamise', 'londresEye', 'londresPalais', 'londresBrouillard', 'londresBigBen', 'londresTamise', 'londresBrouillard'], '#b8d4ee', '#a8a49c'),
+    epreuves: [{ x: 1550, jeu: 'heureDuThe' }, { x: 2400, jeu: 'grandeHorloge' }, { x: 5500, jeu: 'busEtages' }],
+    glisses: [{ x: 3100, w: 1500 }],
+    plateformes: [B(950, 124, 40, 'banc'), B(1300, 108, 36, 'kiosque'), B(1950, 120, 40, 'banc'), B(2850, 110, 36, 'kiosque'), B(4950, 102, 36, 'kiosque'), B(5850, 120, 40, 'banc')],
+    bonus: [{ x: 2960, h: 12, type: 'snowboard' }],
+    dore: { x: 4968, h: 92 }, decors: FIN
+  });
+
   /* ---------------- les boss de fin ✏️ ---------------- */
   Object.assign(PB.BOSS, {
     paris:   { nom: 'Le Pigeon Géant', forme: 'oeuf', col: '#9a9ab0', col2: '#c8c8dc', acc: ['bec', 'ailes', 'moustache'], proj: { forme: 'goutte', col: '#e8b060', col2: '#c98d4e' } },
     lille:   { nom: 'Le Géant du Carnaval', forme: 'oeuf', col: '#3a5fd1', col2: '#ffe066', acc: ['chapeauHaut', 'moustache', 'bras'], proj: { forme: 'carre', col: '#e8b060', col2: '#c98d4e' } },
     newyork: { nom: 'Le Taxi Klaxon', forme: 'carre', col: '#ffd23f', col2: '#2a2a3a', acc: ['casquette', 'lunettes'], proj: { forme: 'rond', col: '#2a2a3a', col2: '#8a8a94' } },
+    londres: { nom: 'Le Brouillard Farceur', forme: 'nuage', col: '#b8c0cc', col2: '#e8ecf2', acc: ['moustache'], proj: { forme: 'goutte', col: '#5a9ad8' } },
     tokyo:   { nom: 'Le Dragon de Papier', forme: 'goutte', col: '#e8442e', col2: '#ffd23f', acc: ['cornes', 'moustache', 'ecailles', 'queue'], proj: { forme: 'rond', col: '#ffb3d1', col2: '#ffffff' } }
   });
 })();

@@ -411,6 +411,69 @@ window.PB = window.PB || {};
     }
   };
 
+  /* ---- 🇬🇧 les monuments de Londres ---- */
+  Object.assign(M, {
+    /* 🕰️ la grande tour à l'horloge */
+    bigBen(c, x, y, h, t, L) {
+      const col = L.col || '#d8b878', d = teinte(col, -0.2), w = h * 0.17;
+      boite(c, x - w / 2, y - h * 0.68, w, h * 0.68, 0, col, 0);
+      for (let k = 1; k < 7; k++) boite(c, x - w / 2, y - h * 0.68 + k * h * 0.09, w, 0.8, 0, d, 0);
+      for (const s of [-1, 1]) boite(c, x + s * w * 0.3 - 0.6, y - h * 0.66, 1.2, h * 0.6, 0, d, 0);
+      boite(c, x - w * 0.62, y - h * 0.82, w * 1.24, h * 0.15, 1, col, 0);
+      rond(c, x, y - h * 0.745, w * 0.46, '#f6ecd0', 0); c.beginPath(); c.arc(x, y - h * 0.745, w * 0.46, 0, Math.PI * 2); c.strokeStyle = '#3a3a4a'; c.lineWidth = 0.8; c.stroke();
+      const hh = t * 0.02, mm = t * 0.25;
+      trait(c, [x, y - h * 0.745, x + Math.sin(hh) * w * 0.25, y - h * 0.745 - Math.cos(hh) * w * 0.25], '#2a2a3a', 0.9);
+      trait(c, [x, y - h * 0.745, x + Math.sin(mm) * w * 0.38, y - h * 0.745 - Math.cos(mm) * w * 0.38], '#2a2a3a', 0.6);
+      boite(c, x - w * 0.5, y - h * 0.88, w, h * 0.06, 1, col, 0);
+      for (let k = 0; k < 3; k++) boite(c, x - w * 0.38 + k * w * 0.28, y - h * 0.875, w * 0.18, h * 0.045, 1, d, 0);
+      poly(c, [x - w * 0.55, y - h * 0.88, x, y - h * 1.02, x + w * 0.55, y - h * 0.88], '#4a5a6a', 0);
+      trait(c, [x, y - h * 1.02, x, y - h * 1.08], '#c8a040', 0.8); rond(c, x, y - h * 1.08, 1, '#ffd23f', 0);
+      for (const s of [-1, 1]) poly(c, [x + s * w * 0.62 - 1.4, y - h * 0.82, x + s * w * 0.62, y - h * 0.87, x + s * w * 0.62 + 1.4, y - h * 0.82], '#4a5a6a', 0);
+    },
+    /* 🌉 le pont-levis aux deux tours */
+    pontLevis(c, x, y, h, t, L) {
+      const w = h * 2.2, pierre = '#d8ccb0', bleu = '#5a9ad8', tours = [x - w * 0.22, x + w * 0.22], tab = y - h * 0.3;
+      const o = Math.max(0, Math.sin(t * 0.4)) * 0.35;
+      boite(c, x - w / 2 - 20, tab, w * 0.28 + 20, h * 0.05, 0, bleu, 0); boite(c, x + w * 0.22, tab, w * 0.28 + 20, h * 0.05, 0, bleu, 0);
+      for (const s of [-1, 1]) { c.save(); c.translate(s < 0 ? tours[0] + h * 0.1 : tours[1] - h * 0.1, tab); c.rotate(s * o); boite(c, s < 0 ? 0 : -(w * 0.22 - h * 0.1), 0, w * 0.22 - h * 0.1, h * 0.05, 0, bleu, 0); c.restore(); }
+      boite(c, tours[0], y - h * 0.82, tours[1] - tours[0], h * 0.06, 1, bleu, 0);
+      trait(c, [x - w / 2 - 20, tab, tours[0], y - h * 0.7], bleu, 1); trait(c, [x + w / 2 + 20, tab, tours[1], y - h * 0.7], bleu, 1);
+      for (const tx of tours) {
+        boite(c, tx - h * 0.12, y - h * 0.92, h * 0.24, h * 0.92, 1, pierre, 0);
+        for (let k = 0; k < 3; k++) boite(c, tx - h * 0.06, y - h * (0.82 - k * 0.18), h * 0.12, h * 0.1, 2, teinte(pierre, -0.25), 0);
+        for (const s of [-1, 1]) poly(c, [tx + s * h * 0.1 - h * 0.025, y - h * 0.92, tx + s * h * 0.1, y - h * 1.02, tx + s * h * 0.1 + h * 0.025, y - h * 0.92], '#4a5a6a', 0);
+        poly(c, [tx - h * 0.07, y - h * 0.92, tx, y - h * 1.04, tx + h * 0.07, y - h * 0.92], '#4a5a6a', 0);
+      }
+    },
+    /* 🏛️ un grand palais avec ses grilles */
+    palais(c, x, y, h, t, L) {
+      const w = h * 2.4, col = '#efe8d8', d = teinte(col, -0.15), H = h * 0.5;
+      boite(c, x - w / 2, y - H, w, H, 0, col, 0); boite(c, x - w / 2 - 2, y - H - 2, w + 4, 3, 1, d, 0);
+      poly(c, [x - w * 0.12, y - H - 1, x, y - H - h * 0.14, x + w * 0.12, y - H - 1], col, 0);
+      for (let r = 0; r < 3; r++) for (let k = 0; k < 16; k++) boite(c, x - w / 2 + 3 + k * (w - 6) / 16, y - H + 3 + r * H * 0.3, w / 16 - 3, H * 0.18, 1, '#9fc0dc', 0);
+      for (let k = 0; k < 6; k++) boite(c, x - w * 0.1 + k * w * 0.04, y - H * 0.75, 1.6, H * 0.75, 0.5, '#fbf6ea', 0);
+      trait(c, [x - w * 0.02, y - H - h * 0.14, x - w * 0.02, y - H - h * 0.28], '#8a8a8a', 0.6);
+      boite(c, x - w * 0.02, y - H - h * 0.28, h * 0.16, h * 0.09, 0.5, '#3a5fd1', 0); trait(c, [x - w * 0.02, y - H - h * 0.235, x - w * 0.02 + h * 0.16, y - H - h * 0.235], '#e8232b', 0.9);
+      for (let k = 0; k < 30; k++) trait(c, [x - w * 0.6 + k * w * 0.04, y, x - w * 0.6 + k * w * 0.04, y - h * 0.16], '#2a2a3a', 0.5);
+      trait(c, [x - w * 0.6, y - h * 0.14, x + w * 0.6, y - h * 0.14], '#2a2a3a', 0.6);
+    },
+    /* ☎️ une cabine téléphonique rouge */
+    cabine(c, x, y, h, t, L) {
+      boite(c, x - h * 0.2, y - h * 0.9, h * 0.4, h * 0.9, 2, '#e8232b', 0);
+      c.beginPath(); c.moveTo(x - h * 0.22, y - h * 0.88); c.quadraticCurveTo(x, y - h * 1.02, x + h * 0.22, y - h * 0.88); c.fillStyle = '#e8232b'; c.fill();
+      boite(c, x - h * 0.16, y - h * 0.84, h * 0.32, h * 0.07, 1, '#2a2a3a', 0);
+      for (let r = 0; r < 4; r++) for (let k = 0; k < 2; k++) boite(c, x - h * 0.13 + k * h * 0.14, y - h * 0.72 + r * h * 0.12, h * 0.11, h * 0.09, 0.5, L.nuit ? '#ffd76a' : '#d8eef8', 0);
+    },
+    /* 🚌 un bus rouge à étage */
+    busRouge(c, x, y, h, t, L) {
+      const w = h * 1.5;
+      boite(c, x - w / 2, y - h * 0.9, w, h * 0.8, h * 0.1, '#e8232b', 0);
+      for (const r of [0.78, 0.42]) for (let k = 0; k < 5; k++) boite(c, x - w * 0.44 + k * w * 0.18, y - h * r, w * 0.14, h * 0.2, 1.5, '#d8eef8', 0);
+      boite(c, x - w / 2, y - h * 0.52, w, h * 0.04, 0, '#f6ecd0', 0);
+      for (const s of [-1, 1]) { rond(c, x + s * w * 0.3, y - h * 0.1, h * 0.12, '#2a2a3a', 0); rond(c, x + s * w * 0.3, y - h * 0.1, h * 0.05, '#c8c8c8', 0); }
+    }
+  });
+
   /* =========================================================
      2. LES COUCHES QUI DÉFILENT ✏️
      ========================================================= */
@@ -560,6 +623,23 @@ window.PB = window.PB || {};
     tokyoNeons: A(['#140a30', '#2a1650', '#5a2a7a'], [['immeubles', { v: 0.1, y: 136, h: 80, cols: ['#2a2050', '#3a2a60'], nuit: true, col2: '#ff9ad5', antenne: true }],
       ['enseignes', { v: 0.25, y: 96, cols: ['#ff5ab4', '#5ad8ff', '#ffe066', '#7dff6a', '#ff7a3c'] }], ['monuments', { v: 0.42, y: 148, h: 26, pas: 110, liste: ['lanterne'], nuit: true }]], { etoiles: true })
   });
+
+  /* ---- 🇬🇧 Londres ---- */
+  Object.assign(S, {
+    londresBigBen: { ciel: ['#6aa8e0', '#b8d4ee', '#f0ece0'], nuages: '#ffffff', couches: [['immeubles', { v: 0.05, y: 136, h: 40, cols: ['#c8bca8', '#d8ccb8'], pas: 22 }],
+      ['monuments', { v: 0.1, y: 140, h: 130, pas: 420, liste: ['bigBen'] }], ['monuments', { v: 0.35, y: 148, h: 30, pas: 150, liste: ['cabine', 'busRouge', 'cabine'] }]] },
+    londresTamise: { ciel: ['#7ab0e0', '#c0d8ee', '#f2eee4'], nuages: '#ffffff', couches: [['immeubles', { v: 0.04, y: 122, h: 44, cols: ['#b8b8c4', '#c8c4c0'], pas: 20 }], ['vagues', { v: 0.08, y: 124, col: '#5a7a98' }],
+      ['monuments', { v: 0.12, y: 126, h: 70, pas: 430, liste: ['pontLevis'] }]] },
+    londresEye: { ciel: ['#6aa8e0', '#b8d4ee', '#f0ece0'], nuages: '#ffffff', couches: [['vagues', { v: 0.08, y: 130, col: '#5a7a98' }], ['monuments', { v: 0.1, y: 134, h: 110, pas: 420, liste: ['grandeRoue'] }],
+      ['arbres', { v: 0.35, y: 142, h: 10, col: '#4fae4a', pas: 46 }]] },
+    londresPalais: { ciel: ['#6aa8e0', '#b8d4ee', '#f0ece0'], nuages: '#ffffff', couches: [['arbres', { v: 0.06, y: 130, h: 12, col: '#6ab85a', pas: 30 }], ['monuments', { v: 0.12, y: 140, h: 60, pas: 420, liste: ['palais'] }],
+      ['monuments', { v: 0.4, y: 148, h: 28, pas: 170, liste: ['cabine'] }]] },
+    londresBrouillard: { ciel: ['#8a94a4', '#aab2be', '#c8ccd2'], couches: [['monuments', { v: 0.06, y: 140, h: 124, pas: 420, liste: ['bigBen'], col: '#9a9488' }], ['nuagesBas', { v: 0.15, y: 120, col: 'rgba(230,234,240,0.75)' }],
+      ['monuments', { v: 0.35, y: 148, h: 30, pas: 150, liste: ['busRouge', 'cabine'], nuit: true }], ['nuagesBas', { v: 0.3, y: 146, col: 'rgba(230,234,240,0.6)' }]] }
+  });
+  PB.DEHORS_DOUX.londres = 'londresBigBen';
+  PB.SOLS_DOUX.pavesLondres = ['#c8c4bc', '#a8a49c', '#88847c', 'paves'];
+  PB.SOLS.pavesLondres = { base: '#a8a49c', haut: '#c8c4bc', motif: 'paves', cols: ['#88847c'] };
 
   /* le dehors (avant l'entrée) de chaque nouvelle étape */
   Object.assign(PB.DEHORS_DOUX, {
