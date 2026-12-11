@@ -33,6 +33,8 @@ Réglages des mini-jeux dans `js/sports.js` (`PB.MINIJEUX`), des parcours dans `
 - **Niveau 7 · Le voyage dans le temps** 🦖 (`js/temps.js`) : les **dinosaures** (mini-jeu *les fouilles* : tape vite pour creuser, puis balade sur un **tricératops**), les **chevaliers** (mini-jeu *la joute*), l'**Égypte** (mini-jeu *construire la pyramide* ; dans la pyramide il fait noir : prends la **torche** 🔦) et le **futur** (l'**hoverboard** pour planer au-dessus du vide). Objet à lancer : les éclairs ⚡.
 - **Niveau 8 · Tout petit dans la maison** 🐜 (`js/petit.js`) : rétrécis par la machine de Papa ! La **cuisine** (mini-jeu *les miettes*), la **chambre** (mini-jeu *la tour de cubes* ; le lit fait trampoline, gare à l'aspirateur robot), la **salle de bain** (mini-jeu *les bulles de savon* ; on nage dans les flaques) et le **jardin** (herbe géante, champignons trampolines). Objet à lancer : les petits pois 🟢.
 - **Niveau 9 · Les métiers** 🚒 (`js/metiers.js`) : **pompier** (mini-jeu *éteindre le feu* ; coussins de saut trampolines), **docteur** des doudous (mini-jeu *écouter le cœur*), **boulanger** (mini-jeu *le grand gâteau*) et **policier** (mini-jeu *la pie voleuse*, puis patrouille à **cheval**). Objet à lancer : les jets d'eau 💧.
+- **Niveau 10 · Les vacances** 🏝️ (`js/vacances.js`) : la **plage** (on nage dans la mer, mini-jeu *le château de sable*), la **fête foraine** (grande roue, montagnes russes, coussins trampolines, *pêche aux canards*), la **montagne en hiver** (snowboard, *slalom*), l'**île aux volcans** (geysers trampolines), les **fonds marins** (on est tout léger et on nage partout) et le **camping** (balade à **vélo**). Objet à lancer : les ballons de plage 🏐.
+- **Niveau 11 · Les grandes villes** 🏙️ (`js/villes.js`) : **Paris** (tour Eiffel, Arc de triomphe, Notre-Dame, Louvre, Sacré-Cœur, on nage dans la Seine), **Lille** (Grand'Place, Vieille Bourse, beffroi, Opéra, braderie, Citadelle… à **vélo**), **New York** (statue de la Liberté, gratte-ciel, grand pont, en **hélicoptère** d'un toit à l'autre) et **Tokyo** (tour rouge, mont enneigé, temples, cerisiers, néons, en **train rapide**). Objet à lancer : les macarons 🍪.
 La boîte à outils commune (décors, sols, blocs, entrées, montures, moteurs de mini-jeux) est dans `js/mondes.js`.
 **3 mini-jeux par étape** dans les Niveaux 4 à 9. Les nouveaux sont faits avec 4 « moules » de `js/mondes.js` : **attrape** (touche pour changer de sens et attrape ce qui tombe), **viser** (touche quand l'objet est sous la cible), **tape vite** (tape le plus vite possible) et **empile** (pose chaque étage bien droit). Exemples : tir à l'arc et donjon chez les chevaliers, pêche et coquillages en bateau, igloo sur la banquise, grande échelle chez les pompiers…
 Pour créer ton propre mini-jeu, copie une ligne `PB.MINIJEUX.xxx = PB.jeuAttrape({ … })` (dans la partie « encore des mini-jeux » d'un niveau), change le nom, le titre et les emojis, puis ajoute `{ x: 3000, jeu: 'xxx' }` dans la liste `epreuves` d'une étape.
@@ -42,7 +44,7 @@ Pour créer ton propre mini-jeu, copie une ligne `PB.MINIJEUX.xxx = PB.jeuAttrap
 **Tirelire et personnages à débloquer :** les doudous ramassés vont dans la tirelire. Une fois sa carte trouvée, chaque personnage se débloque avec des doudous (enfants 300, adultes 500, papys et mamies 800) et a un pouvoir (voir `js/config.js`).
 
 ## Nouveau look « dessin animé » et boss de fin
-Tout le jeu est maintenant dessiné en **style doux** : formes rondes, contours, ciels en dégradé, collines et décors qui défilent en profondeur. L'ancienne version en pixels est gardée telle quelle dans le dossier `classique/` (en ligne : https://micka6259.github.io/Un-papa-en-balade-/classique/).
+Tout le jeu est maintenant dessiné en **style doux** : formes rondes, contours, ciels en dégradé, collines et décors qui défilent en profondeur. L'ancienne version en pixels est gardée telle quelle dans le dossier `../papa-en-balade-classique/`.
 
 À la fin de **chaque étape**, un **boss** barre la route (un par thème : le Roi des Canards au parc, le Bonhomme de Neige Grognon à Noël, la Citrouille Géante à Halloween…).
 - **Saute sur sa tête** quand il fonce vers toi (ou lance-lui un objet si tu en as).
@@ -84,11 +86,14 @@ js/urbain.js js/golf.js   sports urbains et golf (décors, ennemis et leurs mini
 js/mondes.js      Niveaux 4 à 9 : la boîte à outils (décors, sols, montures, mini-jeux)
 js/espace.js js/voyage.js js/animaux.js   ✏️ Niveaux 4, 5 et 6
 js/temps.js js/petit.js js/metiers.js     ✏️ Niveaux 7, 8 et 9
+js/vacances.js js/villes.js              ✏️ Niveaux 10 et 11 (étapes, pièges, mini-jeux, boss)
+js/mondes-plus.js ✏️ les décors des niveaux 10 et 11 : monuments, plage, fête foraine, fonds marins…
 js/audio.js       sons créés par le code
 js/storage.js     sauvegarde du record
 js/style-doux.js  ✏️ le style « dessin animé » (personnages, doudous, plateformes) — PB.STYLE_DOUX = {} pour revenir aux pixels
 js/scenes-doux.js ✏️ les décors de fond doux de chaque ambiance (ciel, montagnes, murs…) et les sols
 js/boss.js        ✏️ les boss de fin : nom, forme, couleurs, accessoires, ce qu'ils lancent
+js/ajuste-menu.js ✏️ dézoome les menus pour qu'ils tiennent dans l'écran
 ```
 
 ## Exercice

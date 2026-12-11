@@ -537,7 +537,8 @@ window.PB = window.PB || {};
     jungle: 'jungleSauvage', savane: 'savane', banquise: 'banquise', dinos: 'dinos', chevaliers: 'chateau', egypte: 'egypte', futur: 'futur',
     jardinPetit: 'jardinGeant', pompier: 'villeFeu', policier: 'villePolice', denain: 'parc', nausicaa: 'mer'
   };
-  PB.SCENES_DOUCES = S;
+  PB.SCENES_DOUCES = S; PB.DEHORS_DOUX = DEHORS; PB.COUCHES_DOUCES = G;
+  PB.outilsDoux = { rond, ovale, boite, contour, repete, cretes, hasard, teinte };
 
   /* ---------------- les sols ---------------- [dessus, terre haut, terre bas, motif] */
   const SOLS = {

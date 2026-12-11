@@ -105,6 +105,18 @@ PB.doux = { on: false, K: 1 };
       if (x < -160 || x > W + 160 || !this[d.type]) continue;
       this[d.type](x, SOL, t);
     }
+    /* ce que fetes.js et sports.js ajoutent par-dessus le décor : ravins (vols), drapeaux des pistes,
+       œufs géants et cachés, panneaux des épreuves */
+    if (!P || P.niv !== niv) return;
+    const vu = (x, w) => x - camX < W + 40 && x + (w || 0) - camX > -40;
+    for (const v of P.vols || []) if (vu(v.x, v.w)) this.ravin(c, v.x - camX, v.w, H, t);
+    for (const g of P.glisses || []) {
+      if (vu(g.x)) this.drapeauPiste(c, g.x - camX, SOL, true, t);
+      if (vu(g.x + g.w)) this.drapeauPiste(c, g.x + g.w - camX, SOL, false, t);
+    }
+    for (const g of P.geants || []) if (vu(g.x)) this.oeufGeant(c, g.x - camX, SOL, g, t);
+    (P.oeufsCaches || []).forEach((o, i) => { if (!o.pris && vu(o.x)) PB.sprites.oeufCache(c, o.x - camX, SOL - o.h, i, t); });
+    for (const e of P.epreuves || []) if (e.x - camX > -60 && e.x - camX < W + 60) this.panneauEpreuve(c, e.x + 20 - camX, SOL, e, t);
   };
 
   /* ---------- 4. Les plateformes (manèges sur lesquels on saute) ---------- */
