@@ -1,0 +1,58 @@
+/* =========================================================
+   PARTIE 2 – LA GRANDE AVENTURE EN 3D : habillage des écrans
+   (chargé seulement quand on ouvre la partie 2)
+   ========================================================= */
+#p3d { position: fixed; inset: 0; z-index: 15; background: #000; touch-action: none; }
+#p3d canvas.gl, #p3d canvas.plat { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#p3d canvas.plat { image-rendering: pixelated; }
+#p3d .hud3 {
+  position: absolute; top: max(6px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right));
+  display: flex; align-items: center; gap: 10px; color: #fff; font-size: clamp(8px, 1.5vw, 12px);
+  text-shadow: 2px 2px 0 #3a2440; pointer-events: none; z-index: 2;
+}
+#p3d .hud3 .barre { flex: 1; height: 10px; background: rgba(58, 36, 64, 0.55); border: 2px solid #fff; border-radius: 6px; position: relative; }
+#p3d .hud3 .barre i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #ffd23f; border-radius: 4px; }
+#p3d .hud3 button { pointer-events: auto; padding: 4px 8px; font-size: 10px; }
+#p3d .vieBoss {
+  position: absolute; top: 34px; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none;
+  background: #fff8ee; border: 3px solid #3a2440; border-radius: 10px; padding: 4px 10px; font-size: clamp(7px, 1.3vw, 10px); white-space: nowrap;
+}
+#p3d .rond {
+  position: absolute; bottom: 14px; z-index: 3; width: 68px; height: 68px; border-radius: 50%; font-size: 28px; padding: 0; opacity: 0.9;
+}
+#p3d .rond.g { left: max(14px, env(safe-area-inset-left)); }
+#p3d .rond.d { right: max(14px, env(safe-area-inset-right)); background: #ffd23f; animation: lance-pulse 1s ease-in-out infinite; }
+#p3d .rond b {
+  position: absolute; right: -4px; top: -4px; min-width: 22px; height: 22px; border-radius: 11px;
+  background: #ff4d6d; color: #fff; font-size: 10px; line-height: 22px; border: 2px solid #3a2440;
+}
+#p3d .bandeau3 {
+  position: absolute; top: 34%; left: 50%; transform: translateX(-50%); z-index: 3; pointer-events: none;
+  background: #ff5fa2; color: #fff; border: 4px solid #3a2440; border-radius: 10px; padding: 10px 16px;
+  font-size: clamp(9px, 2vw, 15px); white-space: nowrap; box-shadow: 0 5px 0 #3a2440; text-align: center; line-height: 1.6;
+}
+#p3d .bandeau3.jaune { background: #ffd23f; color: #3a2440; font-size: clamp(8px, 1.6vw, 12px); top: 48%; }
+#p3d .bulle3 {
+  position: absolute; left: 6%; right: 30%; top: max(40px, calc(env(safe-area-inset-top) + 34px)); z-index: 4;
+  background: #fff8ee; border: 4px solid #3a2440; border-radius: 12px; padding: 10px 14px; box-shadow: 0 5px 0 #3a2440;
+  font-size: clamp(8px, 1.5vw, 12px); line-height: 1.7; pointer-events: none;
+}
+#p3d .bulle3.droite { left: 30%; right: 6%; }
+#p3d .bulle3 b { color: #ff3d8b; display: block; margin-bottom: 4px; }
+#p3d .passer { position: absolute; top: 10px; right: 10px; z-index: 6; }
+#p3d .voile { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: rgba(26, 20, 36, 0.45); padding: 8px; }
+#p3d .flash { position: absolute; inset: 0; z-index: 7; background: #fff; opacity: 0; pointer-events: none; }
+#p3d .fin3 td { padding: 2px 10px; font-size: clamp(8px, 1.4vw, 11px); }
+#p3d .medaille { font-size: 36px; animation: lance-pulse 1s ease-in-out infinite; }
+
+/* Écran de choix des univers 3D */
+#ecran-partie2 .panneau { background: linear-gradient(#fff8ee, #f3e8ff); }
+#ecran-partie2 h2 { color: #7b4fe0; text-shadow: 2px 2px 0 #ffd23f; }
+#ecran-partie2 .onglets { grid-template-columns: repeat(10, auto); }
+#ecran-partie2 .onglets button { padding: 4px 5px; }
+#p2-liste { display: flex; gap: clamp(6px, 1.5vw, 12px); justify-content: center; flex-wrap: wrap; }
+#p2-liste .carte-etape { width: clamp(90px, 15vw, 130px); }
+#ecran-partie2 .carte-etape.bientot { background: #ece6f2; opacity: 0.8; }
+#ecran-partie2 .carte-etape.pret { background: #fff3c4; border-color: #7b4fe0; }
+#ecran-partie2 .boss3 { font-size: clamp(6px, 1.1vw, 9px); color: #7b4fe0; line-height: 1.5; }
+button.btn-p2 { background: linear-gradient(90deg, #7b4fe0, #ff5fa2); color: #fff; }

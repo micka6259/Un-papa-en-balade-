@@ -51,6 +51,14 @@ Tout le jeu est maintenant dessiné en **style doux** : formes rondes, contours,
 - **Saute** par-dessus ce qu'il lance au sol, **baisse-toi** sous ce qui vole.
 - 3 coups et il s'envole : la route est libre !
 
+## Partie 2 · La grande aventure en 3D
+Bouton « ✨ Partie 2 · en 3D » dans le choix des étapes (ou après avoir gagné Londres).
+Une cinématique : un portail mystérieux, et tout prend du relief !
+20 univers (1 à 11 = ceux du jeu classique, 12 à 20 = Magie, Bonbons, Pirates, Jouets,
+Monstres, Véhicules, Océans, Saisons, Super-héros). Premier niveau jouable : Little Cabana 3D
+(porte à ouvrir avec le bloc « ! », trampolines, doudou doré, boss Le Grand Chef Bougon en 3 phases).
+La partie 1 ne change pas.
+
 ## Jouer
 Double-cliquer sur `index.html` (ou ouvrir la version en ligne).
 
@@ -94,6 +102,13 @@ js/style-doux.js  ✏️ le style « dessin animé » (personnages, doudous, pla
 js/scenes-doux.js ✏️ les décors de fond doux de chaque ambiance (ciel, montagnes, murs…) et les sols
 js/boss.js        ✏️ les boss de fin : nom, forme, couleurs, accessoires, ce qu'ils lancent
 js/ajuste-menu.js ✏️ dézoome les menus pour qu'ils tiennent dans l'écran
+js/partie2-menu.js ✏️ PARTIE 2 en 3D : bouton, écran des 20 univers, liste PRETS des niveaux jouables
+js3d/            la partie 2 en 3D (chargée seulement quand on l'ouvre)
+  three.min.js     moteur 3D three.js (licence MIT : LICENSE-three.txt)
+  partie2.js       porte d'entrée            ecran3d.js   fenêtre, lumières, confettis
+  modeles3d.js     personnages, doudous, pièges, boss en 3D
+  niveaux3d.js  ✏️ les niveaux 3D (modèle : Little Cabana)
+  moteur3d.js      course, sauts, pièges, boss      cinematique3d.js  le passage vers la 3D
 ```
 
 ## Exercice
