@@ -15,7 +15,7 @@
 window.PB = window.PB || {};
 
 PB.partie2 = {
-  V: 34,                               /* numéro de version des fichiers 3D (vide le cache) */
+  V: 35,                               /* numéro de version des fichiers 3D (vide le cache) */
   PRETS: ['cabana'],                   /* niveaux 3D déjà jouables */
   module: null,
 

@@ -4,7 +4,7 @@
    Un seul moteur de dessin est créé et réutilisé (mieux pour
    la mémoire des téléphones).
    ========================================================= */
-import * as T from './three.min.js?v=34';
+import * as T from './three.min.js?v=35';
 
 let rendu = null;
 

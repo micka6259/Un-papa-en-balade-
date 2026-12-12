@@ -4,7 +4,7 @@
    tubes) : pas d'image à télécharger, et c'est léger sur mobile.
    Les couleurs des personnages viennent de PB.LOOKS (sprites.js).
    ========================================================= */
-import * as T from './three.min.js?v=34';
+import * as T from './three.min.js?v=35';
 
 /* ---------- matériaux « dessin animé » (3 tons d'ombre) ---------- */
 let degrade = null;
@@ -246,10 +246,11 @@ export function plot() {
   g.add(boite('#ff7a1a', 0.7, 0.06, 0.7, 0, 0.03, 0));
   return g;
 }
-export function camionJouet() {
+export function camionJouet(col) {
   const g = new T.Group();
-  g.add(boite('#e8232b', 1.5, 0.5, 0.7, 0, 0.45, 0));
-  g.add(boite('#e8232b', 0.5, 0.45, 0.66, -0.55, 0.9, 0));
+  col = col || '#e8232b';
+  g.add(boite(col, 1.5, 0.5, 0.7, 0, 0.45, 0));
+  g.add(boite(col, 0.5, 0.45, 0.66, -0.55, 0.9, 0));
   g.add(boite('#a8d8ff', 0.05, 0.3, 0.5, -0.81, 0.92, 0));
   g.add(boite('#c9ccd1', 1.0, 0.06, 0.2, 0.25, 0.78, 0));                  /* échelle */
   g.add(boule('#5aa9ff', 0.09, -0.55, 1.18, 0));                          /* gyrophare */
@@ -441,5 +442,25 @@ export function gateauGeant() {
   g.add(piece(G.tube, '#f6d8a8', 0.8, 0.6, 0.8, 0, 0.8, 0));
   g.add(piece(G.tube, '#ffffff', 0.85, 0.15, 0.85, 0, 1.15, 0));
   g.add(boule('#e8232b', 0.2, 0, 1.4, 0));
+  return g;
+}
+
+/* Arche « MINI-JEU » au-dessus du chemin */
+export function archeMini(emoji) {
+  const g = new T.Group();
+  [-1, 1].forEach(s => g.add(piece(G.tube, '#9b6bff', 0.12, 3.6, 0.12, 0, 1.8, s * 1.6)));
+  const p = pancarte(emoji + ' MINI-JEU', '#ffd23f', '#3a2440', 3.4);
+  p.position.set(0, 3.4, 0); p.rotation.y = Math.PI / 2 - 0.45;
+  g.add(p);
+  [-1, 1].forEach(s => g.add(boule('#ff5fa2', 0.22, 0, 3.7, s * 1.6)));
+  return g;
+}
+/* Drapeau : on repartira d'ici si on n'a plus de cœurs */
+export function drapeau() {
+  const g = new T.Group();
+  g.add(piece(G.tube, '#c9ccd1', 0.06, 2.6, 0.06, 0, 1.3, -1.4));
+  const tissu = boite('#ff4d6d', 0.9, 0.55, 0.04, 0.45, 0.5, -1.4);
+  g.add(tissu);
+  g.userData.tissu = tissu;
   return g;
 }

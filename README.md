@@ -56,7 +56,9 @@ Bouton « ✨ Partie 2 · en 3D » dans le choix des étapes (ou après avoir ga
 Une cinématique : un portail mystérieux, et tout prend du relief !
 20 univers (1 à 11 = ceux du jeu classique, 12 à 20 = Magie, Bonbons, Pirates, Jouets,
 Monstres, Véhicules, Océans, Saisons, Super-héros). Premier niveau jouable : Little Cabana 3D
-(porte à ouvrir avec le bloc « ! », trampolines, doudou doré, boss Le Grand Chef Bougon en 3 phases).
+(11 endroits, porte à ouvrir avec le bloc « ! », trampolines, doudou doré, 3 mini-jeux 3D :
+éteindre les feux, chasse aux couleurs, tour de gâteau ; des drapeaux 🚩 pour repartir si on perd ;
+boss Le Grand Chef Bougon en 3 phases).
 La partie 1 ne change pas.
 
 ## Jouer
@@ -109,6 +111,7 @@ js3d/            la partie 2 en 3D (chargée seulement quand on l'ouvre)
   modeles3d.js     personnages, doudous, pièges, boss en 3D
   niveaux3d.js  ✏️ les niveaux 3D (modèle : Little Cabana)
   moteur3d.js      course, sauts, pièges, boss      cinematique3d.js  le passage vers la 3D
+  minijeux3d.js ✏️ les mini-jeux 3D (feux, couleurs, gâteau)
 ```
 
 ## Exercice

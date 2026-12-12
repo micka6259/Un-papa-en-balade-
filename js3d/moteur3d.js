@@ -10,14 +10,17 @@
    Mesures : 1 unité = 20 pixels du jeu classique
    (vitesse 100 px/s → 5 u/s, gravité 900 → 45, saut 335 → 16,75).
    ========================================================= */
-import * as T from './three.min.js?v=34';
-import * as M from './modeles3d.js?v=34';
-import { ecran, lumieres, confettis, hasard } from './ecran3d.js?v=34';
-import { NIVEAUX } from './niveaux3d.js?v=34';
+import * as T from './three.min.js?v=35';
+import * as M from './modeles3d.js?v=35';
+import { ecran, lumieres, confettis, hasard } from './ecran3d.js?v=35';
+import { NIVEAUX } from './niveaux3d.js?v=35';
+import { MINIJEUX } from './minijeux3d.js?v=35';
 
 const GRAVITE = 45;
 
-export function jouerNiveau(PB, id, retour) {
+/* opt.depart = repartir d'un drapeau, opt.garde = ce qu'on avait déjà gagné */
+export function jouerNiveau(PB, id, retour, opt) {
+  opt = opt || {};
   const D = NIVEAUX[id];
   const S = PB.storage.d, C = PB.CONFIG;
   const diff = C.DIFFICULTES[S.difficulte] || C.DIFFICULTES.normal;
@@ -26,7 +29,7 @@ export function jouerNiveau(PB, id, retour) {
   const scene = new T.Scene();
   lumieres(scene, D.ciel, D.brume, 34);
   const cam = new T.PerspectiveCamera(42, 1, 0.1, 120);
-  E.surTaille = () => E.taille(cam);
+  E.surTaille = () => E.taille(J && J.mode === 'mini' && mini ? mini.jeu.cam : cam);
   window.addEventListener('resize', E.surTaille);
   E.taille(cam);
   const fx = confettis(scene);
@@ -88,7 +91,8 @@ export function jouerNiveau(PB, id, retour) {
   scene.traverse(o => { if (o.userData.flotte !== undefined) flottants.push(o); });
 
   /* ---------------- les éléments du niveau ---------------- */
-  const objets = [], blocs = [], trampos = [], zones = [];
+  const objets = [], blocs = [], trampos = [], zones = [], minis = [], drapeaux = [];
+  let mini = null, J = null;
   let bouton = null, porte = null;
   els.forEach(e => {
     let m = null;
@@ -99,7 +103,7 @@ export function jouerNiveau(PB, id, retour) {
       case 'arme': m = M.ballonRaye(0.35, '#ff5fa2', '#ffffff'); m.children[0].position.y = 0.4; break;
       case 'plot': m = M.plot(); o.l = 0.55; o.h = 0.8; break;
       case 'ballon': m = M.ballonRaye(0.45, '#ffd23f', '#5aa9ff'); m.children[0].position.y = 0.45; o.l = 0.8; o.h = 0.85; o.vx = 0; break;
-      case 'camion': m = M.camionJouet(); m.scale.setScalar(0.8); o.l = 1.15; o.h = 0.85; o.vx = 0; break;
+      case 'camion': m = M.camionJouet(e.col); m.scale.setScalar(0.8); o.l = 1.15; o.h = 0.85; o.vx = 0; break;
       case 'avion': m = M.avionPapier(); o.l = 1.0; o.h = 0.3; o.vx = 0; o.y0 = e.y; break;
       case 'peluche': m = M.peluche(); o.l = 0.7; o.h = 0.9; o.y = 7; o.tombe = false; o.pose = false; break;
       case 'bloc': m = M.blocJouet(e.l, e.col, e.lettres); blocs.push(o); break;
@@ -114,6 +118,8 @@ export function jouerNiveau(PB, id, retour) {
         mai.position.set(e.x + e.l / 2, 0, -7.5); scene.add(mai);
         zones.push(o); return;
       }
+      case 'mini': m = M.archeMini(e.emoji); minis.push(o); break;
+      case 'drapeau': m = M.drapeau(); drapeaux.push(o); break;
       case 'trou': return;
     }
     if (!m) return;
@@ -136,11 +142,24 @@ export function jouerNiveau(PB, id, retour) {
   const B = { etat: 'attend', t: 0, pv: 3, phase: 1, tirs: 0, prochain: 0, projectiles: [], cloche: null, gateau: null };
 
   /* ---------------- état de la partie ---------------- */
-  const J = {
+  J = {
     x: 0, y: 0, vy: 0, auSol: true, sauts: 0, coyote: 0, buffer: 0, coupe: false, baisse: false, inv: 0,
     coeurs: coeursMax, doudous: 0, dore: false, pts: 0, munitions: 0, arme: '⚽', t: 0, fin: null, finT: 0,
-    mode: 'course', bloque: 0, zone: -1, tirs: []
+    mode: 'course', bloque: 0, zone: -1, tirs: [], cp: 0, medailles: {}, bonus: 0
   };
+  /* repartir d'un drapeau : on garde les doudous et les médailles déjà gagnés */
+  if (opt.depart) {
+    const g = opt.garde || {};
+    J.x = J.cp = opt.depart; J.doudous = g.doudous || 0; J.dore = !!g.dore; J.pts = g.pts || 0; J.bonus = g.bonus || 0; J.medailles = Object.assign({}, g.medailles);
+    objets.forEach(o => {
+      if (o.x > opt.depart) return;
+      if (['doudou', 'dore', 'coeur', 'arme', 'plot', 'ballon', 'camion', 'avion', 'peluche'].includes(o.t)) { o.actif = false; scene.remove(o.m); if (o.ombre) scene.remove(o.ombre); }
+      if (o.t === 'mini') o.fait = true;
+      if (o.t === 'drapeau') { o.pris = true; o.m.userData.tissu.position.y = 2.3; }
+    });
+    if (porte && porte.x < opt.depart) { porte.ouverte = true; porte.h = 3.2; porte.m.userData.volet.position.y = 3.2; bouton.fait = true; }
+    J.zone = zones.filter(z => z.x <= opt.depart).length - 1;
+  }
   const entree = { saut: false, tenu: false, bas: false };
 
   /* ---------------- l'interface ---------------- */
@@ -151,10 +170,10 @@ export function jouerNiveau(PB, id, retour) {
   let vieBoss = null;
   const majHud = () => {
     hC.textContent = '❤️'.repeat(Math.max(0, J.coeurs)) + '🤍'.repeat(Math.max(0, coeursMax - J.coeurs));
-    hD.textContent = '🧸 ' + J.doudous + (J.dore ? ' ⭐' : '');
+    hD.textContent = '🧸 ' + (J.doudous + J.bonus) + (J.dore ? ' ⭐' : '');
     hS.textContent = J.pts;
     hB.style.width = Math.min(100, J.x / D.arene * 100) + '%';
-    btnLance.classList.toggle('cache', J.munitions <= 0);
+    btnLance.classList.toggle('cache', J.munitions <= 0 || J.mode === 'mini');
     btnLance.querySelector('.ico').textContent = J.arme;
     btnLance.querySelector('b').textContent = J.munitions;
     if (vieBoss) vieBoss.textContent = '👨‍🍳 Le Grand Chef Bougon ' + '💛'.repeat(B.pv) + '🖤'.repeat(3 - B.pv);
@@ -165,6 +184,7 @@ export function jouerNiveau(PB, id, retour) {
   const appui = (ev) => {
     if (enPause || fini) return;
     if (ev.target.closest && ev.target.closest('button, .voile')) return;
+    if (J.mode === 'mini') { if (mini && mini.actif) mini.jeu.tap(ev.clientX, ev.clientY); return; }
     entree.saut = true; entree.tenu = true;
   };
   const lache = () => { entree.tenu = false; };
@@ -178,6 +198,7 @@ export function jouerNiveau(PB, id, retour) {
   const clavier = (ev) => {
     if (ev.repeat && ev.type === 'keydown' && ev.code !== 'ArrowDown') return;
     const bas = ev.type === 'keydown';
+    if (J.mode === 'mini') { if (bas && ev.code === 'Space' && mini && mini.actif) mini.jeu.tap(innerWidth / 2, innerHeight / 2); return; }
     if (ev.code === 'Space' || ev.code === 'ArrowUp') { if (bas && !enPause) { entree.saut = true; entree.tenu = true; } else if (!bas) entree.tenu = false; ev.preventDefault(); }
     else if (ev.code === 'ArrowDown') { entree.bas = bas; ev.preventDefault(); }
     else if (bas && (ev.code === 'KeyX' || ev.code === 'Enter')) lancer();
@@ -217,7 +238,7 @@ export function jouerNiveau(PB, id, retour) {
   /* ---------------- pause / fin ---------------- */
   let voile = null;
   function pause() {
-    if (enPause || fini) return;
+    if (enPause || fini || voile) return;
     enPause = true; PB.musique.stop();
     voile = E.el('div', 'voile', `<div class="panneau"><h2>Pause</h2>
       <button class="gros r">▶ Reprendre</button>
@@ -240,7 +261,7 @@ export function jouerNiveau(PB, id, retour) {
       etoiles = 1 + (J.doudous >= nbDoudous * 0.6 ? 1 : 0) + (J.dore ? 1 : 0);
       nouveau = PB.storage.enregistrer('3d_' + id, J.pts, etoiles);
       S.medailles3d = S.medailles3d || {}; S.medailles3d[id] = true;
-      S.tirelire = (S.tirelire || 0) + J.doudous;
+      S.tirelire = (S.tirelire || 0) + J.doudous + J.bonus;
       PB.storage.sauver();
     }
     voile = E.el('div', 'voile', `<div class="panneau fin3">
@@ -251,10 +272,56 @@ export function jouerNiveau(PB, id, retour) {
       ${nouveau ? '<p class="record">🏆 Nouveau record !</p>' : ''}
       <table><tr><td>Score</td><td>${J.pts}</td></tr><tr><td>Doudous</td><td>${J.doudous} / ${nbDoudous}</td></tr>
       <tr><td>Doudou doré</td><td>${J.dore ? 'trouvé ⭐' : 'pas trouvé'}</td></tr>
-      ${gagne ? `<tr><td>Tirelire</td><td>+${J.doudous} 🧸 → ${S.tirelire} 🐷</td></tr>` : ''}</table>
-      <div class="ligne"><button class="gros re">↻ Rejouer</button><button class="q">✨ Univers 3D</button></div></div>`);
+      <tr><td>Mini-jeux</td><td>+${J.bonus} 🧸 ${minis.map(o => ({ or: '🥇', argent: '🥈', bronze: '🥉' }[J.medailles[o.jeu]] || '➖')).join(' ')}</td></tr>
+      ${gagne ? `<tr><td>Tirelire</td><td>+${J.doudous + J.bonus} 🧸 → ${S.tirelire} 🐷</td></tr>` : ''}</table>
+      ${!gagne && J.cp ? '<button class="gros cp">🚩 Repartir du drapeau</button>' : ''}
+      <div class="ligne"><button class="${gagne || !J.cp ? 'gros ' : ''}re">↻ ${gagne ? 'Rejouer' : 'Tout recommencer'}</button><button class="q">✨ Univers 3D</button></div></div>`);
     voile.querySelector('.re').onclick = () => { quitter(); jouerNiveau(PB, id, retour); };
     voile.querySelector('.q').onclick = () => { quitter(); retour(); };
+    const cp = voile.querySelector('.cp');
+    if (cp) cp.onclick = () => { quitter(); jouerNiveau(PB, id, retour, { depart: J.cp, garde: { doudous: J.doudous, bonus: J.bonus, dore: J.dore, pts: J.pts, medailles: J.medailles } }); };
+  }
+
+  /* ---------------- les mini-jeux ---------------- */
+  let compteur = null;
+  function lancerMini(o) {
+    o.fait = true;
+    J.mode = 'mini'; entree.bas = false;
+    const def = MINIJEUX[o.jeu];
+    btnBas.classList.add('cache');
+    E.sansBulle();
+    A('ouvrir');
+    mini = { o, def, actif: false, jeu: def.creer({ PB, E, A, facteur, facile: S.difficulte === 'facile', joueur: () => M.joueur(PB).modele }) };
+    E.taille(mini.jeu.cam);
+    voile = E.el('div', 'voile', `<div class="panneau"><h2>${def.titre}</h2><p class="sous">${def.aide}</p>
+      <p class="sous">🥇 🥈 🥉 + doudous à gagner !</p><button class="gros go">C'est parti ! ▶</button></div>`);
+    voile.querySelector('.go').onclick = () => {
+      voile.remove(); voile = null; mini.actif = true; A('clic');
+      compteur = E.el('div', 'vieBoss');
+    };
+  }
+  function majMini(dt) {
+    const jeu = mini.jeu;
+    if (mini.actif && !jeu.fini) { jeu.maj(dt); if (compteur) compteur.textContent = jeu.compteur(); }
+    if (jeu.fini && mini.actif) {
+      mini.actif = false; mini.t = 0;
+      const med = jeu.medaille, bonus = { or: 5, argent: 3, bronze: 1 }[med];
+      J.medailles[mini.o.jeu] = med;
+      J.bonus += bonus; J.pts += bonus * 20;
+      A(med === 'or' ? 'medaille' : 'bon');
+      E.bandeau(`${{ or: '🥇 Médaille d\'or !', argent: '🥈 Médaille d\'argent !', bronze: '🥉 Médaille de bronze !' }[med]}<br><small>+${bonus} 🧸</small>`, 2.2);
+      if (compteur) { compteur.remove(); compteur = null; }
+    }
+    if (jeu.fini) {
+      jeu.maj(dt);                                   /* l'animation continue un peu */
+      mini.t += dt;
+      if (mini.t > 2.4) {
+        J.mode = 'course'; btnBas.classList.remove('cache');
+        E.taille(cam);
+        jeu.scene.traverse(x => { if (x.geometry && !Object.values(M.G).includes(x.geometry)) x.geometry.dispose(); });
+        mini = null; majHud();
+      }
+    }
   }
   let tourne = true;
   function quitter() {
@@ -386,6 +453,7 @@ export function jouerNiveau(PB, id, retour) {
   /* ---------------- une image du jeu ---------------- */
   function maj(dt) {
     J.t += dt;
+    if (J.mode === 'mini') { if (mini) majMini(dt); majHud(); return; }
     fx.maj(dt);
     flottants.forEach(o => { o.position.y += Math.sin(J.t * 1.5 + o.userData.flotte) * dt * 0.3; });
     if (J.fin) {
@@ -405,6 +473,14 @@ export function jouerNiveau(PB, id, retour) {
         if (J.bloque > 0.4 && !porte.aide) { porte.aide = true; E.bandeau('⬆️ Saute pour taper le bloc « ! »', 3, true); }
       }
       J.x = nx;
+      const mj = minis.find(o => !o.fait && J.x >= o.x);
+      if (mj && J.auSol) { J.x = mj.x; lancerMini(mj); return; }
+      if (mj) J.x = Math.min(J.x, mj.x);
+      drapeaux.forEach(o => {
+        if (o.pris || J.x < o.x) return;
+        o.pris = true; J.cp = o.x; A('medaille');
+        E.bandeau('🚩 Drapeau ! Si tu perds, tu repartiras d\'ici', 2, true);
+      });
       if (J.x >= D.arene) {
         J.x = D.arene; J.mode = 'boss';
         B.etat = 'arrive'; B.t = 0; chef.visible = true; ombreB.visible = true;
@@ -554,6 +630,7 @@ export function jouerNiveau(PB, id, retour) {
     const z = zones.findIndex((zz, i) => J.x >= zz.x && (i === zones.length - 1 || J.x < zones[i + 1].x));
     if (z > J.zone) { J.zone = z; if (z > 0) E.bandeau(zones[z].nom, 1.8, true); }
 
+    drapeaux.forEach(o => { if (o.pris) { const t = o.m.userData.tissu; t.position.y = Math.min(2.3, t.position.y + dt * 3); t.rotation.y = Math.sin(J.t * 6) * 0.2; } });
     if (J.mode === 'boss') bossMaj(dt);
     majHud();
   }
@@ -561,6 +638,7 @@ export function jouerNiveau(PB, id, retour) {
   /* ---------------- dessin ---------------- */
   const camX = { v: 3.2 }, camZ = { v: 8.6 }, camY = { v: 0 };
   function dessiner() {
+    if (J.mode === 'mini' && mini) { E.rendu.render(mini.jeu.scene, mini.jeu.cam); return; }
     const etat = J.fin === 'gagne' && J.finT > 0.3 ? 'joie' : !J.auSol ? 'saut' : J.baisse ? 'baisse' : (J.mode === 'boss' || J.fin) ? 'debout' : 'cours';
     M.animer(modele, etat, J.t);
     modele.position.set(J.x, J.y, 0);
@@ -591,9 +669,9 @@ export function jouerNiveau(PB, id, retour) {
   majHud();
   PB.musique.jouer(D.musique);
   /* petites bulles de départ */
-  if (D.bulles) D.bulles.forEach((b, i) => setTimeout(() => { if (tourne && !J.fin && J.mode === 'course') { E.bulle(b[0], b[1], i % 2 === 1); setTimeout(() => E.sansBulle(), 2400); } }, 600 + i * 2700));
+  if (D.bulles && !opt.depart) D.bulles.forEach((b, i) => setTimeout(() => { if (tourne && !J.fin && J.mode === 'course') { E.bulle(b[0], b[1], i % 2 === 1); setTimeout(() => E.sansBulle(), 2400); } }, 600 + i * 2700));
   requestAnimationFrame(boucle);
 
   /* pour les tests automatiques */
-  window.PB3D = { J, B, objets, D, trous, porte, pause, reprendre, quitter, entree, lancer };
+  window.PB3D = { J, B, objets, D, trous, porte, pause, reprendre, quitter, entree, lancer, get mini() { return mini; } };
 }

@@ -9,9 +9,9 @@
       nos héros gonflent et prennent du relief.
       « Bienvenue dans la 3D ! »
    ========================================================= */
-import * as T from './three.min.js?v=34';
-import * as M from './modeles3d.js?v=34';
-import { ecran, lumieres, confettis, hasard } from './ecran3d.js?v=34';
+import * as T from './three.min.js?v=35';
+import * as M from './modeles3d.js?v=35';
+import { ecran, lumieres, confettis, hasard } from './ecran3d.js?v=35';
 
 const doux = (f) => f <= 0 ? 0 : f >= 1 ? 1 : f * f * (3 - 2 * f);
 const rebond = (f) => f <= 0 ? 0 : f >= 1 ? 1 : 1 + 2.2 * Math.pow(f - 1, 3) + 1.2 * Math.pow(f - 1, 2);
